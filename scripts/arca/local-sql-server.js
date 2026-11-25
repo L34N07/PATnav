@@ -157,7 +157,9 @@ class LocalSqlServer {
 
 class PythonOdbcSqlServer {
   constructor(options = {}) {
-    this.python = options.python || process.env.PATNAV_PYTHON || '.venv/bin/python'
+    this.python = options.python || process.env.PATNAV_PYTHON ||
+      (process.platform === 'win32' ? '.venv/Scripts/python.exe' : '.venv/bin/python')
+    this.bridgeExecutable = options.bridgeExecutable || process.env.PATNAV_SQL_BRIDGE_EXECUTABLE
     this.server = options.server || process.env.PATNAV_DB_SERVER || DEFAULT_SERVER
     this.database = options.database || process.env.PATNAV_DB_DATABASE || DEFAULT_DATABASE
     this.user = options.user || process.env.PATNAV_DB_USER || DEFAULT_USER
@@ -218,20 +220,25 @@ while True:
         break
 sys.stdout.write("".join(parts))
 `
-    const result = spawnSync(this.python, ['-c', script], {
-      input: query,
-      encoding: 'utf8',
-      maxBuffer: 50 * 1024 * 1024,
-      env: {
-        ...process.env,
-        PATNAV_ODBC_DRIVER: this.driver,
-        PATNAV_ODBC_SERVER: this.server,
-        PATNAV_ODBC_DATABASE: this.database,
-        PATNAV_ODBC_USER: this.user,
-        PATNAV_ODBC_PASSWORD: this.password,
-        PATNAV_ODBC_TIMEOUT: this.connectTimeout
+    const result = spawnSync(
+      this.bridgeExecutable || this.python,
+      this.bridgeExecutable ? ['--run-sql'] : ['-c', script],
+      {
+        input: query,
+        encoding: 'utf8',
+        windowsHide: true,
+        maxBuffer: 50 * 1024 * 1024,
+        env: {
+          ...process.env,
+          PATNAV_ODBC_DRIVER: this.driver,
+          PATNAV_ODBC_SERVER: this.server,
+          PATNAV_ODBC_DATABASE: this.database,
+          PATNAV_ODBC_USER: this.user,
+          PATNAV_ODBC_PASSWORD: this.password,
+          PATNAV_ODBC_TIMEOUT: this.connectTimeout
+        }
       }
-    })
+    )
 
     if (result.error) {
       throw result.error

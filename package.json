@@ -1,6 +1,6 @@
 {
   "name": "patnav",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "productName": "Naviera App",
   "description": "Proyecto ambicion total Naviera",
   "main": "main.js",
@@ -47,7 +47,9 @@
       "buildResources": "public"
     },
     "files": [
-      "dist/**/*",
+      "dist/index.html",
+      "dist/assets/**/*",
+      "dist/uploads/**/*",
       "main.js",
       "preload.js",
       "package.json",
@@ -131,5 +133,9 @@
     "electron": "^38.1.2",
     "electron-builder": "^26.0.12",
     "typescript": "^5.8.3"
+  },
+  "allowScripts": {
+    "electron@38.8.6": true,
+    "esbuild@0.28.2": true
   }
 }

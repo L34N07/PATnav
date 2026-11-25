@@ -3847,5 +3847,44 @@ def main() -> None:
     finally:
         pool.close()
 
+def run_sql_from_stdin() -> None:
+    """Run the SQL helper used by the packaged Windows application."""
+    query = sys.stdin.read()
+    connection_string = (
+        f'DRIVER={{{os.environ["PATNAV_ODBC_DRIVER"]}}};'
+        f'SERVER={os.environ["PATNAV_ODBC_SERVER"]};'
+        f'DATABASE={os.environ["PATNAV_ODBC_DATABASE"]};'
+        'Encrypt=yes;'
+        'TrustServerCertificate=yes;'
+        f'UID={os.environ["PATNAV_ODBC_USER"]};'
+        f'PWD={os.environ["PATNAV_ODBC_PASSWORD"]};'
+    )
+    connection = pyodbc.connect(
+        connection_string,
+        timeout=int(os.environ.get("PATNAV_ODBC_TIMEOUT", "5")),
+        autocommit=True,
+    )
+    try:
+        cursor = connection.cursor()
+        try:
+            cursor.execute(query)
+            parts = []
+            while True:
+                if cursor.description:
+                    for row in cursor.fetchall():
+                        if len(row) > 0 and row[0] is not None:
+                            parts.append(str(row[0]))
+                if not cursor.nextset():
+                    break
+            sys.stdout.write("".join(parts))
+        finally:
+            cursor.close()
+    finally:
+        connection.close()
+
+
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["--run-sql"]:
+        run_sql_from_stdin()
+    else:
+        main()

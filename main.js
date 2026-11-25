@@ -69,6 +69,10 @@ const loadLocalEnvFile = () => {
 
 loadLocalEnvFile()
 
+if (app.isPackaged && process.platform === 'win32') {
+  process.env.PATNAV_SQL_BRIDGE_EXECUTABLE = path.join(process.resourcesPath, 'script.exe')
+}
+
 // Billing-email history is intentionally local to this installed app. It is
 // not stored in NAVIERA and therefore never changes customer accounting data.
 if (!process.env.PATNAV_EMAIL_LOG_PATH) {
