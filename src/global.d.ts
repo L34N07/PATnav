@@ -250,6 +250,7 @@ export interface SavePdfResult {
   status?: string
   filePath?: string
   filePaths?: string[]
+  indexFilePath?: string
   saved?: number
   error?: string
   details?: string
@@ -367,6 +368,7 @@ export interface StoredTransferResult {
   id_transferencia: number
   cvu_cbu: string
   monto: string
+  retenciones?: string
   fecha: string
   fecha_display?: string
   nombre_asociado?: string | null
@@ -434,6 +436,7 @@ export interface UnidentifiedTransferenciaResult {
   id_transferencia: number
   cvu_cbu: string
   monto: string
+  retenciones?: string
   fecha: string
   fecha_display?: string
   nombre_asociado?: string | null
@@ -509,6 +512,7 @@ export interface ListTransferVentasPayload {
   codCliente: number | string
   nroLugarEntrega: number | string
   cvuCbu?: string
+  includeAll?: boolean
 }
 
 export interface CobroComprobantePayload {
@@ -544,6 +548,8 @@ export interface ApplyTransferPaymentPayload {
     nroLugarEntrega: number | string
   }
   transferAmount: number | string
+  retenciones?: number | string
+  receiptDate?: string
   selectedVentas: CobroComprobantePayload[]
   receiptAssignments?: ApplyTransferPaymentReceiptAssignment[]
 }
@@ -579,9 +585,49 @@ export interface ApplyTransferPaymentResult {
   inserted_cobros_aplicados?: number
   updated_ventas?: number
   updated_transferencias?: number
+  inserted_retenciones?: number
+  retenciones?: string
+  available_transfer_amount?: string
   remaining_transfer_amount?: string
   error?: string
   details?: string
+}
+
+export interface CobroVentaLookupResult {
+  venta?: TransferVentaResult & {
+    razon_social?: string
+    direccion?: string
+  }
+  error?: string
+  details?: string
+}
+
+export interface CobroVentaSearchResult {
+  columns?: string[]
+  rows?: Array<{
+    tipo_comprobante: string
+    prefijo: string | number
+    numero: string | number
+    cod_cliente: string | number
+    nro_lugar_entrega: string | number
+    razon_social?: string
+    direccion?: string
+    deuda: string
+  }>
+  error?: string
+  details?: string
+}
+
+export interface CreateRetentionCobroPayload {
+  receiptComprobante: CobroComprobantePayload
+  receiptClient: {
+    codCliente: number | string
+    nroLugarEntrega: number | string
+  }
+  amount: number | string
+  retenciones: Array<number | string>
+  selectedVentas: CobroComprobantePayload[]
+  receiptDate?: string
 }
 
 export interface AssignTransferenciaAccountPayload {
@@ -611,14 +657,59 @@ export interface AbonosPayload {
   fechaEmision?: string
   representada?: string
   limit?: number | string
-}
-
-export interface AbonosGeneratePayload extends AbonosPayload {
-  confirmation: string
+  allowExtensions?: boolean
   selectedCandidates?: Array<{
     codCliente: number
     nroLugarEntrega: number
   }>
+}
+
+export interface AbonosGeneratePayload extends AbonosPayload {
+  confirmation: string
+}
+
+export interface InvoiceEmailLogEntry {
+  id: string
+  occurredAt: string
+  operation: string
+  environment: string
+  representada: string
+  tipo: string
+  cbteTipo: number
+  prefijo: number
+  numero: number | null
+  destinatario: string | null
+  estado: string
+  error: string | null
+  pdfUrl: string | null
+  checkedAt?: string
+}
+
+export interface InvoiceEmailCandidate {
+  tipo: string
+  prefijo: number
+  numero: number
+  cod_cliente: number
+  nro_lugar_entrega: number
+  razon_social: string | null
+  email_lugar_entrega: string | null
+  fecha_operacion: string | null
+  total: number | string
+  cae: string | null
+}
+
+export interface InvoiceEmailRegisterEntry extends InvoiceEmailCandidate {
+  id: string
+  logId: string | null
+  operation: string | null
+  occurredAt: string | null
+  environment: string
+  representada: string
+  cbteTipo: number
+  destinatario: string | null
+  estado: string
+  error: string | null
+  pdfUrl: string | null
 }
 
 export interface AbonosGroupSummary {
@@ -691,7 +782,7 @@ export interface CuentaCorrientePayload {
 
 export interface CuentaCorrienteGeneratePayload extends CuentaCorrientePayload {
   confirmation: string
-  selectedCandidates: Array<{ codCliente: number; nroLugarEntrega: number }>
+  selectedCandidates: Array<{ codCliente: number; nroLugarEntrega: number; difConsumo?: number }>
 }
 
 export interface CuentaCorrientePreviewCandidate {
@@ -709,6 +800,7 @@ export interface CuentaCorrientePreviewCandidate {
   consumoTotal: number
   consumoBajo: boolean
   alquileres: number
+  precioDifConsumo: number
   total: number
   estado: "listo" | "revisar" | string
   warnings: string[]
@@ -742,6 +834,61 @@ export interface CuentaCorrienteGenerateResult {
   details?: string
 }
 
+export interface FacultadBillingPayload {
+  environment: "produccion"
+  periodo: string
+  precio20?: number | string
+  topeFactura?: number | string
+}
+
+export interface FacultadBillingSplit {
+  orden: number
+  totalDocumentos: number
+  cantidad: number
+  total: number
+  periodoDetalle: string
+  remitosFacturados: string
+}
+
+export interface FacultadBillingCandidate {
+  cliente: number
+  punto: number
+  razonSocial: string
+  tipo: "FB" | "REVISAR" | string
+  prefijoPrevisto: number | null
+  contenidos20: number
+  contenidos10: number
+  remitosCantidad: number
+  total: number
+  estado: "listo" | "revisar" | "omitido" | string
+  warnings: string[]
+  divisiones: FacultadBillingSplit[]
+}
+
+export interface FacultadBillingPreviewResult {
+  modo?: "PREVIEW"
+  environment?: string
+  escribe_db?: boolean
+  llama_arca?: boolean
+  periodo?: string
+  precio20?: number
+  topeFactura?: number
+  minimoFactura?: number
+  clientesPermitidos?: number[]
+  resumen?: {
+    puntosConRR: number
+    candidatos: number
+    listos: number
+    revisar: number
+    omitidosPorMinimo: number
+    comprobantesDivididos: number
+    total: number
+  }
+  candidatos?: FacultadBillingCandidate[]
+  error?: string
+  details?: string
+}
+
 export interface MovimientosApiResult<T = unknown> {
   environment?: string
   db?: Record<string, unknown>
@@ -760,6 +907,14 @@ export interface MovimientosLocation {
   cod_categoria?: string | null
   tipofactura?: string | null
   categoria_iva?: string | null
+  email?: string | null
+  calle?: string | null
+  numeropuerta?: number | null
+  cod_lista_cliente?: number | null
+  cod_lista_lugar?: number | null
+  cod_lista_efectiva?: number | null
+  precio_item_1?: number | string | null
+  precio_item_2?: number | string | null
 }
 
 export interface MovimientosItem {
@@ -767,6 +922,7 @@ export interface MovimientosItem {
   denominacion?: string | null
   denom_corto?: string | null
   precio?: number | string | null
+  precio_lista_1?: number | string | null
   tasa_iva?: number | string | null
   litros_abonados?: number | string | null
 }
@@ -779,6 +935,7 @@ export interface MovimientosAccountState {
 }
 
 export interface MovimientosPayload {
+  deleteCategories?: Array<"ventas" | "movimientos" | "cobros">
   environment?: "produccion" | string
   mode?: string
   codCliente?: number | string
@@ -807,7 +964,7 @@ export interface DispensersPayload {
   codDispenserInstalado?: number | string
   codDispenserRetirado?: number | string
   codAbono?: number | string
-  ubicacion?: string
+  fechaInstalacion?: string
 }
 
 export interface ElectronAPI {
@@ -822,6 +979,13 @@ export interface ElectronAPI {
   clientOnboardingReferenceRoutes: (payload: { codCliente: string | number; nroLugarEntrega: string | number }) => Promise<ClientOnboardingRouteOption[] | { error: string; details?: string }>
   clientOnboardingPreviewRoute: (payload: OnboardingRoutePayload) => Promise<OnboardingRoutePreview>
   createOnboardingRoute: (payload: OnboardingRoutePayload) => Promise<OnboardingRouteResult>
+  clientOnboardingManageContext: (payload: { codCliente: string | number }) => Promise<Record<string, unknown> | { error: string; details?: string } | null>
+  updateOnboardingClient: (payload: Record<string, unknown>) => Promise<Record<string, unknown>>
+  updateOnboardingDelivery: (payload: Record<string, unknown>) => Promise<Record<string, unknown>>
+  updateOnboardingDispenser: (payload: Record<string, unknown>) => Promise<Record<string, unknown>>
+  updateOnboardingRoute: (payload: Record<string, unknown>) => Promise<Record<string, unknown>>
+  previewOnboardingBaja: (payload: Record<string, unknown>) => Promise<Record<string, unknown>>
+  executeOnboardingBaja: (payload: Record<string, unknown>) => Promise<Record<string, unknown>>
   getAppUser: (username: string) => Promise<AppUserResult>
   getAppUsers: (userType?: string) => Promise<AppUserResult>
   traerIncongruencias: () => Promise<PythonResult>
@@ -855,9 +1019,11 @@ export interface ElectronAPI {
   listFacultadFacturas: (
     payload: FacultadFacturasPayload
   ) => Promise<FacultadFacturasResult>
+  listFacultadLedgerFacturas: () => Promise<FacultadFacturasResult>
   previewFacultadFacturasPdf: (
     payload: FacultadFacturasPayload
   ) => Promise<PdfPreviewResult & FacultadFacturasResult>
+  previewFacultadLedgerFacturasPdf: () => Promise<PdfPreviewResult & FacultadFacturasResult>
   printHojaDeRutaPdf: (payload: HojaDeRutaPdfPayload) => Promise<PrintResult>
   selectDirectory: () => Promise<SelectDirectoryResult>
   saveFacultadFacturasPdfs: (payload: SaveFacultadFacturasPdfsPayload) => Promise<SavePdfResult>
@@ -887,19 +1053,32 @@ export interface ElectronAPI {
   listTransferVentas: (
     payload: ListTransferVentasPayload
   ) => Promise<TransferVentasResult>
+  findCobroVenta: (payload: CobroComprobantePayload) => Promise<CobroVentaLookupResult>
+  searchCobroVentas: (payload: { query: string }) => Promise<CobroVentaSearchResult>
   checkCobroComprobante: (
     payload: CobroComprobantePayload
   ) => Promise<CobroComprobanteCheckResult>
   applyTransferPayment: (
     payload: ApplyTransferPaymentPayload
   ) => Promise<ApplyTransferPaymentResult>
+  createRetentionCobro: (
+    payload: CreateRetentionCobroPayload
+  ) => Promise<ApplyTransferPaymentResult>
   assignTransferenciaAccount: (
     payload: AssignTransferenciaAccountPayload
   ) => Promise<AssignTransferenciaAccountResult>
   previewAbonos: (payload: AbonosPayload) => Promise<AbonosPreviewResult>
   generateAbonos: (payload: AbonosGeneratePayload) => Promise<AbonosGenerateResult>
+  emailInvoiceLog: () => Promise<{ entries?: InvoiceEmailLogEntry[]; error?: string; details?: string }>
+  emailInvoiceRegister: (payload: { fechaDesde?: string; fechaHasta?: string; page?: number; pageSize?: number }) => Promise<{ entries?: InvoiceEmailRegisterEntry[]; total?: number; page?: number; pageSize?: number; totalPages?: number; error?: string; details?: string }>
+  emailInvoiceBillDetail: (payload: Pick<InvoiceEmailLogEntry, 'tipo' | 'prefijo' | 'numero'>) => Promise<{ detail?: Record<string, unknown> | null; error?: string; details?: string }>
+  emailInvoiceCandidates: (payload: { types?: string[]; prefixes?: number[]; numeroDesde?: string; numeroHasta?: string; clientes?: string }) => Promise<{ entries?: InvoiceEmailCandidate[]; error?: string; details?: string }>
+  resendInvoiceEmails: (payload: { email?: string; documents: Array<Record<string, unknown>> }) => Promise<{ results?: Array<Record<string, unknown>>; error?: string; details?: string }>
+  refreshInvoiceEmailStatus: (payload: { ids: string[] }) => Promise<{ results?: Array<Record<string, unknown>>; error?: string; details?: string }>
+  openInvoiceEmailPdf: (payload: { entry: InvoiceEmailLogEntry }) => Promise<{ ok?: boolean; url?: string; error?: string; details?: string }>
   previewCuentaCorriente: (payload: CuentaCorrientePayload) => Promise<CuentaCorrientePreviewResult>
   generateCuentaCorriente: (payload: CuentaCorrienteGeneratePayload) => Promise<CuentaCorrienteGenerateResult>
+  previewFacultadBilling: (payload: FacultadBillingPayload) => Promise<FacultadBillingPreviewResult>
   movimientosInitialData: (payload?: MovimientosPayload) => Promise<MovimientosApiResult>
   movimientosSearchLocations: (
     payload: { environment?: string; query?: string; limit?: number | string }

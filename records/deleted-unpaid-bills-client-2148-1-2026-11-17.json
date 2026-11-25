@@ -1,0 +1,41 @@
+{
+  "operation": "delete_fully_unpaid_bills_without_dependencies",
+  "executed_on": "2026-11-17",
+  "client": {
+    "cod_cliente": 2148,
+    "nro_lugar_entrega": 1
+  },
+  "ventas": [
+    {
+      "tipo_comprobante": "FC",
+      "prefijo": 4,
+      "numero": 83100,
+      "fecha_operacion": "2026-11-05T00:00:00",
+      "cod_cliente": 2148,
+      "nro_lugar_entrega": 1,
+      "fecha_vencimiento": "2026-11-08T00:00:00",
+      "remitos_facturados": null,
+      "Mcampo_control": null,
+      "cae": null,
+      "fecha_vencimiento_cae": null,
+      "tipo_facturacion": 2,
+      "numero_ci": null,
+      "saca_v": null
+    }
+  ],
+  "items": [
+    {
+      "tipo_comprobante": "FC",
+      "prefijo": 4,
+      "numero": 83100,
+      "orden": 1,
+      "cod_item": 13,
+      "cantidad": 1,
+      "precio": 38000,
+      "importe": 38000,
+      "tasa_iva": 21,
+      "litros_abonados": 80,
+      "saca_vi": null
+    }
+  ]
+}

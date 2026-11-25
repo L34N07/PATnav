@@ -62,8 +62,22 @@ function classify(tipofactura) {
   return { tipo: null, cbteTipo: null }
 }
 
-function buildIdempotencyKey({ period, codCliente, nroLugarEntrega, tipo }) {
-  return ['PROD', 'CC', period.yyyymm, Number(codCliente), Number(nroLugarEntrega), tipo].join('-')
+function buildIdempotencyKey({ period, codCliente, nroLugarEntrega, tipo, revision = 0, difConsumo = 0 }) {
+  const key = ['PROD', 'CC', period.yyyymm, Number(codCliente), Number(nroLugarEntrega), tipo].join('-')
+  const revised = Number(revision) > 0 ? `${key}-R${Number(revision)}` : key
+  return Number(difConsumo) > 0 ? `${revised}-DIF${Number(difConsumo)}` : revised
+}
+
+function existingArcaAuthorizationError({ bill, existingNumber, expectedNumber }) {
+  const error = new Error(
+    `ARCA ya autorizo ${bill.tipoComprobante}/7-${existingNumber} para cliente ${bill.codCliente}/${bill.nroLugarEntrega}, ` +
+    `pero NAVIERA no la tiene guardada. ARCA espera ${bill.tipoComprobante}/7-${expectedNumber}; ` +
+    'no se duplico la factura. Esta autorizacion requiere recuperacion manual antes de incluir nuevos RR de ese periodo.'
+  )
+  error.code = 'ARCA_EXISTING_NOT_PERSISTED'
+  error.existingNumber = existingNumber
+  error.expectedNumber = expectedNumber
+  return error
 }
 
 function excludedCustomersSql() {
@@ -87,6 +101,7 @@ WITH puntos_elegibles AS (
   SELECT
     c.cod_cliente,
     le.nro_lugar_entrega,
+    CAST(COALESCE(NULLIF(le.Cod_lista, 0), c.Cod_lista) AS int) AS cod_lista,
     CAST(c.tipo_fact_ctacte AS int) AS tipo_fact_ctacte,
     CASE WHEN CAST(c.tipo_fact_ctacte AS int) = 1
       THEN MIN(le.nro_lugar_entrega) OVER (PARTITION BY c.cod_cliente)
@@ -118,30 +133,6 @@ WITH puntos_elegibles AS (
     AND CONVERT(date, m.fecha_remito) < @hasta
   GROUP BY m.cod_cliente, pe.punto_facturacion
 ),
-latest_content AS (
-  SELECT
-    v.cod_cliente,
-    pe.punto_facturacion AS nro_lugar_entrega,
-    vi.cod_item,
-    CAST(vi.precio AS decimal(18, 2)) AS precio,
-    CAST(vi.tasa_iva AS decimal(18, 2)) AS tasa_iva,
-    ROW_NUMBER() OVER (
-      PARTITION BY v.cod_cliente, pe.punto_facturacion, vi.cod_item
-      ORDER BY v.fecha_vencimiento DESC, v.fecha_operacion DESC, v.numero DESC
-    ) AS orden
-  FROM dbo.Ventas AS v
-  INNER JOIN dbo.VentasItems AS vi
-    ON vi.tipo_comprobante = v.tipo_comprobante
-   AND vi.prefijo = v.prefijo
-   AND vi.numero = v.numero
-  INNER JOIN puntos_elegibles AS pe
-    ON pe.cod_cliente = v.cod_cliente
-   AND pe.nro_lugar_entrega = v.nro_lugar_entrega
-  WHERE LTRIM(RTRIM(v.tipo_comprobante)) IN ('FA', 'FB')
-    AND vi.cod_item IN (1, 2)
-    AND COALESCE(vi.precio, 0) > 0
-    AND COALESCE(v.Mcampo_control, '') <> 'N'
-),
 existing AS (
   SELECT v.cod_cliente, pe.punto_facturacion AS nro_lugar_entrega, COUNT_BIG(*) AS facturas
   FROM dbo.Ventas AS v
@@ -160,6 +151,7 @@ SELECT TOP (${maxRows})
   CAST(c.estado AS int) AS cliente_estado,
   CAST(c.tipo_cliente AS int) AS tipo_cliente,
   CAST(c.tipo_fact_ctacte AS int) AS tipo_fact_ctacte,
+  CAST(COALESCE(NULLIF(le.Cod_lista, 0), c.Cod_lista) AS int) AS cod_lista,
   NULLIF(LTRIM(RTRIM(c.cod_categoria)), '') AS cod_categoria,
   NULLIF(LTRIM(RTRIM(ci.tipofactura)), '') AS tipofactura,
   CONVERT(varchar(10), le.fecha_fin_contrato, 23) AS lugar_fecha_fin_contrato,
@@ -169,6 +161,7 @@ SELECT TOP (${maxRows})
   CAST(rr.contenidos_10 AS decimal(18, 2)) AS contenidos_10,
   COALESCE(p20.precio, 0) AS precio_20,
   COALESCE(p10.precio, 0) AS precio_10,
+  COALESCE(p31.precio, 0) AS precio_31,
   COALESCE(rental.alquileres, 0) AS alquileres,
   COALESCE(rental.total_alquileres, 0) AS total_alquileres,
   COALESCE(existing.facturas, 0) AS facturas_existentes
@@ -181,10 +174,12 @@ INNER JOIN dbo.LugarEntrega AS le
   ON le.cod_cliente = pe.cod_cliente
  AND le.nro_lugar_entrega = pe.nro_lugar_entrega
 LEFT JOIN dbo.CategoriaIva AS ci ON ci.cod_categoria = c.cod_categoria
-LEFT JOIN latest_content AS p20
-  ON p20.cod_cliente = c.cod_cliente AND p20.nro_lugar_entrega = le.nro_lugar_entrega AND p20.cod_item = 1 AND p20.orden = 1
-LEFT JOIN latest_content AS p10
-  ON p10.cod_cliente = c.cod_cliente AND p10.nro_lugar_entrega = le.nro_lugar_entrega AND p10.cod_item = 2 AND p10.orden = 1
+LEFT JOIN dbo.Precio AS p20
+  ON p20.Cod_lista = COALESCE(NULLIF(le.Cod_lista, 0), c.Cod_lista) AND p20.cod_item = 1
+LEFT JOIN dbo.Precio AS p10
+  ON p10.Cod_lista = COALESCE(NULLIF(le.Cod_lista, 0), c.Cod_lista) AND p10.cod_item = 2
+LEFT JOIN dbo.Precio AS p31
+  ON p31.Cod_lista = COALESCE(NULLIF(le.Cod_lista, 0), c.Cod_lista) AND p31.cod_item = 31
 OUTER APPLY (
   SELECT
     COUNT_BIG(*) AS alquileres,
@@ -233,6 +228,7 @@ SELECT TOP (1)
   CAST(c.estado AS int) AS cliente_estado,
   CAST(c.tipo_cliente AS int) AS tipo_cliente,
   CAST(c.tipo_fact_ctacte AS int) AS tipo_fact_ctacte,
+  CAST(COALESCE(NULLIF(le.Cod_lista, 0), c.Cod_lista) AS int) AS cod_lista,
   CASE WHEN CAST(c.tipo_fact_ctacte AS int) = 1 THEN (
     SELECT MIN(le2.nro_lugar_entrega)
     FROM dbo.LugarEntrega AS le2
@@ -242,10 +238,15 @@ SELECT TOP (1)
   NULLIF(LTRIM(RTRIM(ci.categoria)), '') AS categoria_iva,
   NULLIF(LTRIM(RTRIM(ci.tipofactura)), '') AS tipofactura,
   CONVERT(varchar(10), le.fecha_fin_contrato, 23) AS lugar_fecha_fin_contrato,
-  NULLIF(LTRIM(RTRIM(le.email)), '') AS email
+  NULLIF(LTRIM(RTRIM(le.email)), '') AS email,
+  NULLIF(LTRIM(RTRIM(ca.nombre)), '') AS calle,
+  CAST(le.numeropuerta AS int) AS numeropuerta
 FROM dbo.Cliente AS c
 INNER JOIN dbo.LugarEntrega AS le ON le.cod_cliente = c.cod_cliente
 LEFT JOIN dbo.CategoriaIva AS ci ON ci.cod_categoria = c.cod_categoria
+LEFT JOIN dbo.Calle AS ca
+  ON ca.cod_municipio = le.cod_municipio
+ AND ca.cod_calle = le.cod_calle
 WHERE c.cod_cliente = ${client} AND le.nro_lugar_entrega = ${point}
   AND c.tipo_cliente = 2 AND c.estado = 0 AND le.fecha_fin_contrato IS NULL
 FOR JSON PATH, WITHOUT_ARRAY_WRAPPER, INCLUDE_NULL_VALUES;
@@ -265,6 +266,24 @@ FOR JSON PATH, WITHOUT_ARRAY_WRAPPER, INCLUDE_NULL_VALUES;
     const invoiceCondition = sharedBilling
       ? `v.cod_cliente = ${client}`
       : `v.cod_cliente = ${client} AND v.nro_lugar_entrega = ${point}`
+
+    const deliveryListCondition = sharedBilling
+      ? `le.cod_cliente = ${client}`
+      : `le.cod_cliente = ${client} AND le.nro_lugar_entrega = ${point}`
+    const priceLists = this.sql.queryJson(
+      forJson(`
+SELECT DISTINCT CAST(COALESCE(NULLIF(le.Cod_lista, 0), c.Cod_lista) AS int) AS cod_lista
+FROM dbo.Cliente AS c
+INNER JOIN dbo.LugarEntrega AS le ON le.cod_cliente = c.cod_cliente
+WHERE ${deliveryListCondition}
+  AND le.fecha_fin_contrato IS NULL
+FOR JSON PATH, INCLUDE_NULL_VALUES;
+`)
+    ) || []
+    if (priceLists.length !== 1 || !Number.isInteger(Number(priceLists[0]?.cod_lista)) || Number(priceLists[0]?.cod_lista) <= 0) {
+      throw new Error('Los puntos incluidos usan listas de precios distintas o no tienen una lista valida; revisar antes de facturar.')
+    }
+    const codLista = Number(priceLists[0].cod_lista)
 
     const remitos = this.sql.queryJson(
       forJson(`
@@ -297,6 +316,7 @@ SELECT
   CAST(d.cod_abono_o_alquiler AS int) AS cod_item,
   NULLIF(LTRIM(RTRIM(i.denominacion)), '') AS denominacion,
   NULLIF(LTRIM(RTRIM(i.denom_corto)), '') AS denom_corto,
+  NULLIF(LTRIM(RTRIM(i.tipo_item)), '') AS tipo_item,
   CAST(COUNT_BIG(*) AS int) AS cantidad,
   CAST(i.precio AS decimal(18, 2)) AS precio,
   CAST(i.tasa_iva AS decimal(18, 2)) AS tasa_iva
@@ -306,31 +326,25 @@ INNER JOIN dbo.LugarEntrega AS le ON le.cod_cliente = d.cod_cliente AND le.nro_l
 WHERE ${dispenserCondition} AND le.fecha_fin_contrato IS NULL
   AND LTRIM(RTRIM(COALESCE(d.MControl2, ''))) = 'S'
   AND d.cod_abono_o_alquiler IS NOT NULL
-GROUP BY d.cod_abono_o_alquiler, i.denominacion, i.denom_corto, i.precio, i.tasa_iva
+GROUP BY d.cod_abono_o_alquiler, i.denominacion, i.denom_corto, i.tipo_item, i.precio, i.tasa_iva
 ORDER BY d.cod_abono_o_alquiler
 FOR JSON PATH, INCLUDE_NULL_VALUES;
 `)
     ) || []
 
-    const lastContentPrices = this.sql.queryJson(
+    const listPrices = this.sql.queryJson(
       forJson(`
-WITH prices AS (
-  SELECT
-    CAST(vi.cod_item AS int) AS cod_item,
-    CAST(vi.precio AS decimal(18, 2)) AS precio,
-    CAST(vi.tasa_iva AS decimal(18, 2)) AS tasa_iva,
-    ROW_NUMBER() OVER (PARTITION BY vi.cod_item ORDER BY v.fecha_vencimiento DESC, v.fecha_operacion DESC, v.numero DESC) AS orden
-  FROM dbo.Ventas AS v
-  INNER JOIN dbo.VentasItems AS vi
-    ON vi.tipo_comprobante = v.tipo_comprobante AND vi.prefijo = v.prefijo AND vi.numero = v.numero
-  INNER JOIN dbo.LugarEntrega AS le ON le.cod_cliente = v.cod_cliente AND le.nro_lugar_entrega = v.nro_lugar_entrega
-  WHERE ${invoiceCondition} AND le.fecha_fin_contrato IS NULL
-    AND LTRIM(RTRIM(v.tipo_comprobante)) IN ('FA','FB')
-    AND vi.cod_item IN (1,2) AND COALESCE(vi.precio, 0) > 0
-    AND COALESCE(v.Mcampo_control, '') <> 'N'
-)
-SELECT cod_item, precio, tasa_iva FROM prices WHERE orden = 1
-ORDER BY cod_item
+SELECT
+  CAST(p.cod_item AS int) AS cod_item,
+  CAST(p.precio AS decimal(18, 2)) AS precio,
+  CAST(i.tasa_iva AS decimal(18, 2)) AS tasa_iva,
+  NULLIF(LTRIM(RTRIM(i.denominacion)), '') AS denominacion,
+  NULLIF(LTRIM(RTRIM(i.denom_corto)), '') AS denom_corto
+FROM dbo.Precio AS p
+INNER JOIN dbo.Item AS i ON i.cod_item = p.cod_item
+WHERE p.Cod_lista = ${codLista}
+  AND p.cod_item IN (1,2,31)
+ORDER BY p.cod_item
 FOR JSON PATH, INCLUDE_NULL_VALUES;
 `)
     ) || []
@@ -349,7 +363,25 @@ FOR JSON PATH, INCLUDE_NULL_VALUES;
 `)
     ) || []
 
-    return { period: range, header, remitos, rentalItems, lastContentPrices, existing }
+    // A credit note replaces its original invoice in NAVIERA. It can be marked
+    // N or P by legacy maintenance, but in both cases a reissue needs a new
+    // stable idempotency-key revision at ARCA.
+    const cancelled = this.sql.queryJson(
+      forJson(`
+SELECT
+  LTRIM(RTRIM(tipo_comprobante)) AS tipo_comprobante,
+  CAST(prefijo AS int) AS prefijo,
+  CAST(numero AS int) AS numero
+FROM dbo.Ventas AS v
+WHERE ${invoiceCondition}
+  AND LTRIM(RTRIM(tipo_comprobante)) IN ('NA','NB')
+  AND CONVERT(date, fecha_vencimiento) = '${range.firstDate}'
+ORDER BY tipo_comprobante, prefijo, numero
+FOR JSON PATH, INCLUDE_NULL_VALUES;
+`)
+    ) || []
+
+    return { period: range, header, remitos, rentalItems, listPrices, existing, cancelled }
   }
 
   insertAuthorizedInvoice({ bill, approval }) {
@@ -392,6 +424,15 @@ VALUES
 INSERT INTO dbo.VentasItems
 (tipo_comprobante,prefijo,numero,orden,cod_item,cantidad,precio,importe,tasa_iva,litros_abonados)
 VALUES ${itemValues};
+
+UPDATE dbo.Talonario
+SET ult_numero = CASE
+  WHEN COALESCE(CAST(ult_numero AS int), 0) < ${numero} THEN ${numero}
+  ELSE ult_numero
+END
+WHERE LTRIM(RTRIM(tipo_comprobante)) = '${tipo}'
+  AND prefijo = ${prefijo};
+
 COMMIT TRANSACTION;
 SELECT '${tipo}' AS tipo_comprobante,${prefijo} AS prefijo,${numero} AS numero,'${sqlString(cae)}' AS cae,'${sqlString(caeFchVto)}' AS fecha_vencimiento_cae
 FOR JSON PATH, WITHOUT_ARRAY_WRAPPER, INCLUDE_NULL_VALUES;
@@ -453,8 +494,8 @@ class CuentaCorrienteAuthorizationService {
     const fiscal = classify(row.tipofactura)
     const warnings = []
     if (totalConsumption < LOW_CONSUMPTION_MINIMUM) warnings.push(`Consumo bajo: ${totalConsumption} contenido(s); minimo ${LOW_CONSUMPTION_MINIMUM}.`)
-    if (consumption20 > 0 && Number(row.precio_20 || 0) <= 0) warnings.push('Sin precio historico para contenido x20.')
-    if (consumption10 > 0 && Number(row.precio_10 || 0) <= 0) warnings.push('Sin precio historico para contenido x10.')
+    if (consumption20 > 0 && Number(row.precio_20 || 0) <= 0) warnings.push('Sin precio de lista para contenido x20.')
+    if (consumption10 > 0 && Number(row.precio_10 || 0) <= 0) warnings.push('Sin precio de lista para contenido x10.')
     if (!fiscal.tipo) warnings.push('Categoria IVA sin factura electronica A/B.')
     if (Number(row.facturas_existentes || 0) > 0) warnings.push('Ya existe una factura activa para el periodo.')
     const total = round(
@@ -471,39 +512,57 @@ class CuentaCorrienteAuthorizationService {
       tipo: fiscal.tipo || 'REVISAR', prefijo: fiscal.tipo ? 7 : null, periodo: period.yyyymm,
       remitos: Number(row.remitos || 0), contenidos20: consumption20, contenidos10: consumption10,
       consumoTotal: totalConsumption, consumoBajo: totalConsumption < LOW_CONSUMPTION_MINIMUM,
-      alquileres: Number(row.alquileres || 0), total, estado, warnings,
+      alquileres: Number(row.alquileres || 0), precioDifConsumo: Number(row.precio_31 || 0), total, estado, warnings,
       idempotencyKey: fiscal.tipo ? buildIdempotencyKey({ period, codCliente: row.cod_cliente, nroLugarEntrega: row.nro_lugar_entrega, tipo: fiscal.tipo }) : null
     }
   }
 
-  buildBill({ codCliente, nroLugarEntrega, periodo, fechaEmision }) {
+  buildBill({ codCliente, nroLugarEntrega, periodo, fechaEmision, difConsumo = 0 }) {
     const emissionDate = assertIsoDate(fechaEmision, 'Fecha de emision')
+    const differenceQuantity = Number(difConsumo || 0)
+    if (!Number.isInteger(differenceQuantity) || differenceQuantity < 0) {
+      throw new Error('La cantidad de DIF.CONSUMO debe ser un numero entero mayor o igual a cero.')
+    }
     const record = this.repository.getCandidate({ codCliente, nroLugarEntrega, periodo })
-    const { header, remitos, rentalItems, lastContentPrices, existing } = record
+    const { header, remitos, rentalItems, listPrices, existing, cancelled } = record
     const fiscal = classify(header.tipofactura)
     if (Number(header.cliente_estado) !== 0 || header.lugar_fecha_fin_contrato !== null || Number(header.tipo_cliente) !== 2) {
       throw new Error('El cliente/punto ya no es una cuenta corriente activa.')
     }
     if (!fiscal.tipo) throw new Error('Categoria IVA sin clasificacion electronica A/B.')
     if (existing.length) throw new Error(`Ya existe una factura activa para ${Number(header.tipo_fact_ctacte) === 1 ? 'cliente/periodo' : 'cliente/punto/periodo'}.`)
-    const priceByItem = new Map(lastContentPrices.map(row => [Number(row.cod_item), row]))
+    const priceByItem = new Map(listPrices.map(row => [Number(row.cod_item), row]))
     const contents20 = round(remitos.reduce((sum, row) => sum + Number(row.contenidos_20 || 0), 0))
     const contents10 = round(remitos.reduce((sum, row) => sum + Number(row.contenidos_10 || 0), 0))
+    // A selection always originates in the monthly RR preview. Keep this guard
+    // server-side as well, so a stale client preview can never issue rentals alone.
+    if (!remitos.length || (contents20 <= 0 && contents10 <= 0)) {
+      throw new Error(`No hay remitos RR de contenido para ${record.period.firstDate.slice(0, 7)}.`)
+    }
     const contentItems = []
     if (contents20 > 0) contentItems.push({ codItem: 1, cantidad: contents20, price: priceByItem.get(1) })
     if (contents10 > 0) contentItems.push({ codItem: 2, cantidad: contents10, price: priceByItem.get(2) })
     if (contentItems.some(item => !item.price || Number(item.price.precio) <= 0)) {
-      throw new Error('Falta precio historico de contenido; revisar manualmente antes de facturar.')
+      throw new Error('Falta precio de lista para contenido; revisar la lista del cliente antes de facturar.')
+    }
+    const differencePrice = differenceQuantity > 0 ? priceByItem.get(31) : null
+    if (differenceQuantity > 0 && (!differencePrice || Number(differencePrice.precio) <= 0)) {
+      throw new Error('Falta precio de lista para DIF.CONSUMO (item 31).')
     }
     const items = [
       ...rentalItems.map(item => ({
         codItem: Number(item.cod_item), cantidad: Number(item.cantidad), precioBruto: Number(item.precio),
-        tasaIva: Number(item.tasa_iva), descripcion: item.denominacion || item.denom_corto || `Alquiler ${item.cod_item}`
+        tasaIva: Number(item.tasa_iva), tipoItem: item.tipo_item,
+        descripcion: item.denominacion || item.denom_corto || `Alquiler ${item.cod_item}`
       })),
       ...contentItems.map(item => ({
         codItem: item.codItem, cantidad: item.cantidad, precioBruto: Number(item.price.precio),
-        tasaIva: Number(item.price.tasa_iva), descripcion: item.codItem === 1 ? 'CONTENIDO X 20L' : 'CONTENIDO X 10L'
-      }))
+        tasaIva: Number(item.price.tasa_iva), descripcion: item.price.denominacion || item.price.denom_corto || (item.codItem === 1 ? 'CONTENIDO X 20L' : 'CONTENIDO X 10L')
+      })),
+      ...(differenceQuantity > 0 ? [{
+        codItem: 31, cantidad: differenceQuantity, precioBruto: Number(differencePrice.precio),
+        tasaIva: Number(differencePrice.tasa_iva), descripcion: differencePrice.denominacion || differencePrice.denom_corto || 'DIF.CONSUMO'
+      }] : [])
     ].filter(item => item.cantidad > 0).map((item, index) => ({
       ...item, orden: index + 1, importeBruto: round(item.cantidad * item.precioBruto)
     }))
@@ -528,8 +587,8 @@ class CuentaCorrienteAuthorizationService {
       },
       cliente: { cod_cliente: header.cod_cliente, razon_social: header.razon_social, cuit: header.cuit, cod_categoria: header.cod_categoria },
       categoriaIva: { cod_categoria: header.cod_categoria, categoria: header.categoria_iva, tipofactura: header.tipofactura },
-      lugarEntrega: { email: header.email },
-      items: items.map(item => ({ orden:item.orden,cod_item:item.codItem,cantidad:item.cantidad,precio:item.precioBruto,importe:item.importeBruto,tasa_iva:item.tasaIva,denominacion:item.descripcion }))
+      lugarEntrega: { email: header.email, calle: header.calle, numeropuerta: header.numeropuerta },
+      items: items.map(item => ({ orden:item.orden,cod_item:item.codItem,cantidad:item.cantidad,precio:item.precioBruto,importe:item.importeBruto,tasa_iva:item.tasaIva,tipo_item:item.tipoItem,denominacion:item.descripcion }))
     }
     const authorizationPreview = this.provider.buildAuthorizationPreview(invoiceRecord)
     authorizationPreview.payload.concepto = 1
@@ -544,7 +603,14 @@ class CuentaCorrienteAuthorizationService {
         tipoFacturacion:Number(header.tipo_fact_ctacte), fechaEmision:emissionDate, fechaVencimiento:record.period.firstDate,
         facturacionCompartida:Number(header.tipo_fact_ctacte) === 1,
         remitosFacturados, items,
-        idempotencyKey:buildIdempotencyKey({period:record.period,codCliente:header.cod_cliente,nroLugarEntrega:header.nro_lugar_entrega,tipo:fiscal.tipo})
+        idempotencyKey:buildIdempotencyKey({
+          period:record.period,
+          codCliente:header.cod_cliente,
+          nroLugarEntrega:header.nro_lugar_entrega,
+          tipo:fiscal.tipo,
+          revision:cancelled.length,
+          difConsumo: differenceQuantity
+        })
       }
     }
   }
@@ -572,15 +638,34 @@ class CuentaCorrienteAuthorizationService {
           observaciones:body.observaciones || [], errores:body.errores || []
         }
         const expectedCbteTipo = billPreview.bill.tipoComprobante === 'FA' ? 1 : 6
-        if (approval.resultado !== 'A' || approval.cbteNro !== expected.proximoComprobante || approval.ptoVta !== 7 || approval.cbteTipo !== expectedCbteTipo || !approval.cae || !approval.caeFchVto) {
+        if (approval.resultado === 'A' && approval.cbteNro !== expected.proximoComprobante) {
+          throw existingArcaAuthorizationError({
+            bill: billPreview.bill,
+            existingNumber: approval.cbteNro,
+            expectedNumber: expected.proximoComprobante
+          })
+        }
+        if (approval.resultado !== 'A' || approval.ptoVta !== 7 || approval.cbteTipo !== expectedCbteTipo || !approval.cae || !approval.caeFchVto) {
           throw new Error(`ARCA no aprobo ${series}-${expected.proximoComprobante}: ${JSON.stringify(body)}`)
         }
         const insert = this.repository.insertAuthorizedInvoice({ bill:billPreview.bill, approval })
         results.push({ ok:true,cod_cliente:billPreview.bill.codCliente,nro_lugar_entrega:billPreview.bill.nroLugarEntrega,tipo:billPreview.bill.tipoComprobante,prefijo:7,numero:approval.cbteNro,cae:approval.cae,caeFchVto:approval.caeFchVto,total:billPreview.total,observaciones:approval.observaciones,errores:approval.errores,insert })
       } catch (error) {
         const tipo = billPreview?.bill?.tipoComprobante || null
-        if (tipo) stopped.add(`${tipo}/7`)
-        results.push({ ok:false,cod_cliente:Number(selected.codCliente),nro_lugar_entrega:Number(selected.nroLugarEntrega),tipo,error:error instanceof Error ? error.message : String(error) })
+        const code = error && typeof error === 'object' ? error.code : null
+        // A prior ARCA authorization with this same stable key cannot be retried,
+        // but it must not stop unrelated candidates from reaching the next number.
+        if (tipo && code !== 'ARCA_EXISTING_NOT_PERSISTED') stopped.add(`${tipo}/7`)
+        results.push({
+          ok:false,
+          cod_cliente:Number(selected.codCliente),
+          nro_lugar_entrega:Number(selected.nroLugarEntrega),
+          tipo,
+          code,
+          existingNumber: error && typeof error === 'object' ? error.existingNumber || null : null,
+          expectedNumber: error && typeof error === 'object' ? error.expectedNumber || null : null,
+          error:error instanceof Error ? error.message : String(error)
+        })
       }
     }
     return {

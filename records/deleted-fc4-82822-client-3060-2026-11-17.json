@@ -1,0 +1,35 @@
+{
+  "reason": "El usuario indico que la factura del cliente 3060 no era real.",
+  "deleted_at": "2026-11-17",
+  "venta": {
+    "tipo_comprobante": "FC",
+    "prefijo": 4,
+    "numero": 82822,
+    "fecha_operacion": "2026-10-18T00:00:00",
+    "cod_cliente": 3060,
+    "nro_lugar_entrega": 1,
+    "fecha_vencimiento": "2026-10-16T00:00:00",
+    "remitos_facturados": null,
+    "Mcampo_control": null,
+    "cae": null,
+    "fecha_vencimiento_cae": null,
+    "tipo_facturacion": 2,
+    "numero_ci": null,
+    "saca_v": null
+  },
+  "items": [
+    {
+      "tipo_comprobante": "FC",
+      "prefijo": 4,
+      "numero": 82822,
+      "orden": 1,
+      "cod_item": 13,
+      "cantidad": 1,
+      "precio": 36000,
+      "importe": 36000,
+      "tasa_iva": 21,
+      "litros_abonados": 80,
+      "saca_vi": null
+    }
+  ]
+}

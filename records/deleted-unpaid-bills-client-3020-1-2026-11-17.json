@@ -1,0 +1,95 @@
+{
+  "reason": "El usuario solicito eliminar las facturas totalmente impagas de 3020/1.",
+  "deleted_at": "2026-11-17",
+  "ventas": [
+    {
+      "tipo_comprobante": "FC",
+      "prefijo": 4,
+      "numero": 82203,
+      "fecha_operacion": "2026-09-13T00:00:00",
+      "cod_cliente": 3020,
+      "nro_lugar_entrega": 1,
+      "fecha_vencimiento": "2026-09-17T00:00:00",
+      "remitos_facturados": null,
+      "Mcampo_control": null,
+      "cae": null,
+      "fecha_vencimiento_cae": null,
+      "tipo_facturacion": 2,
+      "numero_ci": null,
+      "saca_v": null
+    },
+    {
+      "tipo_comprobante": "FC",
+      "prefijo": 4,
+      "numero": 82752,
+      "fecha_operacion": "2026-10-12T00:00:00",
+      "cod_cliente": 3020,
+      "nro_lugar_entrega": 1,
+      "fecha_vencimiento": "2026-10-17T00:00:00",
+      "remitos_facturados": null,
+      "Mcampo_control": null,
+      "cae": null,
+      "fecha_vencimiento_cae": null,
+      "tipo_facturacion": 2,
+      "numero_ci": null,
+      "saca_v": null
+    },
+    {
+      "tipo_comprobante": "FC",
+      "prefijo": 4,
+      "numero": 83336,
+      "fecha_operacion": "2026-11-12T00:00:00",
+      "cod_cliente": 3020,
+      "nro_lugar_entrega": 1,
+      "fecha_vencimiento": "2026-11-17T00:00:00",
+      "remitos_facturados": null,
+      "Mcampo_control": null,
+      "cae": null,
+      "fecha_vencimiento_cae": null,
+      "tipo_facturacion": 2,
+      "numero_ci": null,
+      "saca_v": null
+    }
+  ],
+  "items": [
+    {
+      "tipo_comprobante": "FC",
+      "prefijo": 4,
+      "numero": 82203,
+      "orden": 1,
+      "cod_item": 22,
+      "cantidad": 1,
+      "precio": 35000,
+      "importe": 35000,
+      "tasa_iva": 21,
+      "litros_abonados": 80,
+      "saca_vi": null
+    },
+    {
+      "tipo_comprobante": "FC",
+      "prefijo": 4,
+      "numero": 82752,
+      "orden": 1,
+      "cod_item": 22,
+      "cantidad": 1,
+      "precio": 35000,
+      "importe": 35000,
+      "tasa_iva": 21,
+      "litros_abonados": 80,
+      "saca_vi": null
+    },
+    {
+      "tipo_comprobante": "FC",
+      "prefijo": 4,
+      "numero": 83336,
+      "orden": 1,
+      "cod_item": 13,
+      "cantidad": 1,
+      "precio": 38000,
+      "importe": 38000,
+      "tasa_iva": 21,
+      "litros_abonados": 80,
+      "saca_vi": null
+    }
+  ]
+}

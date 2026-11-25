@@ -11,6 +11,7 @@ from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 import pyodbc
 
 from comprobante_ocr import (
+    average_line_confidence,
     merge_ocr_attempts,
     normalize_account_digits,
     ocr_data_to_lines,
@@ -633,7 +634,10 @@ def _build_ocr_attempts(pil_image: Any) -> List[Tuple[str, Any, str]]:
     gray = base.convert("L")
     scaled = _autocontrast_image(_scale_image(gray, 2))
     top_region = _crop_by_ratio(base, 0.05, 0.05, 0.70, 0.30).convert("L")
+    amount_region = _crop_by_ratio(base, 0.034, 0.256, 0.338, 0.406).convert("L")
+    amount_wide_region = _crop_by_ratio(base, 0.02, 0.22, 0.42, 0.40).convert("L")
     date_region = _crop_by_ratio(base, 0.02, 0.46, 0.32, 0.61)
+    date_compact_region = _crop_by_ratio(base, 0.02, 0.49, 0.36, 0.58).convert("L")
     account_region = _crop_by_ratio(base, 0.05, 0.33, 0.78, 0.56).convert("L")
 
     return [
@@ -642,9 +646,20 @@ def _build_ocr_attempts(pil_image: Any) -> List[Tuple[str, Any, str]]:
         ("full_scaled_sparse", scaled, "--psm 11"),
         ("top_scaled", _autocontrast_image(_scale_image(top_region, 3)), "--psm 6"),
         (
+            "amount_wide_compact",
+            _scale_image(amount_wide_region, 6),
+            "--psm 13 -c tessedit_char_whitelist=$0123456789.,",
+        ),
+        ("amount_compact", _autocontrast_image(_scale_image(amount_region, 6)), "--psm 13"),
+        (
             "date_scaled",
             _autocontrast_image(_scale_image(date_region.convert("L"), 3)),
             "--psm 6",
+        ),
+        (
+            "date_compact",
+            _scale_image(date_compact_region, 6),
+            "--psm 7",
         ),
         (
             "date_masked",
@@ -653,6 +668,28 @@ def _build_ocr_attempts(pil_image: Any) -> List[Tuple[str, Any, str]]:
         ),
         ("account_scaled", _autocontrast_image(_scale_image(account_region, 3)), "--psm 6"),
     ]
+
+
+def _normalize_compact_amount_text(value: str) -> str:
+    """Keep a trustworthy superscript-cent amount readable by the shared parser."""
+    compact = re.sub(r"[^0-9$§.]", "", value or "")
+    if re.fullmatch(r"[$§]\d{1,3}(?:\.\d{3})+\d{2}", compact):
+        return compact
+
+    digits = re.sub(r"\D", "", compact)
+    if (
+        compact.startswith(("$", "§"))
+        and compact.count(".") >= 2
+        and len(digits) >= 6
+    ):
+        whole, cents = digits[:-2], digits[-2:]
+        if len(whole) >= 4:
+            groups = []
+            while whole:
+                groups.append(whole[-3:])
+                whole = whole[:-3]
+            return f"${'.'.join(reversed(groups))}{cents}"
+    return value
 
 
 def _read_ocr_attempts(pil_image: Any) -> List[Dict[str, Any]]:
@@ -674,6 +711,11 @@ def _read_ocr_attempts(pil_image: Any) -> List[Dict[str, Any]]:
 
         lines = ocr_data_to_lines(ocr_data)
         text = "\n".join(str(line["text"]) for line in lines).strip()
+        if name.startswith("amount_"):
+            normalized_text = _normalize_compact_amount_text(text)
+            if normalized_text != text:
+                text = normalized_text
+                lines = [{"index": 0, "text": text, "confidence": average_line_confidence(lines)}]
         if text:
             attempts.append({"name": name, "text": text, "lines": lines})
 
@@ -1397,6 +1439,7 @@ def list_identified_transferencias(pool: ConnectionPool) -> Dict[str, Any]:
                 t.id_transferencia,
                 t.cvu_cbu,
                 t.monto,
+                t.retenciones,
                 t.fecha,
                 t.nombre_asociado,
                 t.estado,
@@ -1532,6 +1575,7 @@ def list_transfer_ventas(
     cod_cliente: Any,
     nro_lugar_entrega: Any,
     cvu_cbu: Any = "",
+    include_all: Any = False,
 ) -> Dict[str, Any]:
     try:
         parsed_cod_cliente = int(cod_cliente)
@@ -1548,6 +1592,8 @@ def list_transfer_ventas(
         return {"error": "connection_failed", "details": exc.details}
 
     account_value = str(cvu_cbu or "").strip()
+    include_all_ventas = bool(include_all)
+    date_filter = "" if include_all_ventas else "WHERE v.fecha_vencimiento >= DATEADD(month, -12, GETDATE())"
 
     location_cte = """
             WITH linked_locations AS (
@@ -1640,7 +1686,7 @@ def list_transfer_ventas(
             INNER JOIN expanded_locations AS loc
                 ON loc.cod_cliente = v.cod_cliente
                AND loc.nro_lugar_entrega = v.nro_lugar_entrega
-            WHERE v.fecha_vencimiento >= DATEADD(month, -12, GETDATE())
+            """ + date_filter + """
             ORDER BY v.fecha_vencimiento DESC, v.prefijo DESC, v.numero DESC;
             """,
             (
@@ -1713,6 +1759,178 @@ def list_transfer_ventas(
             "rows": rows,
             "address_columns": address_columns,
             "addresses": addresses,
+        }
+    except pyodbc.Error as exc:
+        pool.discard(conn)
+        conn = None
+        return {"error": "db_execute_failed", "details": str(exc)}
+    finally:
+        _close_cursor(cursor)
+        pool.release(conn)
+
+
+def find_cobro_venta(
+    pool: ConnectionPool,
+    tipo_comprobante: Any,
+    prefijo: Any,
+    numero: Any,
+) -> Dict[str, Any]:
+    try:
+        tipo, parsed_prefijo, parsed_numero = _parse_comprobante_parts(
+            tipo_comprobante, prefijo, numero
+        )
+    except ValueError as exc:
+        return {"error": "invalid_params", "details": str(exc)}
+
+    try:
+        conn = pool.acquire()
+    except ConnectionAcquireError as exc:
+        return {"error": "connection_failed", "details": exc.details}
+
+    cursor: Optional['pyodbc.Cursor'] = None
+    try:
+        cursor = conn.cursor()
+        cursor.execute("SET LOCK_TIMEOUT 5000;")
+        cursor.execute(
+            """
+            SELECT TOP (1)
+                LTRIM(RTRIM(v.tipo_comprobante)) AS tipo_comprobante,
+                v.prefijo,
+                v.numero,
+                v.cod_cliente,
+                v.nro_lugar_entrega,
+                LTRIM(RTRIM(COALESCE(c.razon_social, ''))) AS razon_social,
+                LTRIM(RTRIM(CONCAT(
+                    COALESCE(NULLIF(LTRIM(RTRIM(ca.nombre)), ''), ''),
+                    CASE WHEN le.numeropuerta IS NULL OR le.numeropuerta = 0
+                        THEN '' ELSE CONCAT(' ', CONVERT(varchar(20), le.numeropuerta)) END,
+                    CASE WHEN NULLIF(LTRIM(RTRIM(COALESCE(le.observ_domicilio, ''))), '') IS NULL
+                        THEN '' ELSE CONCAT(' ', LTRIM(RTRIM(le.observ_domicilio))) END,
+                    CASE WHEN NULLIF(LTRIM(RTRIM(COALESCE(le.[2observ_domicilio], ''))), '') IS NULL
+                        THEN '' ELSE CONCAT(' ', LTRIM(RTRIM(le.[2observ_domicilio]))) END,
+                    CASE WHEN NULLIF(LTRIM(RTRIM(COALESCE(m.nombre, ''))), '') IS NULL
+                        THEN '' ELSE CONCAT(' - ', LTRIM(RTRIM(m.nombre))) END
+                ))) AS direccion,
+                v.Mcampo_control,
+                COALESCE((
+                    SELECT SUM(COALESCE(vi.importe, 0))
+                    FROM dbo.VentasItems AS vi
+                    WHERE vi.tipo_comprobante = v.tipo_comprobante
+                      AND vi.prefijo = v.prefijo
+                      AND vi.numero = v.numero
+                ), 0) AS monto,
+                COALESCE((
+                    SELECT SUM(COALESCE(ca.importe_aplicado, 0))
+                    FROM dbo.CobrosAplicados AS ca
+                    WHERE ca.tipo_comprobante = v.tipo_comprobante
+                      AND ca.prefijo = v.prefijo
+                      AND ca.numero = v.numero
+                ), 0) AS importe_aplicado
+            FROM dbo.Ventas AS v
+            INNER JOIN dbo.Cliente AS c
+                ON c.cod_cliente = v.cod_cliente
+            INNER JOIN dbo.LugarEntrega AS le
+                ON le.cod_cliente = v.cod_cliente
+               AND le.nro_lugar_entrega = v.nro_lugar_entrega
+            LEFT JOIN dbo.Calle AS ca
+                ON ca.cod_municipio = le.cod_municipio
+               AND ca.cod_calle = le.cod_calle
+            LEFT JOIN dbo.Municipio AS m
+                ON m.cod_municipio = le.cod_municipio
+            WHERE LTRIM(RTRIM(v.tipo_comprobante)) = ?
+              AND v.prefijo = ?
+              AND v.numero = ?;
+            """,
+            (tipo, parsed_prefijo, parsed_numero),
+        )
+        row = cursor.fetchone()
+        if row is None:
+            return {
+                "error": "venta_not_found",
+                "details": f"No existe la venta {tipo} {parsed_prefijo} {parsed_numero}.",
+            }
+        columns = [column[0] for column in cursor.description]
+        return {"venta": _serialize_db_row(columns, row)}
+    except pyodbc.Error as exc:
+        pool.discard(conn)
+        conn = None
+        return {"error": "db_execute_failed", "details": str(exc)}
+    finally:
+        _close_cursor(cursor)
+        pool.release(conn)
+
+
+def search_cobro_ventas(pool: ConnectionPool, query: Any) -> Dict[str, Any]:
+    raw_query = str(query or "").strip()
+    normalized_query = re.sub(r"[^A-Z0-9]", "", raw_query.upper())
+    if len(normalized_query) < 2:
+        return {"rows": []}
+
+    try:
+        conn = pool.acquire()
+    except ConnectionAcquireError as exc:
+        return {"error": "connection_failed", "details": exc.details}
+
+    cursor: Optional['pyodbc.Cursor'] = None
+    try:
+        cursor = conn.cursor()
+        cursor.execute("SET LOCK_TIMEOUT 5000;")
+        cursor.execute(
+            """
+            SELECT TOP (12)
+                LTRIM(RTRIM(v.tipo_comprobante)) AS tipo_comprobante,
+                v.prefijo,
+                v.numero,
+                v.cod_cliente,
+                v.nro_lugar_entrega,
+                LTRIM(RTRIM(COALESCE(c.razon_social, ''))) AS razon_social,
+                LTRIM(RTRIM(CONCAT(
+                    COALESCE(NULLIF(LTRIM(RTRIM(ca.nombre)), ''), ''),
+                    CASE WHEN le.numeropuerta IS NULL OR le.numeropuerta = 0
+                        THEN '' ELSE CONCAT(' ', CONVERT(varchar(20), le.numeropuerta)) END,
+                    CASE WHEN NULLIF(LTRIM(RTRIM(COALESCE(le.observ_domicilio, ''))), '') IS NULL
+                        THEN '' ELSE CONCAT(' ', LTRIM(RTRIM(le.observ_domicilio))) END,
+                    CASE WHEN NULLIF(LTRIM(RTRIM(COALESCE(le.[2observ_domicilio], ''))), '') IS NULL
+                        THEN '' ELSE CONCAT(' ', LTRIM(RTRIM(le.[2observ_domicilio]))) END
+                ))) AS direccion,
+                COALESCE((
+                    SELECT SUM(COALESCE(vi.importe, 0))
+                    FROM dbo.VentasItems AS vi
+                    WHERE vi.tipo_comprobante = v.tipo_comprobante
+                      AND vi.prefijo = v.prefijo
+                      AND vi.numero = v.numero
+                ), 0) - COALESCE((
+                    SELECT SUM(COALESCE(ca.importe_aplicado, 0))
+                    FROM dbo.CobrosAplicados AS ca
+                    WHERE ca.tipo_comprobante = v.tipo_comprobante
+                      AND ca.prefijo = v.prefijo
+                      AND ca.numero = v.numero
+                ), 0) AS deuda
+            FROM dbo.Ventas AS v
+            INNER JOIN dbo.Cliente AS c
+                ON c.cod_cliente = v.cod_cliente
+            INNER JOIN dbo.LugarEntrega AS le
+                ON le.cod_cliente = v.cod_cliente
+               AND le.nro_lugar_entrega = v.nro_lugar_entrega
+            LEFT JOIN dbo.Calle AS ca
+                ON ca.cod_municipio = le.cod_municipio
+               AND ca.cod_calle = le.cod_calle
+            WHERE v.Mcampo_control IS NULL
+              AND LTRIM(RTRIM(v.tipo_comprobante)) NOT IN ('NA', 'NB', 'NC')
+              AND REPLACE(REPLACE(REPLACE(
+                    UPPER(CONCAT(
+                        LTRIM(RTRIM(v.tipo_comprobante)),
+                        CONVERT(varchar(20), v.prefijo),
+                        CONVERT(varchar(20), v.numero)
+                    )), '/', ''), '-', ''), ' ', '') LIKE '%' + ? + '%'
+            ORDER BY v.fecha_vencimiento DESC, v.prefijo DESC, v.numero DESC;
+            """,
+            (normalized_query,),
+        )
+        columns = [column[0] for column in cursor.description]
+        return {
+            "columns": columns,
+            "rows": [_serialize_db_row(columns, row) for row in cursor.fetchall()],
         }
     except pyodbc.Error as exc:
         pool.discard(conn)
@@ -1799,9 +2017,59 @@ def _parse_comprobante_parts(
 
 def _decimal_from_any(value: Any, field_name: str) -> Decimal:
     try:
+        if isinstance(value, str):
+            raw = value.strip().replace(" ", "")
+            separator_index = max(raw.rfind(","), raw.rfind("."))
+            if separator_index >= 0:
+                integer = raw[:separator_index].replace(",", "").replace(".", "")
+                decimal = raw[separator_index + 1:].replace(",", "").replace(".", "")
+                normalized = f"{integer or '0'}.{decimal}"
+            else:
+                normalized = raw
+            return Decimal(normalized)
         return Decimal(str(value))
     except (InvalidOperation, TypeError, ValueError) as exc:
         raise ValueError(f"{field_name} must be numeric.") from exc
+
+
+def _parse_retenciones(value: Any) -> Tuple[Optional[List[Decimal]], Optional[Dict[str, str]]]:
+    raw_values = value if isinstance(value, list) else [value]
+    parsed: List[Decimal] = []
+    try:
+        for index, raw_value in enumerate(raw_values, start=1):
+            amount = _decimal_from_any(raw_value, f"retencion {index}")
+            if amount < 0:
+                return None, {
+                    "error": "invalid_params",
+                    "details": "Cada retencion debe ser mayor o igual a cero.",
+                }
+            if amount > 0:
+                parsed.append(amount)
+    except ValueError as exc:
+        return None, {"error": "invalid_params", "details": str(exc)}
+    return parsed, None
+
+
+def _parse_cobro_date(value: Any) -> Tuple[Optional[datetime], Optional[Dict[str, str]]]:
+    if value in (None, ""):
+        return datetime.now().replace(microsecond=0), None
+
+    if isinstance(value, datetime):
+        return value.replace(microsecond=0), None
+    if isinstance(value, date):
+        return datetime.combine(value, datetime.min.time()), None
+
+    raw = str(value).strip()
+    for date_format in ("%Y-%m-%d", "%d/%m/%Y"):
+        try:
+            return datetime.strptime(raw, date_format), None
+        except ValueError:
+            continue
+
+    return None, {
+        "error": "invalid_params",
+        "details": "receipt_date must be a date in YYYY-MM-DD or DD/MM/YYYY format",
+    }
 
 
 def apply_transfer_payment(
@@ -1809,9 +2077,13 @@ def apply_transfer_payment(
     receipt_comprobante: Any,
     receipt_client: Any,
     transfer_amount: Any,
+    retenciones: Any,
     selected_ventas: Any,
     transfer_id: Any = None,
     receipt_assignments: Any = None,
+    receipt_date_value: Any = None,
+    retention_entries: Any = None,
+    declared_total_amount: Optional[Decimal] = None,
 ) -> Dict[str, Any]:
     if not isinstance(selected_ventas, list) or len(selected_ventas) == 0:
         return {
@@ -1836,7 +2108,17 @@ def apply_transfer_payment(
 
     try:
         wire_amount = _decimal_from_any(transfer_amount, "transfer_amount")
+        retenciones_values, retenciones_error = _parse_retenciones(
+            retenciones if retention_entries is None else retention_entries
+        )
+        if retenciones_error:
+            return retenciones_error
+        assert retenciones_values is not None
+        retenciones_amount = sum(retenciones_values, Decimal("0"))
         parsed_transfer_id = int(transfer_id) if transfer_id not in (None, "") else None
+        receipt_date, receipt_date_error = _parse_cobro_date(receipt_date_value)
+        if receipt_date_error:
+            return receipt_date_error
 
         assignment_records: List[Dict[str, Any]] = []
         selected_keys: List[Tuple[str, int, int]] = []
@@ -1962,10 +2244,16 @@ def apply_transfer_payment(
             "details": "receipt client codCliente and nroLugarEntrega must be integers.",
         }
 
-    if wire_amount <= 0:
+    if wire_amount < 0:
         return {
             "error": "invalid_params",
-            "details": "transfer_amount must be greater than zero.",
+            "details": "transfer_amount must be greater than or equal to zero.",
+        }
+
+    if wire_amount + retenciones_amount <= 0:
+        return {
+            "error": "invalid_params",
+            "details": "El importe del cobro mas las retenciones debe ser mayor que cero.",
         }
 
     if parsed_transfer_id is not None and parsed_transfer_id <= 0:
@@ -1974,7 +2262,17 @@ def apply_transfer_payment(
             "details": "transfer_id must be greater than zero.",
         }
 
-    receipt_date = datetime.now().replace(microsecond=0)
+    if declared_total_amount is not None:
+        if len(assignment_records) != 1:
+            return {
+                "error": "invalid_params",
+                "details": "El resumen del cobro debe corresponder a un unico comprobante.",
+            }
+        if declared_total_amount != wire_amount + retenciones_amount:
+            return {
+                "error": "invalid_params",
+                "details": "El total del cobro no coincide con recibido mas retenciones.",
+            }
 
     try:
         conn = pool.acquire()
@@ -1991,7 +2289,9 @@ def apply_transfer_payment(
                 """
                 SELECT TOP (1)
                     estado,
-                    fecha
+                    fecha,
+                    monto,
+                    retenciones
                 FROM dbo.Transferencias WITH (UPDLOCK, HOLDLOCK)
                 WHERE id_transferencia = ?;
                 """,
@@ -2012,6 +2312,14 @@ def apply_transfer_payment(
                     "error": "transferencia_already_loaded",
                     "details": "La transferencia seleccionada ya fue cargada.",
                 }
+            database_wire_amount = Decimal(str(transfer_row.monto or 0))
+            if database_wire_amount <= 0:
+                conn.rollback()
+                return {
+                    "error": "transferencia_invalid_amount",
+                    "details": "La transferencia identificada no tiene un monto valido.",
+                }
+            wire_amount = database_wire_amount
             transfer_fecha = getattr(transfer_row, "fecha", None)
             if isinstance(transfer_fecha, datetime):
                 receipt_date = transfer_fecha.replace(microsecond=0)
@@ -2093,6 +2401,13 @@ def apply_transfer_payment(
                 }
 
             control = str(row.Mcampo_control or "").strip().upper()
+            venta_tipo = str(row.tipo_comprobante or "").strip().upper()
+            if venta_tipo in {"NA", "NB", "NC"}:
+                conn.rollback()
+                return {
+                    "error": "credit_note_not_collectible",
+                    "details": f"La nota de credito {tipo} {prefijo} {numero} no se puede cobrar.",
+                }
             if control:
                 conn.rollback()
                 return {
@@ -2159,9 +2474,11 @@ def apply_transfer_payment(
                 record["assignment"] = assignment
             assignment["venta_records"] = assignment_venta_records
 
-        remaining = wire_amount
+        available_amount = wire_amount + retenciones_amount
+        remaining = available_amount
         applied_rows: List[Dict[str, Any]] = []
         inserted_cobros: List[Dict[str, Any]] = []
+        inserted_retenciones = 0
         paid_updates = 0
 
         ordered_venta_records = sorted(
@@ -2235,7 +2552,7 @@ def apply_transfer_payment(
                     numero_ci,
                     saca_ca
                 )
-                VALUES (?, ?, ?, ?, ?, ?, ?, NULL, NULL);
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, NULL);
                 """,
                 (
                     assignment["receipt_tipo"],
@@ -2245,6 +2562,9 @@ def apply_transfer_payment(
                     record["prefijo"],
                     record["numero"],
                     apply_amount,
+                    assignment["receipt_numero"]
+                    if assignment["receipt_tipo"] == "CI" and assignment["receipt_prefijo"] == 0
+                    else None,
                 ),
             )
 
@@ -2287,16 +2607,108 @@ def apply_transfer_payment(
                 "details": "No se pudo aplicar ningun importe.",
             }
 
+        if retenciones_amount > 0:
+            assignment_by_receipt = {
+                (
+                    assignment["receipt_tipo"],
+                    assignment["receipt_prefijo"],
+                    assignment["receipt_numero"],
+                ): assignment
+                for assignment in assignment_records
+            }
+            applied_by_receipt: Dict[Tuple[str, int, int], Decimal] = {}
+            for row in applied_rows:
+                receipt_key = (
+                    row["tipo_comprobante_cobro"],
+                    row["prefijo_recibo"],
+                    row["numero_recibo"],
+                )
+                applied_by_receipt[receipt_key] = (
+                    applied_by_receipt.get(receipt_key, Decimal("0"))
+                    + Decimal(str(row["importe_aplicado"]))
+                )
+
+            receipt_keys = [
+                key
+                for key in assignment_by_receipt
+                if applied_by_receipt.get(key, Decimal("0")) > 0
+            ]
+            total_applied = sum(
+                (applied_by_receipt[key] for key in receipt_keys),
+                Decimal("0"),
+            )
+            if not receipt_keys or total_applied <= 0:
+                conn.rollback()
+                return {
+                    "error": "retencion_without_cobro",
+                    "details": "No se pudo registrar la retencion sin un comprobante de cobro.",
+                }
+
+            for retention_amount in retenciones_values:
+                allocated_amount = Decimal("0")
+                for index, receipt_key in enumerate(receipt_keys):
+                    if index == len(receipt_keys) - 1:
+                        allocation = retention_amount - allocated_amount
+                    else:
+                        allocation = (
+                            retention_amount
+                            * applied_by_receipt[receipt_key]
+                            / total_applied
+                        ).quantize(Decimal("0.01"))
+                        allocated_amount += allocation
+                    if allocation <= 0:
+                        continue
+                    cursor.execute(
+                        """
+                        INSERT INTO dbo.Retenciones
+                        (
+                            tipo_comprobante_cobro,
+                            prefijo_recibo,
+                            numero_recibo,
+                            importe
+                        )
+                        VALUES (?, ?, ?, ?);
+                        """,
+                        (*receipt_key, allocation),
+                    )
+                    inserted_retenciones += cursor.rowcount if cursor.rowcount is not None else 1
+
+        if declared_total_amount is not None:
+            assignment = assignment_records[0]
+            cursor.execute(
+                """
+                INSERT INTO dbo.CobrosImportes
+                (
+                    tipo_comprobante_cobro,
+                    prefijo_recibo,
+                    numero_recibo,
+                    importe_total,
+                    importe_recibido,
+                    importe_retenciones
+                )
+                VALUES (?, ?, ?, ?, ?, ?);
+                """,
+                (
+                    assignment["receipt_tipo"],
+                    assignment["receipt_prefijo"],
+                    assignment["receipt_numero"],
+                    declared_total_amount,
+                    wire_amount,
+                    retenciones_amount,
+                ),
+            )
+
         transferencias_updated = 0
         if parsed_transfer_id is not None:
             cursor.execute(
                 """
                 UPDATE dbo.Transferencias
-                SET estado = 'CARGADA'
+                SET estado = 'CARGADA',
+                    retenciones = ?
                 WHERE id_transferencia = ?
                   AND estado = 'NO-CARGADA';
                 """,
-                (parsed_transfer_id,),
+                (retenciones_amount, parsed_transfer_id),
             )
             transferencias_updated = cursor.rowcount if cursor.rowcount is not None else 0
 
@@ -2310,6 +2722,11 @@ def apply_transfer_payment(
             "inserted_cobros_aplicados": len(applied_rows),
             "updated_ventas": paid_updates,
             "updated_transferencias": transferencias_updated,
+            "inserted_retenciones": inserted_retenciones,
+            "retenciones_prorrateadas": retenciones_amount > 0 and len(inserted_cobros) > 1,
+            "retenciones": str(retenciones_amount),
+            "total_cobro": str(wire_amount + retenciones_amount),
+            "available_transfer_amount": str(available_amount),
             "remaining_transfer_amount": str(remaining),
         }
     except pyodbc.Error as exc:
@@ -3193,13 +3610,38 @@ def _handle_list_transfer_ventas(
     pool: ConnectionPool,
     params: Sequence[Any],
 ) -> Dict[str, Any]:
-    if not 2 <= len(params) <= 3:
+    if not 2 <= len(params) <= 4:
         return {
             "error": "invalid_params",
-            "details": "list_transfer_ventas expects cod_cliente, nro_lugar_entrega and optional cvu_cbu",
+            "details": "list_transfer_ventas expects cod_cliente, nro_lugar_entrega, optional cvu_cbu and optional include_all",
         }
-    cvu_cbu = params[2] if len(params) == 3 else ""
-    return list_transfer_ventas(pool, params[0], params[1], cvu_cbu)
+    cvu_cbu = params[2] if len(params) >= 3 else ""
+    include_all = params[3] if len(params) == 4 else False
+    return list_transfer_ventas(pool, params[0], params[1], cvu_cbu, include_all)
+
+
+def _handle_find_cobro_venta(
+    pool: ConnectionPool,
+    params: Sequence[Any],
+) -> Dict[str, Any]:
+    if len(params) != 3:
+        return {
+            "error": "invalid_params",
+            "details": "find_cobro_venta expects tipo_comprobante, prefijo and numero",
+        }
+    return find_cobro_venta(pool, params[0], params[1], params[2])
+
+
+def _handle_search_cobro_ventas(
+    pool: ConnectionPool,
+    params: Sequence[Any],
+) -> Dict[str, Any]:
+    if len(params) != 1:
+        return {
+            "error": "invalid_params",
+            "details": "search_cobro_ventas expects a query",
+        }
+    return search_cobro_ventas(pool, params[0])
 
 
 def _handle_check_cobro_comprobante(
@@ -3218,21 +3660,70 @@ def _handle_apply_transfer_payment(
     pool: ConnectionPool,
     params: Sequence[Any],
 ) -> Dict[str, Any]:
-    if not 4 <= len(params) <= 6:
+    if not 5 <= len(params) <= 8:
         return {
             "error": "invalid_params",
-            "details": "apply_transfer_payment expects receipt_comprobante, receipt_client, transfer_amount, selected_ventas, optional transfer_id and optional receipt_assignments",
+            "details": "apply_transfer_payment expects receipt_comprobante, receipt_client, transfer_amount, retenciones, selected_ventas, optional transfer_id, optional receipt_assignments and optional receipt_date",
         }
-    transfer_id = params[4] if len(params) >= 5 else None
-    receipt_assignments = params[5] if len(params) == 6 else None
+    transfer_id = params[5] if len(params) >= 6 else None
+    receipt_assignments = params[6] if len(params) >= 7 else None
+    receipt_date = params[7] if len(params) == 8 else None
     return apply_transfer_payment(
         pool,
         params[0],
         params[1],
         params[2],
         params[3],
+        params[4],
         transfer_id,
         receipt_assignments,
+        receipt_date,
+    )
+
+
+def _handle_create_retention_cobro(
+    pool: ConnectionPool,
+    params: Sequence[Any],
+) -> Dict[str, Any]:
+    if len(params) != 6:
+        return {
+            "error": "invalid_params",
+            "details": "create_retention_cobro expects receipt_comprobante, receipt_client, amount, retenciones, selected_ventas and receipt_date",
+        }
+    try:
+        total_amount = _decimal_from_any(params[2], "total_amount")
+        retention_entries, retenciones_error = _parse_retenciones(params[3])
+        if retenciones_error:
+            return retenciones_error
+        assert retention_entries is not None
+    except ValueError as exc:
+        return {"error": "invalid_params", "details": str(exc)}
+
+    retained_amount = sum(retention_entries, Decimal("0"))
+    received_amount = total_amount - retained_amount
+    if total_amount <= 0:
+        return {
+            "error": "invalid_params",
+            "details": "El total del cobro debe ser mayor que cero.",
+        }
+    if received_amount < 0:
+        return {
+            "error": "invalid_params",
+            "details": "Las retenciones no pueden superar el total del cobro.",
+        }
+
+    return apply_transfer_payment(
+        pool,
+        params[0],
+        params[1],
+        received_amount,
+        retained_amount,
+        params[4],
+        None,
+        None,
+        params[5],
+        retention_entries,
+        total_amount,
     )
 
 
@@ -3285,8 +3776,11 @@ COMMAND_HANDLERS: Dict[str, Callable[[ConnectionPool, Sequence[Any]], Dict[str, 
     "list_identified_transferencias": _handle_list_identified_transferencias,
     "list_transfer_address_candidates": _handle_list_transfer_address_candidates,
     "list_transfer_ventas": _handle_list_transfer_ventas,
+    "find_cobro_venta": _handle_find_cobro_venta,
+    "search_cobro_ventas": _handle_search_cobro_ventas,
     "check_cobro_comprobante": _handle_check_cobro_comprobante,
     "apply_transfer_payment": _handle_apply_transfer_payment,
+    "create_retention_cobro": _handle_create_retention_cobro,
     "assign_transferencia_account": _handle_assign_transferencia_account,
     "traer_facultad_facturas": _handle_traer_facultad_facturas,
     "ingresar_registro_hoja_de_ruta": _handle_ingresar_registro_hoja_de_ruta,

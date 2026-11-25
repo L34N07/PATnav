@@ -252,6 +252,28 @@ BEGIN
 END;
 GO
 
+IF COL_LENGTH(N'dbo.Transferencias', N'retenciones') IS NULL
+BEGIN
+    ALTER TABLE dbo.Transferencias
+    ADD retenciones decimal(18, 2) NOT NULL
+        CONSTRAINT DF_Transferencias_Retenciones DEFAULT (0) WITH VALUES;
+END;
+GO
+
+IF NOT EXISTS
+(
+    SELECT 1
+    FROM sys.check_constraints
+    WHERE parent_object_id = OBJECT_ID(N'dbo.Transferencias')
+      AND name = N'CK_Transferencias_Retenciones'
+)
+BEGIN
+    ALTER TABLE dbo.Transferencias WITH CHECK
+    ADD CONSTRAINT CK_Transferencias_Retenciones
+        CHECK (retenciones >= 0);
+END;
+GO
+
 UPDATE dbo.Transferencias
 SET estado = CASE
     WHEN UPPER(LTRIM(RTRIM(estado))) = 'CARGADA' THEN 'CARGADA'
@@ -321,4 +343,85 @@ WHERE cod_cliente IS NULL
   AND nro_lugar_entrega IS NULL
   AND cvu_cbu IS NULL
   AND orden = 0;
+GO
+
+/*
+   Retenciones are accounted separately from the bank transfer amount.  A receipt
+   may have more than one retention record as future workflows can distinguish
+   taxes without changing the receipt or its applications.
+*/
+IF OBJECT_ID(N'dbo.Retenciones', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.Retenciones
+    (
+        id_retencion bigint IDENTITY(1, 1) NOT NULL,
+        tipo_comprobante_cobro char(2) NOT NULL,
+        prefijo_recibo numeric(4, 0) NOT NULL,
+        numero_recibo numeric(8, 0) NOT NULL,
+        importe decimal(18, 2) NOT NULL,
+        fecha_registro datetime2(0) NOT NULL
+            CONSTRAINT DF_Retenciones_FechaRegistro DEFAULT (SYSDATETIME()),
+        observaciones nvarchar(250) NULL,
+
+        CONSTRAINT PK_Retenciones
+            PRIMARY KEY CLUSTERED (id_retencion),
+        CONSTRAINT FK_Retenciones_Cobros
+            FOREIGN KEY
+            (
+                tipo_comprobante_cobro,
+                prefijo_recibo,
+                numero_recibo
+            )
+            REFERENCES dbo.Cobros
+            (
+                tipo_comprobante_cobro,
+                prefijo_recibo,
+                numero_recibo
+            ),
+        CONSTRAINT CK_Retenciones_Importe
+            CHECK (importe > 0)
+    );
+
+    CREATE INDEX IX_Retenciones_Cobro
+        ON dbo.Retenciones
+        (
+            tipo_comprobante_cobro,
+            prefijo_recibo,
+            numero_recibo
+        );
+END;
+GO
+
+/* Summary supplied by the operator. Cobros legacy has no amount columns. */
+IF OBJECT_ID(N'dbo.CobrosImportes', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.CobrosImportes
+    (
+        tipo_comprobante_cobro char(2) NOT NULL,
+        prefijo_recibo numeric(4, 0) NOT NULL,
+        numero_recibo numeric(8, 0) NOT NULL,
+        importe_total decimal(18, 2) NOT NULL,
+        importe_recibido decimal(18, 2) NOT NULL,
+        importe_retenciones decimal(18, 2) NOT NULL,
+        fecha_registro datetime2(0) NOT NULL
+            CONSTRAINT DF_CobrosImportes_FechaRegistro DEFAULT (SYSDATETIME()),
+
+        CONSTRAINT PK_CobrosImportes
+            PRIMARY KEY CLUSTERED
+            (tipo_comprobante_cobro, prefijo_recibo, numero_recibo),
+        CONSTRAINT FK_CobrosImportes_Cobros
+            FOREIGN KEY
+            (tipo_comprobante_cobro, prefijo_recibo, numero_recibo)
+            REFERENCES dbo.Cobros
+            (tipo_comprobante_cobro, prefijo_recibo, numero_recibo),
+        CONSTRAINT CK_CobrosImportes_Importes
+            CHECK
+            (
+                importe_total > 0
+                AND importe_recibido >= 0
+                AND importe_retenciones >= 0
+                AND importe_total = importe_recibido + importe_retenciones
+            )
+    );
+END;
 GO

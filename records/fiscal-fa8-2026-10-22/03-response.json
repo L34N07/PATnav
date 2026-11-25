@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "statusCode": 200,
+  "statusMessage": "OK",
+  "response": {
+    "resultado": "A",
+    "cae": "86439017564245",
+    "caeFchVto": "20261101",
+    "cbteNro": 14523,
+    "ptoVta": 8,
+    "cbteTipo": 1,
+    "observaciones": [],
+    "errores": [],
+    "pdfUrl": null
+  }
+}

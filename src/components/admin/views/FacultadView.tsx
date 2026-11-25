@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react"
-import type { FacultadFactura, FacultadFacturasPayload } from "../../../global"
+import type { FacultadFactura } from "../../../global"
 import { useAutoDismissMessage } from "../../../hooks/useAutoDismissMessage"
 import StatusToasts from "../../StatusToasts"
 import DataTable from "../DataTable"
@@ -99,8 +99,6 @@ const toTableRow = (invoice: FacultadFactura): DataRow => ({
 export default function FacultadView() {
   const electronAPI = window.electronAPI
 
-  const [desde, setDesde] = useState("")
-  const [hasta, setHasta] = useState("")
   const [facturas, setFacturas] = useState<FacultadFactura[]>([])
   const [columnWidths, setColumnWidths] = useState<number[]>([...FACULTAD_TABLE_WIDTHS])
   const [selectedRowIndex, setSelectedRowIndex] = useState<number | null>(null)
@@ -134,21 +132,6 @@ export default function FacultadView() {
     setErrorMessage(null)
   }, [])
 
-  const payload = useMemo<FacultadFacturasPayload | null>(() => {
-    const desdeNumero = Number(desde)
-    const hastaNumero = Number(hasta)
-    if (
-      !Number.isInteger(desdeNumero) ||
-      !Number.isInteger(hastaNumero) ||
-      desdeNumero <= 0 ||
-      hastaNumero <= 0 ||
-      desdeNumero > hastaNumero
-    ) {
-      return null
-    }
-    return { desde: desdeNumero, hasta: hastaNumero }
-  }, [desde, hasta])
-
   const tableRows = useMemo(() => facturas.map(toTableRow), [facturas])
 
   const pdfDataUrl = useMemo(
@@ -156,7 +139,7 @@ export default function FacultadView() {
     [pdfPreviewBase64]
   )
 
-  const currentRangeLabel = useMemo(() => (payload ? `${payload.desde}-${payload.hasta}` : ""), [payload])
+  const currentRangeLabel = "CSV autorizado"
 
   const chooseSaveDirectory = useCallback(async () => {
     clearMessages()
@@ -187,19 +170,15 @@ export default function FacultadView() {
   const loadFacturas = useCallback(async () => {
     clearMessages()
 
-    if (!electronAPI?.listFacultadFacturas) {
+    if (!electronAPI?.listFacultadLedgerFacturas) {
       setErrorMessage("Servicio de Facultad no disponible.")
-      return
-    }
-    if (!payload) {
-      setErrorMessage("Ingrese un rango valido.")
       return
     }
 
     setIsLoading(true)
     setSelectedRowIndex(null)
     try {
-      const result = await electronAPI.listFacultadFacturas(payload)
+      const result = await electronAPI.listFacultadLedgerFacturas()
       if (result?.error) {
         throw new Error(result.details || result.error)
       }
@@ -213,23 +192,19 @@ export default function FacultadView() {
     } finally {
       setIsLoading(false)
     }
-  }, [clearMessages, electronAPI, payload])
+  }, [clearMessages, electronAPI])
 
   const previewPdf = useCallback(async () => {
     clearMessages()
 
-    if (!electronAPI?.previewFacultadFacturasPdf) {
+    if (!electronAPI?.previewFacultadLedgerFacturasPdf) {
       setErrorMessage("Servicio de PDF no disponible.")
-      return
-    }
-    if (!payload) {
-      setErrorMessage("Ingrese un rango valido.")
       return
     }
 
     setIsGeneratingPdf(true)
     try {
-      const result = await electronAPI.previewFacultadFacturasPdf(payload)
+      const result = await electronAPI.previewFacultadLedgerFacturasPdf()
       if (result?.error) {
         throw new Error(result.details || result.error)
       }
@@ -245,7 +220,7 @@ export default function FacultadView() {
     } finally {
       setIsGeneratingPdf(false)
     }
-  }, [clearMessages, currentRangeLabel, electronAPI, facturas, payload])
+  }, [clearMessages, currentRangeLabel, electronAPI, facturas])
 
   const savePdf = useCallback(async () => {
     clearMessages()
@@ -278,7 +253,11 @@ export default function FacultadView() {
         throw new Error(result.details || result.error)
       }
       const saved = result.saved ?? result.filePaths?.length ?? facturas.length
-      setStatusMessage(saved === 1 ? "PDF guardado correctamente." : `${saved} PDFs guardados correctamente.`)
+      setStatusMessage(
+        saved === 1
+          ? "PDF guardado correctamente junto al listado de puntos."
+          : `${saved} PDFs guardados junto al listado de puntos.`
+      )
     } catch (error) {
       console.error("No se pudo guardar el PDF de Facultad:", error)
       setErrorMessage(error instanceof Error ? error.message : "Error desconocido al guardar el PDF.")
@@ -307,44 +286,16 @@ export default function FacultadView() {
               <h2 className="facultad-title">Facultad</h2>
             </header>
 
-            <form
-              className="facultad-form"
-              onSubmit={event => {
-                event.preventDefault()
-                void loadFacturas()
-              }}
-            >
-              <label className="hoja-ruta-field">
-                Desde:
-                <input
-                  type="number"
-                  min="1"
-                  step="1"
-                  value={desde}
-                  onChange={event => setDesde(event.target.value)}
-                  disabled={isLoading || isGeneratingPdf}
-                />
-              </label>
-              <label className="hoja-ruta-field">
-                Hasta:
-                <input
-                  type="number"
-                  min="1"
-                  step="1"
-                  value={hasta}
-                  onChange={event => setHasta(event.target.value)}
-                  disabled={isLoading || isGeneratingPdf}
-                />
-              </label>
-              <button className="fetch-button facultad-form__button" type="submit" disabled={!payload || isLoading}>
-                {isLoading ? "Buscando..." : "Buscar"}
+            <div className="facultad-form">
+              <button className="fetch-button facultad-form__button" type="button" onClick={loadFacturas} disabled={isLoading}>
+                {isLoading ? "Cargando..." : "Cargar CSV autorizado"}
               </button>
-            </form>
+            </div>
           </section>
 
           <section className="facultad-panel facultad-panel--results">
             <header className="facultad-header">
-              <h3 className="facultad-title">Facturas FB 0007</h3>
+              <h3 className="facultad-title">Facturas autorizadas del CSV</h3>
             </header>
             <DataTable
               columns={[...FACULTAD_TABLE_COLUMNS]}
@@ -370,8 +321,8 @@ export default function FacultadView() {
 
         <aside className="sidebar loan-actions facultad-actions">
           <div className="loan-actions__button-group">
-            <span className="loan-actions__section-title">Rango</span>
-            <button className="fetch-button" type="button" onClick={previewPdf} disabled={!payload || isGeneratingPdf}>
+            <span className="loan-actions__section-title">PDF por factura</span>
+            <button className="fetch-button" type="button" onClick={previewPdf} disabled={isGeneratingPdf}>
               {isGeneratingPdf ? "Generando..." : "Previsualizar PDF"}
             </button>
           </div>
@@ -399,9 +350,9 @@ export default function FacultadView() {
             <header className="pdf-preview-modal__header">
               <div className="pdf-preview-modal__title-block">
                 <h3 id="facultad-pdf-title" className="pdf-preview-modal__title">
-                  Facultad FB 0007
+                  Facultad autorizada
                 </h3>
-                <p className="pdf-preview-modal__subtitle">Rango {pdfRangeLabel}</p>
+                <p className="pdf-preview-modal__subtitle">{pdfRangeLabel}</p>
               </div>
               <div className="pdf-preview-modal__actions">
                 <button className="pdf-preview-modal__button" type="button" onClick={savePdf} disabled={isSavingPdf}>

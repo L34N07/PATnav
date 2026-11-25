@@ -1,0 +1,470 @@
+{
+  "Ventas": [
+    {
+      "tipo_comprobante": "FA",
+      "prefijo": 8,
+      "numero": 14521,
+      "fecha_operacion": "2026-10-22T00:00:00",
+      "cod_cliente": 2227,
+      "nro_lugar_entrega": 2,
+      "fecha_vencimiento": "2026-10-19T00:00:00",
+      "remitos_facturados": null,
+      "Mcampo_control": "P ",
+      "cae": "86439017554218",
+      "fecha_vencimiento_cae": "2026-11-01T00:00:00",
+      "tipo_facturacion": 3,
+      "numero_ci": 468827,
+      "saca_v": null
+    },
+    {
+      "tipo_comprobante": "FA",
+      "prefijo": 8,
+      "numero": 14522,
+      "fecha_operacion": "2026-10-22T00:00:00",
+      "cod_cliente": 332,
+      "nro_lugar_entrega": 1,
+      "fecha_vencimiento": "2026-10-19T00:00:00",
+      "remitos_facturados": null,
+      "Mcampo_control": "P ",
+      "cae": "86439017559284",
+      "fecha_vencimiento_cae": "2026-11-01T00:00:00",
+      "tipo_facturacion": 3,
+      "numero_ci": 468995,
+      "saca_v": null
+    },
+    {
+      "tipo_comprobante": "FA",
+      "prefijo": 8,
+      "numero": 14523,
+      "fecha_operacion": "2026-10-22T00:00:00",
+      "cod_cliente": 2683,
+      "nro_lugar_entrega": 1,
+      "fecha_vencimiento": "2026-10-19T00:00:00",
+      "remitos_facturados": null,
+      "Mcampo_control": "P ",
+      "cae": "86439017564245",
+      "fecha_vencimiento_cae": "2026-11-01T00:00:00",
+      "tipo_facturacion": 3,
+      "numero_ci": 468844,
+      "saca_v": null
+    },
+    {
+      "tipo_comprobante": "FA",
+      "prefijo": 8,
+      "numero": 14524,
+      "fecha_operacion": "2026-10-22T00:00:00",
+      "cod_cliente": 761,
+      "nro_lugar_entrega": 1,
+      "fecha_vencimiento": "2026-10-19T00:00:00",
+      "remitos_facturados": null,
+      "Mcampo_control": "P ",
+      "cae": "86439017568383",
+      "fecha_vencimiento_cae": "2026-11-01T00:00:00",
+      "tipo_facturacion": 3,
+      "numero_ci": 468919,
+      "saca_v": null
+    },
+    {
+      "tipo_comprobante": "FA",
+      "prefijo": 8,
+      "numero": 14525,
+      "fecha_operacion": "2026-10-22T00:00:00",
+      "cod_cliente": 2227,
+      "nro_lugar_entrega": 1,
+      "fecha_vencimiento": "2026-10-21T00:00:00",
+      "remitos_facturados": null,
+      "Mcampo_control": "P ",
+      "cae": "86439017572474",
+      "fecha_vencimiento_cae": "2026-11-01T00:00:00",
+      "tipo_facturacion": 3,
+      "numero_ci": 469111,
+      "saca_v": null
+    }
+  ],
+  "VentasItems": [
+    {
+      "tipo_comprobante": "FA",
+      "prefijo": 8,
+      "numero": 14521,
+      "orden": 1,
+      "cod_item": 1,
+      "cantidad": 3,
+      "precio": 9000,
+      "importe": 27000,
+      "tasa_iva": 21,
+      "litros_abonados": 0,
+      "saca_vi": null
+    },
+    {
+      "tipo_comprobante": "FA",
+      "prefijo": 8,
+      "numero": 14522,
+      "orden": 1,
+      "cod_item": 1,
+      "cantidad": 1,
+      "precio": 9000,
+      "importe": 9000,
+      "tasa_iva": 21,
+      "litros_abonados": 0,
+      "saca_vi": null
+    },
+    {
+      "tipo_comprobante": "FA",
+      "prefijo": 8,
+      "numero": 14523,
+      "orden": 1,
+      "cod_item": 1,
+      "cantidad": 2,
+      "precio": 9000,
+      "importe": 18000,
+      "tasa_iva": 21,
+      "litros_abonados": 0,
+      "saca_vi": null
+    },
+    {
+      "tipo_comprobante": "FA",
+      "prefijo": 8,
+      "numero": 14524,
+      "orden": 1,
+      "cod_item": 1,
+      "cantidad": 2,
+      "precio": 9000,
+      "importe": 18000,
+      "tasa_iva": 21,
+      "litros_abonados": 0,
+      "saca_vi": null
+    },
+    {
+      "tipo_comprobante": "FA",
+      "prefijo": 8,
+      "numero": 14525,
+      "orden": 1,
+      "cod_item": 1,
+      "cantidad": 2,
+      "precio": 9000,
+      "importe": 18000,
+      "tasa_iva": 21,
+      "litros_abonados": 0,
+      "saca_vi": null
+    }
+  ],
+  "Cobros": [
+    {
+      "tipo_comprobante_cobro": "FA",
+      "prefijo_recibo": 8,
+      "numero_recibo": 14522,
+      "fecha_recibo": "2026-10-19T15:47:23",
+      "cod_cliente": 332,
+      "nro_lugar_entrega": 1,
+      "saca_c": null
+    },
+    {
+      "tipo_comprobante_cobro": "FA",
+      "prefijo_recibo": 8,
+      "numero_recibo": 14523,
+      "fecha_recibo": "2026-10-19T16:06:18",
+      "cod_cliente": 2683,
+      "nro_lugar_entrega": 1,
+      "saca_c": null
+    },
+    {
+      "tipo_comprobante_cobro": "FA",
+      "prefijo_recibo": 8,
+      "numero_recibo": 14524,
+      "fecha_recibo": "2026-10-19T16:43:35",
+      "cod_cliente": 761,
+      "nro_lugar_entrega": 1,
+      "saca_c": null
+    },
+    {
+      "tipo_comprobante_cobro": "FA",
+      "prefijo_recibo": 8,
+      "numero_recibo": 14525,
+      "fecha_recibo": "2026-10-21T13:12:22",
+      "cod_cliente": 2227,
+      "nro_lugar_entrega": 1,
+      "saca_c": null
+    }
+  ],
+  "CobrosAplicados": [
+    {
+      "tipo_comprobante_cobro": "CI",
+      "prefijo_recibo": 0,
+      "numero_recibo": 469112,
+      "tipo_comprobante": "FA",
+      "prefijo": 8,
+      "numero": 14521,
+      "importe_aplicado": 27000,
+      "numero_ci": null,
+      "saca_ca": null
+    },
+    {
+      "tipo_comprobante_cobro": "FA",
+      "prefijo_recibo": 8,
+      "numero_recibo": 14522,
+      "tipo_comprobante": "FA",
+      "prefijo": 8,
+      "numero": 14522,
+      "importe_aplicado": 9000,
+      "numero_ci": 468995,
+      "saca_ca": null
+    },
+    {
+      "tipo_comprobante_cobro": "FA",
+      "prefijo_recibo": 8,
+      "numero_recibo": 14523,
+      "tipo_comprobante": "FA",
+      "prefijo": 8,
+      "numero": 14523,
+      "importe_aplicado": 18000,
+      "numero_ci": 468844,
+      "saca_ca": null
+    },
+    {
+      "tipo_comprobante_cobro": "FA",
+      "prefijo_recibo": 8,
+      "numero_recibo": 14524,
+      "tipo_comprobante": "FA",
+      "prefijo": 8,
+      "numero": 14524,
+      "importe_aplicado": 18000,
+      "numero_ci": 468919,
+      "saca_ca": null
+    },
+    {
+      "tipo_comprobante_cobro": "FA",
+      "prefijo_recibo": 8,
+      "numero_recibo": 14525,
+      "tipo_comprobante": "FA",
+      "prefijo": 8,
+      "numero": 14525,
+      "importe_aplicado": 18000,
+      "numero_ci": 469111,
+      "saca_ca": null
+    }
+  ],
+  "MovFisicos": [
+    {
+      "tipo_comprobante": "CI",
+      "prefijo_remito": 0,
+      "numero_remito": 468995,
+      "fecha_remito": "2026-10-19T15:47:23",
+      "cod_cliente": 332,
+      "nro_lugar_entrega": 1,
+      "saca_M": null
+    },
+    {
+      "tipo_comprobante": "CI",
+      "prefijo_remito": 0,
+      "numero_remito": 468844,
+      "fecha_remito": "2026-10-19T16:06:18",
+      "cod_cliente": 2683,
+      "nro_lugar_entrega": 1,
+      "saca_M": null
+    },
+    {
+      "tipo_comprobante": "CI",
+      "prefijo_remito": 0,
+      "numero_remito": 468919,
+      "fecha_remito": "2026-10-19T16:43:35",
+      "cod_cliente": 761,
+      "nro_lugar_entrega": 1,
+      "saca_M": null
+    },
+    {
+      "tipo_comprobante": "CI",
+      "prefijo_remito": 0,
+      "numero_remito": 468827,
+      "fecha_remito": "2026-10-19T13:33:37",
+      "cod_cliente": 2227,
+      "nro_lugar_entrega": 2,
+      "saca_M": null
+    },
+    {
+      "tipo_comprobante": "CI",
+      "prefijo_remito": 0,
+      "numero_remito": 469111,
+      "fecha_remito": "2026-10-21T13:12:17",
+      "cod_cliente": 2227,
+      "nro_lugar_entrega": 1,
+      "saca_M": null
+    }
+  ],
+  "MovFisicosItems": [
+    {
+      "tipo_comprobante": "CI",
+      "prefijo_remito": 0,
+      "numero_remito": 468827,
+      "nro_orden": 2,
+      "cod_item": 5,
+      "cantidad": -3,
+      "fecha_periodo_abono": null,
+      "saca_mi": null,
+      "INFOEXTRA": null,
+      "STOCK": null,
+      "ultimo_stock": null
+    },
+    {
+      "tipo_comprobante": "CI",
+      "prefijo_remito": 0,
+      "numero_remito": 469111,
+      "nro_orden": 1,
+      "cod_item": 1,
+      "cantidad": 1,
+      "fecha_periodo_abono": "2026-10-17",
+      "saca_mi": null,
+      "INFOEXTRA": null,
+      "STOCK": null,
+      "ultimo_stock": null
+    },
+    {
+      "tipo_comprobante": "CI",
+      "prefijo_remito": 0,
+      "numero_remito": 469111,
+      "nro_orden": 2,
+      "cod_item": 5,
+      "cantidad": -1,
+      "fecha_periodo_abono": "2026-10-17",
+      "saca_mi": null,
+      "INFOEXTRA": null,
+      "STOCK": null,
+      "ultimo_stock": null
+    },
+    {
+      "tipo_comprobante": "CI",
+      "prefijo_remito": 0,
+      "numero_remito": 469111,
+      "nro_orden": 3,
+      "cod_item": 1,
+      "cantidad": 2,
+      "fecha_periodo_abono": null,
+      "saca_mi": null,
+      "INFOEXTRA": null,
+      "STOCK": null,
+      "ultimo_stock": null
+    },
+    {
+      "tipo_comprobante": "CI",
+      "prefijo_remito": 0,
+      "numero_remito": 469111,
+      "nro_orden": 4,
+      "cod_item": 5,
+      "cantidad": -2,
+      "fecha_periodo_abono": null,
+      "saca_mi": null,
+      "INFOEXTRA": null,
+      "STOCK": null,
+      "ultimo_stock": null
+    },
+    {
+      "tipo_comprobante": "CI",
+      "prefijo_remito": 0,
+      "numero_remito": 468995,
+      "nro_orden": 1,
+      "cod_item": 1,
+      "cantidad": 1,
+      "fecha_periodo_abono": null,
+      "saca_mi": null,
+      "INFOEXTRA": null,
+      "STOCK": null,
+      "ultimo_stock": null
+    },
+    {
+      "tipo_comprobante": "CI",
+      "prefijo_remito": 0,
+      "numero_remito": 468995,
+      "nro_orden": 2,
+      "cod_item": 5,
+      "cantidad": -1,
+      "fecha_periodo_abono": null,
+      "saca_mi": null,
+      "INFOEXTRA": null,
+      "STOCK": null,
+      "ultimo_stock": null
+    },
+    {
+      "tipo_comprobante": "CI",
+      "prefijo_remito": 0,
+      "numero_remito": 468844,
+      "nro_orden": 1,
+      "cod_item": 1,
+      "cantidad": 2,
+      "fecha_periodo_abono": null,
+      "saca_mi": null,
+      "INFOEXTRA": null,
+      "STOCK": null,
+      "ultimo_stock": null
+    },
+    {
+      "tipo_comprobante": "CI",
+      "prefijo_remito": 0,
+      "numero_remito": 468844,
+      "nro_orden": 2,
+      "cod_item": 5,
+      "cantidad": -2,
+      "fecha_periodo_abono": null,
+      "saca_mi": null,
+      "INFOEXTRA": null,
+      "STOCK": null,
+      "ultimo_stock": null
+    },
+    {
+      "tipo_comprobante": "CI",
+      "prefijo_remito": 0,
+      "numero_remito": 468919,
+      "nro_orden": 1,
+      "cod_item": 1,
+      "cantidad": 2,
+      "fecha_periodo_abono": null,
+      "saca_mi": null,
+      "INFOEXTRA": null,
+      "STOCK": null,
+      "ultimo_stock": null
+    },
+    {
+      "tipo_comprobante": "CI",
+      "prefijo_remito": 0,
+      "numero_remito": 468919,
+      "nro_orden": 2,
+      "cod_item": 5,
+      "cantidad": -2,
+      "fecha_periodo_abono": null,
+      "saca_mi": null,
+      "INFOEXTRA": null,
+      "STOCK": null,
+      "ultimo_stock": null
+    },
+    {
+      "tipo_comprobante": "CI",
+      "prefijo_remito": 0,
+      "numero_remito": 468827,
+      "nro_orden": 1,
+      "cod_item": 1,
+      "cantidad": 3,
+      "fecha_periodo_abono": null,
+      "saca_mi": null,
+      "INFOEXTRA": null,
+      "STOCK": null,
+      "ultimo_stock": null
+    }
+  ],
+  "MovFisicosEquipos": [],
+  "Talonario": [
+    {
+      "tipo_comprobante": "FA",
+      "prefijo": 8,
+      "ult_numero": 14525
+    },
+    {
+      "tipo_comprobante": "FB",
+      "prefijo": 8,
+      "ult_numero": 4787
+    }
+  ],
+  "trigger": [
+    {
+      "name": "trg_Ventas_SincronizarTalonarioFiscal",
+      "definition": "\nCREATE   TRIGGER dbo.trg_Ventas_SincronizarTalonarioFiscal\nON dbo.Ventas\nAFTER INSERT, UPDATE, DELETE\nAS\nBEGIN\n  SET NOCOUNT ON;\n\n  -- Deleted contains the original FA/FB when a sale is converted to an NC.\n  -- Its number stays consumed even though it no longer exists in Ventas.\n  ;WITH cambios AS (\n    SELECT tipo_comprobante, prefijo, numero, cae FROM inserted\n    UNION ALL\n    SELECT tipo_comprobante, prefijo, numero, cae FROM deleted\n  ), series_tocadas AS (\n    SELECT\n      LTRIM(RTRIM(i.tipo_comprobante)) AS tipo_comprobante,\n      CAST(i.prefijo AS int) AS prefijo\n    FROM cambios AS i\n    WHERE LTRIM(RTRIM(i.tipo_comprobante)) IN ('FA', 'FB', 'FC', 'NA', 'NB', 'NC')\n      AND (NULLIF(LTRIM(RTRIM(COALESCE(i.cae, ''))), '') IS NOT NULL\n        OR (LTRIM(RTRIM(i.tipo_comprobante)) IN ('FA', 'FB') AND i.prefijo = 8))\n    GROUP BY LTRIM(RTRIM(i.tipo_comprobante)), CAST(i.prefijo AS int)\n  ), numeros_consumidos AS (\n    SELECT tipo_comprobante, prefijo, numero, cae FROM dbo.Ventas\n    UNION ALL\n    SELECT tipo_comprobante, prefijo, numero, cae FROM cambios\n  ), autorizados AS (\n    SELECT\n      LTRIM(RTRIM(v.tipo_comprobante)) AS tipo_comprobante,\n      CAST(v.prefijo AS int) AS prefijo,\n      MAX(CAST(v.numero AS int)) AS maximo_autorizado\n    FROM numeros_consumidos AS v\n    INNER JOIN series_tocadas AS s\n      ON LTRIM(RTRIM(v.tipo_comprobante)) = s.tipo_comprobante\n     AND CAST(v.prefijo AS int) = s.prefijo\n    WHERE NULLIF(LTRIM(RTRIM(COALESCE(v.cae, ''))), '') IS NOT NULL\n      OR (LTRIM(RTRIM(v.tipo_comprobante)) IN ('FA', 'FB') AND v.prefijo = 8)\n    GROUP BY LTRIM(RTRIM(v.tipo_comprobante)), CAST(v.prefijo AS int)\n  )\n  UPDATE t\n  SET ult_numero = CASE\n    WHEN COALESCE(CAST(t.ult_numero AS int), 0) < a.maximo_autorizado THEN a.maximo_autorizado\n    ELSE t.ult_numero\n  END\n  FROM dbo.Talonario AS t\n  INNER JOIN autorizados AS a\n    ON LTRIM(RTRIM(t.tipo_comprobante)) = a.tipo_comprobante\n   AND CAST(t.prefijo AS int) = a.prefijo;\nEND;\n"
+    }
+  ]
+}

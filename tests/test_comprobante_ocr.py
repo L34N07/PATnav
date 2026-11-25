@@ -99,6 +99,35 @@ class MercadoPagoParserTests(unittest.TestCase):
         self.assertEqual(fields["payment_date"]["value"], "2026-08-11")
         self.assertEqual(fields["payment_date"]["display"], "11/08/2026 - 10:07")
 
+    def test_accepts_displayed_date_when_ocr_loses_the_time_separator(self):
+        result = parse_mercado_pago_text(
+            """
+            $36.000
+            Reynaga Angela Argentina
+            Transferencia recibida
+            7/oct - 141
+            CBU: 4530000800019486296081
+            """,
+            today=date(2026, 10, 12),
+        )
+
+        fields = result["fields"]
+        self.assertEqual(fields["payment_date"]["value"], "2026-10-07")
+        self.assertIsNone(fields["payment_date"]["datetime"])
+        self.assertEqual(fields["payment_date"]["display"], "07/10/2026")
+        self.assertEqual(fields["account"]["value"], "4530000800019486296081")
+
+    def test_recovers_superscript_cents_joined_by_ocr(self):
+        result = parse_mercado_pago_text(
+            "Transferencia recibida\n$762.44116",
+            today=date(2026, 10, 12),
+        )
+
+        amount = result["fields"]["amount"]
+        self.assertEqual(amount["value"], "762441.16")
+        self.assertEqual(amount["display"], "$ 762.441,16")
+        self.assertTrue(amount["explicit_cents"])
+
     def test_accepts_common_ocr_misreads(self):
         result = parse_mercado_pago_text(
             "CVU: OOOOOO31OOO123456789O1\nImporte § 1.250,50",
@@ -139,6 +168,97 @@ class MercadoPagoParserTests(unittest.TestCase):
         self.assertEqual(result["missing_fields"], [])
         self.assertEqual(result["fields"]["account"]["source_attempt"], "full")
         self.assertEqual(result["fields"]["payment_date"]["source_attempt"], "date_crop")
+
+    def test_amount_consensus_does_not_drop_thousands(self):
+        result = merge_ocr_attempts(
+            [
+                {"name": "full_scaled_layout", "text": "$ 36.000", "lines": []},
+                {"name": "full_default", "text": "$36.000", "lines": []},
+                {"name": "full_scaled_sparse", "text": "$ 36.000", "lines": []},
+                {"name": "amount_compact", "text": "$3.6", "lines": []},
+            ],
+            today=date(2026, 11, 13),
+        )
+
+        self.assertEqual(result["fields"]["amount"]["value"], "36000.00")
+
+    def test_payer_consensus_beats_single_higher_confidence_crop(self):
+        result = merge_ocr_attempts(
+            [
+                {"name": "full_scaled_layout", "text": "LnetS.A\nTransferencia recibida", "lines": []},
+                {"name": "full_default", "text": "LnetS.A\nTransferencia recibida", "lines": []},
+                {"name": "full_scaled_sparse", "text": "Lnet S.A\nTransferencia recibida", "lines": []},
+                {
+                    "name": "account_scaled",
+                    "text": "Lhet S.A\nTransferencia recibida",
+                    "lines": [
+                        {"index": 0, "text": "Lhet S.A", "confidence": 0.95},
+                        {"index": 1, "text": "Transferencia recibida", "confidence": 0.95},
+                    ],
+                },
+            ],
+            today=date(2026, 11, 21),
+        )
+
+        self.assertEqual(
+            result["fields"]["payer_name"]["value"].replace(" ", ""),
+            "LnetS.A",
+        )
+
+    def test_recovers_superscript_cents_from_previous_ocr_line(self):
+        result = merge_ocr_attempts(
+            [
+                {
+                    "name": "full_scaled_layout",
+                    "text": "66\n$ 326.020° Detalle",
+                    "lines": [
+                        {"index": 0, "text": "66", "confidence": 0.91},
+                        {"index": 1, "text": "$ 326.020° Detalle", "confidence": 0.28},
+                    ],
+                },
+                {"name": "full_default", "text": "$326.020", "lines": []},
+                {"name": "full_scaled_sparse", "text": "$ 326.020°°", "lines": []},
+                {"name": "amount_compact", "text": "$326.02008", "lines": []},
+            ],
+            today=date(2026, 11, 13),
+        )
+
+        self.assertEqual(result["fields"]["amount"]["value"], "326020.66")
+
+    def test_recovers_superscript_cents_across_dropdown_marker(self):
+        result = merge_ocr_attempts(
+            [
+                {
+                    "name": "full_scaled_layout",
+                    "text": "82\nv\n$1.147.961\nHotel Carlos V S.R.L.",
+                    "lines": [
+                        {"index": 0, "text": "82", "confidence": 0.92},
+                        {"index": 1, "text": "v", "confidence": 0.70},
+                        {"index": 2, "text": "$1.147.961", "confidence": 0.88},
+                    ],
+                },
+                {"name": "full_default", "text": "$1.147.961", "lines": []},
+                {"name": "full_scaled_sparse", "text": "$1.147.961", "lines": []},
+            ],
+            today=date(2026, 11, 20),
+        )
+
+        self.assertEqual(result["fields"]["amount"]["value"], "1147961.82")
+
+    def test_date_consensus_recovers_fused_double_one(self):
+        result = merge_ocr_attempts(
+            [
+                {"name": "full_scaled_layout", "text": "1/nov - 13:25", "lines": []},
+                {"name": "full_scaled_sparse", "text": "1/nov - 13:25", "lines": []},
+                {"name": "date_scaled", "text": "T/nov - 13:25", "lines": []},
+                {"name": "date_masked", "text": "M/nov - 13:25", "lines": []},
+                {"name": "account_scaled", "text": "1/nov - 13:25", "lines": []},
+            ],
+            today=date(2026, 11, 13),
+        )
+
+        self.assertEqual(result["fields"]["payment_date"]["value"], "2026-11-11")
+        self.assertEqual(result["fields"]["payment_date"]["datetime"], "2026-11-11T13:25")
 
 
 if __name__ == "__main__":

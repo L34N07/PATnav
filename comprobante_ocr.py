@@ -56,6 +56,10 @@ CURRENCY_AMOUNT_PATTERN = re.compile(
     rf"{CURRENCY_MARK_PATTERN}\s*({MONEY_VALUE_PATTERN})",
     re.IGNORECASE,
 )
+SUPERSCRIPT_CENTS_AMOUNT_PATTERN = re.compile(
+    rf"{CURRENCY_MARK_PATTERN}\s*((?:\d{{1,3}}(?:[.\s]\d{{3}})+))(\d{{2}})(?!\d)",
+    re.IGNORECASE,
+)
 LABELED_AMOUNT_PATTERN = re.compile(
     rf"\b(?:monto|importe|total|transferencia|transferiste|recibiste|pago)\b"
     rf"[^0-9$§]{{0,35}}{CURRENCY_MARK_PATTERN}?\s*({MONEY_VALUE_PATTERN})",
@@ -73,8 +77,8 @@ SPANISH_DATE_PATTERN = re.compile(
     re.IGNORECASE,
 )
 DISPLAYED_DATE_PATTERN = re.compile(
-    rf"\b([0-9oil|]{{1,2}})\s*/\s*({MONTH_PATTERN}|[a-záéíóúñ]{{3,10}})\.?"
-    r"(?:\s*/\s*(\d{2,4}))?\s*[-–,]?\s*(\d{1,2}:\d{2})",
+    rf"\b([0-9oil|tm]{{1,2}})\s*/\s*({MONTH_PATTERN}|[a-záéíóúñ]{{3,10}})\.?"
+    r"(?:\s*/\s*(\d{2,4}))?(?:\s*[-–,]?\s*(\d{1,2}:\d{2}))?",
     re.IGNORECASE,
 )
 NUMERIC_DATE_PATTERN = re.compile(
@@ -163,10 +167,7 @@ def merge_ocr_attempts(
             (attempt["parsed"]["fields"][field_name], attempt)
             for attempt in parsed_attempts
         ]
-        selected, source = max(
-            candidates,
-            key=lambda pair: _field_score(field_name, pair[0]),
-        )
+        selected, source = _select_merged_field(field_name, candidates)
         selected = dict(selected)
         if selected.get("validation") != "missing":
             selected["source_attempt"] = source.get("name")
@@ -399,8 +400,61 @@ def extract_payer_name(
 
 def extract_amount(lines: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
     candidates: List[Dict[str, Any]] = []
-    for line in lines:
+    for index, line in enumerate(lines):
         text = str(line["text"])
+        # Mercado Pago renders cents as small superscript digits. Tesseract can
+        # place those digits on the line immediately before the main amount.
+        # Rejoin them only when the following line starts with a currency amount.
+        isolated_cents = re.fullmatch(r"\s*(\d{2})\s*", text)
+        amount_line = None
+        if isolated_cents and index + 1 < len(lines):
+            amount_line = lines[index + 1]
+            amount_match = CURRENCY_AMOUNT_PATTERN.search(str(amount_line["text"]))
+            # The receipt's dropdown chevron can be recognized as a separate
+            # `v` line between superscript cents and the main amount.
+            if (
+                not amount_match
+                and index + 2 < len(lines)
+                and re.fullmatch(r"\s*[vV∨⌄]+\s*", str(amount_line["text"]))
+            ):
+                amount_line = lines[index + 2]
+                amount_match = CURRENCY_AMOUNT_PATTERN.search(str(amount_line["text"]))
+            if amount_match:
+                parsed_whole = parse_amount(amount_match.group(1))
+                if parsed_whole is not None and parsed_whole["decimal"] == parsed_whole["decimal"].to_integral_value():
+                    parsed = parsed_whole["decimal"] + Decimal(isolated_cents.group(1)) / Decimal("100")
+                    parsed = parsed.quantize(Decimal("0.01"))
+                    candidates.append(
+                        {
+                            "value": str(parsed),
+                            "raw": f"{amount_match.group(0).strip()}^{isolated_cents.group(1)}",
+                            "display": format_amount_display(parsed),
+                            "currency": "ARS",
+                            "confidence": combine_confidences(
+                                line.get("confidence"), amount_line.get("confidence")
+                            ),
+                            "validation": "found",
+                            "explicit_cents": True,
+                            "source": "superscript_previous_line",
+                            "score": 9,
+                        }
+                    )
+        for match in SUPERSCRIPT_CENTS_AMOUNT_PATTERN.finditer(text):
+            parsed = parse_amount(f"{match.group(1)},{match.group(2)}")
+            if parsed is None:
+                continue
+            candidates.append(
+                {
+                    "value": str(parsed["decimal"]),
+                    "raw": match.group(0).strip(),
+                    "display": parsed["display"],
+                    "currency": "ARS",
+                    "confidence": line.get("confidence"),
+                    "validation": "found",
+                    "explicit_cents": True,
+                    "score": 6,
+                }
+            )
         for pattern, base_score in (
             (LABELED_AMOUNT_PATTERN, 3),
             (CURRENCY_AMOUNT_PATTERN, 2),
@@ -608,8 +662,16 @@ def parse_year(
 
 
 def parse_ocr_day(value: str) -> Optional[int]:
+    compact = re.sub(r"\s+", "", str(value or ""))
+    # Two adjacent ones are commonly fused into a T/M-shaped glyph in the
+    # compact Mercado Pago date line (for example 11/nov).
+    if compact.lower() in {"t", "m"}:
+        return 11
     translation = str.maketrans(
-        {"o": "0", "O": "0", "i": "1", "I": "1", "l": "1", "|": "1"}
+        {
+            "o": "0", "O": "0", "i": "1", "I": "1", "l": "1", "|": "1",
+            "t": "1", "T": "1", "m": "1", "M": "1",
+        }
     )
     normalized = re.sub(r"\D", "", str(value or "").translate(translation))
     if not normalized:
@@ -742,10 +804,137 @@ def _field_score(field_name: str, field: Dict[str, Any]) -> tuple[float, float]:
         base = 2.0
     else:
         base = 6.0
+    if field_name == "amount" and field.get("explicit_cents"):
+        base += 1.0
     if field_name == "payment_date" and not field.get("year_inferred"):
         base += 1.0
     confidence = field.get("confidence")
     return base, float(confidence) if isinstance(confidence, (int, float)) else 0.0
+
+
+def _select_merged_field(
+    field_name: str,
+    candidates: Sequence[tuple[Dict[str, Any], Dict[str, Any]]],
+) -> tuple[Dict[str, Any], Dict[str, Any]]:
+    if field_name == "payer_name":
+        selected = _select_payer_by_consensus(candidates)
+        if selected is not None:
+            return selected
+    if field_name == "amount":
+        selected = _select_amount_by_consensus(candidates)
+        if selected is not None:
+            return selected
+    if field_name == "payment_date":
+        selected = _select_date_by_consensus(candidates)
+        if selected is not None:
+            return selected
+    return max(candidates, key=lambda pair: _field_score(field_name, pair[0]))
+
+
+def _select_payer_by_consensus(
+    candidates: Sequence[tuple[Dict[str, Any], Dict[str, Any]]],
+) -> Optional[tuple[Dict[str, Any], Dict[str, Any]]]:
+    groups: Dict[str, List[tuple[Dict[str, Any], Dict[str, Any]]]] = {}
+    group_scores: Dict[str, float] = {}
+    for field, attempt in candidates:
+        value = field.get("value")
+        if field.get("validation") == "missing" or not value:
+            continue
+        key = re.sub(r"[^a-z0-9]", "", normalize_text_for_matching(str(value)))
+        if not key:
+            continue
+        name = str(attempt.get("name") or "")
+        weight = 2.0 if name.startswith("full_") else 1.0
+        if name == "account_scaled":
+            weight = 0.5
+        groups.setdefault(key, []).append((field, attempt))
+        group_scores[key] = group_scores.get(key, 0.0) + weight
+
+    if not groups:
+        return None
+    winning_key = max(
+        groups,
+        key=lambda key: (group_scores[key], len(groups[key])),
+    )
+    return max(
+        groups[winning_key],
+        key=lambda pair: float(pair[0].get("confidence") or 0.0),
+    )
+
+
+def _select_amount_by_consensus(
+    candidates: Sequence[tuple[Dict[str, Any], Dict[str, Any]]],
+) -> Optional[tuple[Dict[str, Any], Dict[str, Any]]]:
+    groups: Dict[int, List[tuple[Dict[str, Any], Dict[str, Any]]]] = {}
+    group_scores: Dict[int, float] = {}
+    for field, attempt in candidates:
+        if field.get("validation") == "missing":
+            continue
+        try:
+            amount = Decimal(str(field.get("value")))
+        except (InvalidOperation, TypeError, ValueError):
+            continue
+        whole = int(amount)
+        name = str(attempt.get("name") or "")
+        weight = 2.0 if name.startswith("full_") else 1.0
+        if name == "amount_wide_compact":
+            weight = 1.5
+        groups.setdefault(whole, []).append((field, attempt))
+        group_scores[whole] = group_scores.get(whole, 0.0) + weight
+
+    if not groups:
+        return None
+    winning_whole = max(
+        groups,
+        key=lambda whole: (group_scores[whole], len(groups[whole])),
+    )
+    winning = groups[winning_whole]
+    explicit = [pair for pair in winning if pair[0].get("explicit_cents")]
+    if explicit:
+        def explicit_score(pair: tuple[Dict[str, Any], Dict[str, Any]]) -> tuple[int, float]:
+            field, attempt = pair
+            if field.get("source") == "superscript_previous_line":
+                evidence = 3
+            elif str(attempt.get("name") or "") == "amount_wide_compact":
+                evidence = 2
+            else:
+                evidence = 1
+            confidence = field.get("confidence")
+            return evidence, float(confidence) if isinstance(confidence, (int, float)) else 0.0
+
+        return max(explicit, key=explicit_score)
+    return max(winning, key=lambda pair: _field_score("amount", pair[0]))
+
+
+def _select_date_by_consensus(
+    candidates: Sequence[tuple[Dict[str, Any], Dict[str, Any]]],
+) -> Optional[tuple[Dict[str, Any], Dict[str, Any]]]:
+    groups: Dict[str, List[tuple[Dict[str, Any], Dict[str, Any]]]] = {}
+    group_scores: Dict[str, float] = {}
+    for field, attempt in candidates:
+        value = field.get("value")
+        if field.get("validation") == "missing" or not value:
+            continue
+        name = str(attempt.get("name") or "")
+        weight = 3.0 if name in {"date_scaled", "date_masked", "date_compact"} else 1.0
+        if name == "account_scaled":
+            weight = 0.25
+        groups.setdefault(str(value), []).append((field, attempt))
+        group_scores[str(value)] = group_scores.get(str(value), 0.0) + weight
+
+    if not groups:
+        return None
+    winning_value = max(
+        groups,
+        key=lambda value: (group_scores[value], len(groups[value])),
+    )
+    return max(
+        groups[winning_value],
+        key=lambda pair: (
+            pair[0].get("datetime") is not None,
+            float(pair[0].get("confidence") or 0.0),
+        ),
+    )
 
 
 def _attempt_score(attempt: Dict[str, Any]) -> tuple[int, float, int]:

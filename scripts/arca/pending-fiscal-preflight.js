@@ -31,18 +31,6 @@ function normalizePtoVtas({ ptoVta, ptoVtas }) {
   return [...new Set(normalized)]
 }
 
-function normalizeCaeFchVto(value) {
-  const raw = String(value || '').trim()
-  const match = raw.match(/^(\d{4})(\d{2})(\d{2})$/)
-  if (match) {
-    return `${match[1]}-${match[2]}-${match[3]}`
-  }
-  if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
-    return raw
-  }
-  throw new Error('ARCA caeFchVto must be YYYYMMDD or YYYY-MM-DD.')
-}
-
 function monthRangeFromDate(value) {
   const date = sqlDate(String(value || '').slice(0, 10), 'fecha_vencimiento')
   const [year, month] = date.split('-').map(Number)
@@ -71,23 +59,6 @@ function fiscalTypeToCbteTipo(tipo) {
   throw new Error(`Unsupported fiscal type: ${tipo}`)
 }
 
-function extractApproval(arcaResponse) {
-  const body = arcaResponse.response || {}
-  const result = body.resultado || body.result || body.Resultado
-  const cbteNro = Number(body.cbteNro ?? body.cbte_nro ?? body.numero)
-  const cae = body.cae || body.CAE
-  const caeFchVto = body.caeFchVto || body.vencimientoCAE || body.fecha_vencimiento_cae
-
-  return {
-    result,
-    cbteNro,
-    cae,
-    caeFchVto,
-    observaciones: body.observaciones || body.observacionesArca || body.obs || [],
-    errores: body.errores || body.errors || []
-  }
-}
-
 class PendingFiscalPreflight {
   constructor({
     sql,
@@ -108,7 +79,41 @@ class PendingFiscalPreflight {
     this.legacyRepository = new LegacyInvoiceRepository(sql)
   }
 
-  async assertNextFiscalIdentityIsAvailable({ tipo, prefijo, allowedExistingIdentity } = {}) {
+  syncArcaPointEightTalonario({ tipo, prefijo, ultimoComprobante }) {
+    const fiscalType = compact(tipo).toUpperCase()
+    const pointOfSale = Number(prefijo)
+    const lastNumber = Number(ultimoComprobante)
+    if (!['FA', 'FB'].includes(fiscalType) || pointOfSale !== 8) {
+      return null
+    }
+    if (!Number.isInteger(lastNumber) || lastNumber < 0) {
+      throw new Error(`ARCA no devolvio un ultimo numero valido para ${fiscalType}/8.`)
+    }
+
+    return this.sql.executeWriteBatch(`
+SET XACT_ABORT ON;
+BEGIN TRANSACTION;
+DECLARE @ocupado int = (
+  SELECT MAX(CAST(numero AS int)) FROM dbo.Ventas WITH (UPDLOCK, HOLDLOCK)
+  WHERE LTRIM(RTRIM(tipo_comprobante)) = '${sqlString(fiscalType)}' AND prefijo = 8
+);
+DECLARE @ultimo int = CASE WHEN COALESCE(@ocupado, 0) > ${lastNumber} THEN @ocupado ELSE ${lastNumber} END;
+UPDATE dbo.Talonario
+SET ult_numero = CASE WHEN COALESCE(ult_numero, 0) < @ultimo THEN @ultimo ELSE ult_numero END
+WHERE LTRIM(RTRIM(tipo_comprobante)) = '${sqlString(fiscalType)}'
+  AND prefijo = 8;
+IF @@ROWCOUNT <> 1
+BEGIN
+  THROW 53010, 'No existe una unica fila de Talonario para la serie ARCA.', 1;
+END;
+COMMIT TRANSACTION;
+SELECT '${sqlString(fiscalType)}' AS tipo, 8 AS prefijo, CAST(ult_numero AS int) AS ult_numero
+FROM dbo.Talonario WHERE tipo_comprobante = '${sqlString(fiscalType)}' AND prefijo = 8
+FOR JSON PATH, WITHOUT_ARRAY_WRAPPER;
+`)
+  }
+
+  async getNextFiscalNumber({ tipo, prefijo } = {}) {
     const fiscalType = compact(tipo)
     const pointOfSale = Number(prefijo)
     const ultimo = await this.arcaGetUltimoComprobante({
@@ -123,6 +128,23 @@ class PendingFiscalPreflight {
         `No se pudo confirmar el proximo ${fiscalType}/${pointOfSale} en ARCA antes de solicitar CAE.`
       )
     }
+    this.syncArcaPointEightTalonario({
+      tipo: fiscalType,
+      prefijo: pointOfSale,
+      ultimoComprobante: Number(ultimo.ultimoComprobante ?? expectedNumber - 1)
+    })
+
+    return {
+      ultimoComprobante: Number(ultimo.ultimoComprobante ?? expectedNumber - 1),
+      proximoComprobante: expectedNumber
+    }
+  }
+
+  async assertNextFiscalIdentityIsAvailable({ tipo, prefijo, allowedExistingIdentity } = {}) {
+    const fiscalType = compact(tipo)
+    const pointOfSale = Number(prefijo)
+    const ultimo = await this.getNextFiscalNumber({ tipo: fiscalType, prefijo: pointOfSale })
+    const expectedNumber = ultimo.proximoComprobante
 
     const existingVenta = this.legacyRepository.getVenta({
       tipo: fiscalType,
@@ -192,7 +214,11 @@ WHERE LTRIM(RTRIM(v.tipo_comprobante)) IN (${fiscalTypesSql})
   AND v.prefijo IN (${this.ptoVtas.join(', ')})
   AND NULLIF(LTRIM(RTRIM(COALESCE(v.cae, ''))), '') IS NULL
   AND CONVERT(date, v.fecha_operacion) >= DATEADD(day, -7, @target)
-  AND CONVERT(date, v.fecha_operacion) < @target
+  -- A pending invoice created earlier today must be authorized before another
+  -- invoice can advance the same FA/FB 8 series. The new invoice has not yet
+  -- been inserted when this preflight runs, so including the target day does
+  -- not pull the invoice currently being requested into its own queue.
+  AND CONVERT(date, v.fecha_operacion) <= @target
 GROUP BY
   v.tipo_comprobante,
   v.prefijo,
@@ -264,76 +290,27 @@ FOR JSON PATH, INCLUDE_NULL_VALUES;
         `Preflight fiscal bloqueado: hay ${invalid.length} comprobante(s) sin CAE con total/items invalidos (${labels}). Corregirlos antes de autorizar nuevos comprobantes.`
       )
     }
-    const processed = []
-
-    for (const row of pending) {
-      const original = {
-        tipo: compact(row.tipo_comprobante),
-        prefijo: Number(row.prefijo),
-        numero: Number(row.numero)
-      }
-      const invoice = this.legacyRepository.getInvoice(original)
-      if (!invoice.venta || !invoice.items.length) {
-        throw new Error(`Preflight ${original.tipo}/${original.prefijo}/${original.numero} has no invoice/items.`)
-      }
-
-      const authorizationPreview = this.buildAuthorizationPreview(invoice)
-      const expectedArca = await this.assertNextFiscalIdentityIsAvailable({
-        tipo: original.tipo,
-        prefijo: original.prefijo,
-        allowedExistingIdentity: original
-      })
-      const arcaResponse = await this.arcaPostFactura({
-        payload: authorizationPreview.payload,
-        idempotencyKey: `PROD-PREFLIGHT-${original.tipo}-${original.prefijo}-${original.numero}`
-      })
-      const approval = extractApproval(arcaResponse)
-      if (approval.result !== 'A' || !approval.cbteNro || !approval.cae || !approval.caeFchVto) {
-        throw new Error(
-          `Preflight ${original.tipo}/${original.prefijo}/${original.numero} rejected by ARCA: ${JSON.stringify(arcaResponse.response)}`
-        )
-      }
-
-      if (Number(original.prefijo) === 8) {
-        assertNoCobroReceiptConflict(this.sql, {
-          tipo: original.tipo,
-          prefijo: original.prefijo,
-          numero: approval.cbteNro
-        })
-      }
-
-      const saved = this.updateAuthorizedExistingInvoice({
-        original,
-        authorized: {
-          tipo: original.tipo,
-          prefijo: original.prefijo,
-          numero: approval.cbteNro,
-          cae: approval.cae,
-          caeFchVto: normalizeCaeFchVto(approval.caeFchVto)
-        }
-      })
-
-      processed.push({
-        original,
-        authorized: {
-          tipo: original.tipo,
-          prefijo: original.prefijo,
-          numero: approval.cbteNro
-        },
-        cae: approval.cae,
-        caeFchVto: normalizeCaeFchVto(approval.caeFchVto),
-        arcaExpectedNumber: expectedArca.proximoComprobante,
-        observaciones: approval.observaciones,
-        errores: approval.errores,
-        saved
-      })
+    // Both entry points use the same queue, date correction and receipt checks.
+    // Lazy import avoids the backlog service's dependency on this repository.
+    const { FiscalBacklogAuthorizationService } = require('./fiscal-backlog-authorization-service')
+    const service = new FiscalBacklogAuthorizationService({
+      sql: this.sql,
+      representada: this.representada,
+      arcaPostFactura: this.arcaPostFactura,
+      arcaGetUltimoComprobante: this.arcaGetUltimoComprobante
+    })
+    const result = await service.processPending(pending, { fiscalDate: targetDate })
+    const failure = result.results.find(row => !row.ok && !row.skipped)
+    if (failure) {
+      throw new Error(`Preflight fiscal: ${failure.error}`)
     }
-
+    const processed = result.results.filter(row => row.ok)
     return {
       targetDate: sqlDate(targetDate, 'targetDate'),
       tipo: tipo ? compact(tipo).toUpperCase() : null,
       processedCount: processed.length,
-      processed
+      processed,
+      talonario: result.talonario
     }
   }
 
@@ -539,6 +516,14 @@ WHERE LTRIM(RTRIM(tipo_comprobante)) = '${sqlString(oldTipo)}'
   AND prefijo = ${oldPrefijo}
   AND numero = ${oldNumero};
 SET @ventas = @@ROWCOUNT;
+
+UPDATE dbo.Talonario
+SET ult_numero = CASE
+  WHEN COALESCE(CAST(ult_numero AS int), 0) < ${newNumero} THEN ${newNumero}
+  ELSE ult_numero
+END
+WHERE LTRIM(RTRIM(tipo_comprobante)) = '${sqlString(newTipo)}'
+  AND prefijo = ${newPrefijo};
 
 ${enableDependencyConstraintsSql}
 

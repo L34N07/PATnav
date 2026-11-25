@@ -173,6 +173,7 @@ existing_abonos AS (
    AND vi.numero = v.numero
   WHERE CONVERT(date, v.fecha_vencimiento) BETWEEN @desde AND @hasta
     AND vi.litros_abonados > 0
+    AND COALESCE(v.Mcampo_control, '') <> 'N'
   GROUP BY
     v.cod_cliente,
     v.nro_lugar_entrega,
@@ -270,6 +271,7 @@ existing_abonos AS (
    AND vi.numero = v.numero
   WHERE CONVERT(date, v.fecha_vencimiento) BETWEEN @desde AND @hasta
     AND vi.litros_abonados > 0
+    AND COALESCE(v.Mcampo_control, '') <> 'N'
   GROUP BY
     v.cod_cliente,
     v.nro_lugar_entrega,
@@ -417,6 +419,7 @@ existing_abonos AS (
    AND vi.numero = v.numero
   WHERE CONVERT(date, v.fecha_vencimiento) BETWEEN @desde AND @hasta
     AND vi.litros_abonados > 0
+    AND COALESCE(v.Mcampo_control, '') <> 'N'
   GROUP BY
     v.cod_cliente,
     v.nro_lugar_entrega,
@@ -537,6 +540,7 @@ existing_abonos AS (
    AND vi.numero = v.numero
   WHERE CONVERT(date, v.fecha_vencimiento) BETWEEN @desde AND @hasta
     AND vi.litros_abonados > 0
+    AND COALESCE(v.Mcampo_control, '') <> 'N'
   GROUP BY
     v.cod_cliente,
     v.nro_lugar_entrega,
@@ -651,6 +655,7 @@ WITH base AS (
         END
       )
       AND vi.litros_abonados > 0
+      AND COALESCE(v.Mcampo_control, '') <> 'N'
   ) AS existing_abonos
   WHERE le.dia_facturacion_abono BETWEEN DAY(@desde) AND DAY(@hasta)
     AND @desde <= @hasta
@@ -828,6 +833,7 @@ WHERE v.cod_cliente = ${parsedCodCliente}
   AND v.nro_lugar_entrega = ${parsedNroLugar}
   AND CONVERT(date, v.fecha_vencimiento) = '${sqlString(date)}'
   AND vi.litros_abonados > 0
+  AND COALESCE(v.Mcampo_control, '') <> 'N'
 GROUP BY
   v.tipo_comprobante,
   v.prefijo,
@@ -835,13 +841,50 @@ GROUP BY
   v.fecha_operacion,
   v.fecha_vencimiento,
   v.cae
-ORDER BY v.tipo_comprobante, v.prefijo, v.numero
+ORDER BY v.fecha_operacion DESC, v.numero DESC
 FOR JSON PATH, INCLUDE_NULL_VALUES;
 `)
     ) || []
   }
 
-  insertAuthorizedAbono({ abono, arcaResult }) {
+  getExistingAbonoItems({ codCliente, nroLugarEntrega, fechaVencimiento, tipoComprobante, prefijo, numero }) {
+    const parsedCodCliente = Number.parseInt(String(codCliente), 10)
+    const parsedNroLugar = Number.parseInt(String(nroLugarEntrega), 10)
+    const parsedPrefijo = Number.parseInt(String(prefijo), 10)
+    const parsedNumero = Number.parseInt(String(numero), 10)
+    const date = assertIsoDate(fechaVencimiento, 'fechaVencimiento')
+    const tipo = String(tipoComprobante || '').trim().toUpperCase()
+
+    if (![parsedCodCliente, parsedNroLugar, parsedPrefijo, parsedNumero].every(Number.isFinite) || !tipo) {
+      throw new Error('Existing abono identity is invalid.')
+    }
+
+    return this.sql.queryJson(
+      forJson(`
+SELECT
+  CAST(vi.cod_item AS int) AS cod_item,
+  CAST(vi.cantidad AS decimal(18, 6)) AS cantidad,
+  CAST(vi.litros_abonados AS decimal(18, 6)) AS litros_abonados
+FROM dbo.Ventas AS v
+INNER JOIN dbo.VentasItems AS vi
+  ON vi.tipo_comprobante = v.tipo_comprobante
+ AND vi.prefijo = v.prefijo
+ AND vi.numero = v.numero
+WHERE v.tipo_comprobante = '${sqlString(tipo)}'
+  AND v.prefijo = ${parsedPrefijo}
+  AND v.numero = ${parsedNumero}
+  AND v.cod_cliente = ${parsedCodCliente}
+  AND v.nro_lugar_entrega = ${parsedNroLugar}
+  AND CONVERT(date, v.fecha_vencimiento) = '${sqlString(date)}'
+  AND vi.litros_abonados > 0
+  AND COALESCE(v.Mcampo_control, '') <> 'N'
+ORDER BY vi.orden, vi.cod_item
+FOR JSON PATH, INCLUDE_NULL_VALUES;
+`)
+    ) || []
+  }
+
+  insertAuthorizedAbono({ abono, arcaResult, allowExistingPeriod = false }) {
     const ptoVta = Number(arcaResult.ptoVta)
     const cbteNro = Number(arcaResult.cbteNro)
     const cae = String(arcaResult.cae || '').trim()
@@ -860,7 +903,7 @@ FOR JSON PATH, INCLUDE_NULL_VALUES;
     if (!Number.isFinite(cbteNro) || cbteNro <= 0 || !cae) {
       throw new Error('ARCA approval is missing cbteNro or cae.')
     }
-    if (this.findExistingAbonos({
+    if (!allowExistingPeriod && this.findExistingAbonos({
       codCliente: abono.codCliente,
       nroLugarEntrega: abono.nroLugarEntrega,
       fechaVencimiento
@@ -942,6 +985,14 @@ INSERT INTO dbo.VentasItems
 )
 VALUES
 ${itemValues};
+
+UPDATE dbo.Talonario
+SET ult_numero = CASE
+  WHEN COALESCE(CAST(ult_numero AS int), 0) < ${cbteNro} THEN ${cbteNro}
+  ELSE ult_numero
+END
+WHERE LTRIM(RTRIM(tipo_comprobante)) = '${sqlString(tipoComprobante)}'
+  AND prefijo = ${ptoVta};
 
 COMMIT TRANSACTION;
 
@@ -1025,6 +1076,7 @@ IF EXISTS (
     AND v.nro_lugar_entrega = ${Number(abono.nroLugarEntrega)}
     AND CONVERT(date, v.fecha_vencimiento) = '${sqlString(fechaVencimiento)}'
     AND vi.litros_abonados > 0
+    AND COALESCE(v.Mcampo_control, '') <> 'N'
 )
 BEGIN
   THROW 51001, 'An abono already exists for this client/location/period.', 1;
@@ -1086,6 +1138,96 @@ SELECT
   '${sqlString(tipoComprobante)}' AS tipo_comprobante,
   ${prefijo} AS prefijo,
   @numero AS numero
+FOR JSON PATH, WITHOUT_ARRAY_WRAPPER;
+`
+
+    return this.sql.executeWriteBatch(batch)
+  }
+
+  updateInternalAbono({ abono, existingAbono }) {
+    const tipoComprobante = String(abono.tipoComprobante || '').trim().toUpperCase()
+    const prefijo = Number(abono.fiscalClassification && abono.fiscalClassification.prefijo)
+    const fechaVencimiento = assertIsoDate(abono.fechaVencimiento, 'fechaVencimiento')
+    const existingNumero = Number(existingAbono && existingAbono.numero)
+
+    if (tipoComprobante !== 'FC' || prefijo !== 4 || !Number.isFinite(existingNumero) || existingNumero <= 0) {
+      throw new Error('Only an existing internal FC/4 abono can be updated.')
+    }
+
+    const itemValues = abono.items
+      .map(item => `(
+        'FC',
+        4,
+        ${existingNumero},
+        ${Number(item.orden)},
+        ${Number(item.codItem)},
+        ${Number(item.cantidad)},
+        ${Number(item.precioBruto)},
+        ${Number(item.importeBruto)},
+        ${Number(item.tasaIva)},
+        ${Number(item.litrosAbonados)}
+      )`)
+      .join(',\n')
+
+    const batch = `
+SET XACT_ABORT ON;
+BEGIN TRANSACTION;
+
+IF NOT EXISTS (
+  SELECT 1
+  FROM dbo.Ventas AS v WITH (UPDLOCK, HOLDLOCK)
+  WHERE v.tipo_comprobante = 'FC'
+    AND v.prefijo = 4
+    AND v.numero = ${existingNumero}
+    AND v.cod_cliente = ${Number(abono.codCliente)}
+    AND v.nro_lugar_entrega = ${Number(abono.nroLugarEntrega)}
+    AND CONVERT(date, v.fecha_vencimiento) = '${sqlString(fechaVencimiento)}'
+    AND NULLIF(LTRIM(RTRIM(v.cae)), '') IS NULL
+)
+BEGIN
+  THROW 51004, 'The internal FC/4 abono to update no longer matches the selected client/location/period.', 1;
+END;
+
+IF EXISTS (
+  SELECT 1
+  FROM dbo.VentasItems AS vi WITH (UPDLOCK, HOLDLOCK)
+  WHERE vi.tipo_comprobante = 'FC'
+    AND vi.prefijo = 4
+    AND vi.numero = ${existingNumero}
+    AND COALESCE(vi.litros_abonados, 0) <= 0
+)
+BEGIN
+  THROW 51005, 'The internal FC/4 contains non-abono items and cannot be updated automatically.', 1;
+END;
+
+DELETE FROM dbo.VentasItems
+WHERE tipo_comprobante = 'FC'
+  AND prefijo = 4
+  AND numero = ${existingNumero};
+
+INSERT INTO dbo.VentasItems
+(
+  tipo_comprobante,
+  prefijo,
+  numero,
+  orden,
+  cod_item,
+  cantidad,
+  precio,
+  importe,
+  tasa_iva,
+  litros_abonados
+)
+VALUES
+${itemValues};
+
+COMMIT TRANSACTION;
+
+SELECT
+  'FC' AS tipo_comprobante,
+  4 AS prefijo,
+  ${existingNumero} AS numero,
+  'actualizado' AS accion
 FOR JSON PATH, WITHOUT_ARRAY_WRAPPER;
 `
 

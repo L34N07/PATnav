@@ -20,6 +20,7 @@ const MODES = [
 ] as const
 
 type Mode = (typeof MODES)[number]["key"]
+type AccountTone = "ventas" | "movimientos" | "cobros"
 
 type Line = {
   codItem: string
@@ -59,36 +60,63 @@ const formatMoney = (value: unknown) => {
     : "-"
 }
 
-const formatPrice = (value: string) => {
-  const amount = Number(value)
-  return Number.isFinite(amount)
-    ? new Intl.NumberFormat("es-AR", { maximumFractionDigits: 2 }).format(amount)
-    : ""
-}
-
 const normalizePrice = (value: string) => {
-  const normalized = value.replace(/\./g, "").replace(",", ".").replace(/[^0-9.-]/g, "")
-  return normalized === "" || normalized === "." || normalized === "-" ? "" : normalized
-}
-
-const savedRowKey = (result: Record<string, unknown>, mode: Mode) => {
-  const tipo = toDisplay(result.tipo_comprobante)
-  const prefijo = toDisplay(result.prefijo)
-  const numero = toDisplay(result.numero)
-  if (!tipo || !numero) {
-    return null
-  }
-  if (mode === "cobro") {
-    return `cobros:${tipo}/${prefijo}/${numero}`
-  }
-  if (mode === "movimiento") {
-    return `movimientos:${tipo}/${prefijo}/${numero}`
-  }
-  return `ventas:${tipo}/${prefijo}/${numero}`
+  const raw = value.replace(/[^0-9.,]/g, "")
+  const separatorIndex = Math.max(raw.lastIndexOf(","), raw.lastIndexOf("."))
+  if (separatorIndex < 0) return raw
+  const integer = raw.slice(0, separatorIndex).replace(/[.,]/g, "")
+  const decimal = raw.slice(separatorIndex + 1).replace(/[.,]/g, "")
+  return `${integer || "0"}.${decimal}`
 }
 
 const movementLabel = (tipo: unknown, prefijo: unknown, numero: unknown) =>
   `${toDisplay(tipo)}/${toDisplay(prefijo)}-${toDisplay(numero)}`
+
+const ventaIdentity = (venta: Record<string, unknown>) =>
+  `${toDisplay(venta.tipo_comprobante)}/${toDisplay(venta.prefijo)}/${toDisplay(venta.numero)}`
+
+const movementIdentity = (tipo: unknown, prefijo: unknown, numero: unknown, orden?: unknown) => {
+  const base = `${toDisplay(tipo)}/${toDisplay(prefijo)}-${toDisplay(numero)}`
+  return orden === undefined || orden === null || orden === "" ? base : `${base}/${toDisplay(orden)}`
+}
+
+const accountRowKey = (tone: AccountTone, row: Record<string, unknown>) => {
+  if (tone === "cobros") {
+    return `cobros:${toDisplay(row.tipo_comprobante_cobro)}/${toDisplay(row.prefijo_recibo)}/${toDisplay(row.numero_recibo)}`
+  }
+  if (tone === "movimientos") {
+    return `movimientos:${movementIdentity(row.tipo_comprobante, row.prefijo_remito, row.numero_remito, row.nro_orden)}`
+  }
+  return `ventas:${ventaIdentity(row)}`
+}
+
+const accountRowMatchesCi = (tone: AccountTone, row: Record<string, unknown>, ciNumber: number | null) => {
+  if (!ciNumber) {
+    return false
+  }
+  if (tone === "movimientos") {
+    return toDisplay(row.tipo_comprobante).toUpperCase() === "CI" && Number(row.numero_remito) === ciNumber
+  }
+  if (tone === "ventas") {
+    return (
+      Number(row.numero_ci) === ciNumber ||
+      (toDisplay(row.tipo_comprobante).toUpperCase() === "CI" && Number(row.numero) === ciNumber)
+    )
+  }
+  return (
+    (toDisplay(row.tipo_comprobante_cobro).toUpperCase() === "CI" && Number(row.numero_recibo) === ciNumber) ||
+    (toDisplay(row.aplicado_tipo).toUpperCase() === "CI" && Number(row.aplicado_numero) === ciNumber)
+  )
+}
+
+const applicationRowKey = (row: Record<string, unknown>) =>
+  `${accountRowKey("cobros", row)}:aplicado:${toDisplay(row.aplicado_tipo ?? row.tipo_comprobante)}/${toDisplay(row.aplicado_prefijo ?? row.prefijo)}/${toDisplay(row.aplicado_numero ?? row.numero)}`
+
+const isAbonoVenta = (venta: Record<string, unknown>) => {
+  const tipo = toDisplay(venta.tipo_comprobante).toUpperCase()
+  const prefijo = Number(venta.prefijo)
+  return /^F[ABC]$/.test(tipo) && (prefijo === 4 || prefijo === 7)
+}
 
 const emptyLine = (codItem = DEFAULT_CONTENT_ITEM): Line => ({
   codItem,
@@ -173,7 +201,9 @@ export default function MovimientosView() {
   const [numero, setNumero] = useState("")
   const [numeroCi, setNumeroCi] = useState("")
   const [importeCobro, setImporteCobro] = useState("")
-  const [selectedVentaKey, setSelectedVentaKey] = useState("")
+  const [selectedCobroVentaKeys, setSelectedCobroVentaKeys] = useState<string[]>([])
+  const [cobroReceiptMode, setCobroReceiptMode] = useState<"CI" | "venta">("CI")
+  const [selectedCobroReceiptKey, setSelectedCobroReceiptKey] = useState("")
   const [lines, setLines] = useState<Line[]>(defaultMovementLines)
   const [envaseVacioItem, setEnvaseVacioItem] = useState("5")
   const [envaseVacioCantidad, setEnvaseVacioCantidad] = useState("")
@@ -181,26 +211,52 @@ export default function MovimientosView() {
   const [confirmFiscalSave, setConfirmFiscalSave] = useState(false)
   const [confirmCreditNote, setConfirmCreditNote] = useState(false)
   const [abonoPairCursor, setAbonoPairCursor] = useState(0)
-  const [highlightedRow, setHighlightedRow] = useState<string | null>(null)
+  const [savedRowKeys, setSavedRowKeys] = useState<string[]>([])
   const [deletePreview, setDeletePreview] = useState<Record<string, unknown> | null>(null)
   const [deletePreviewTarget, setDeletePreviewTarget] = useState<string | null>(null)
+  const [deletePreviewLoading, setDeletePreviewLoading] = useState(false)
+  const deletePreviewInFlight = useRef(false)
+  const [deleteAll, setDeleteAll] = useState(true)
+  const [deleteTypes, setDeleteTypes] = useState<Array<"ventas" | "movimientos" | "cobros">>([])
+  const deleteCategories = useMemo<Array<"ventas" | "movimientos" | "cobros">>(
+    () => deleteAll ? ["ventas", "movimientos", "cobros"] : deleteTypes,
+    [deleteAll, deleteTypes]
+  )
   const [ventaDetail, setVentaDetail] = useState<{
     venta: Record<string, unknown>
     items: Array<Record<string, unknown>>
   } | null>(null)
+  const ventaDetailRequestId = useRef(0)
   const lastNumberTarget = useRef<string | null>(null)
   const abonoRequestId = useRef(0)
 
   useAutoDismissMessage(statusMessage, setStatusMessage, SUCCESS_MESSAGE_DURATION_MS)
   useAutoDismissMessage(errorMessage, setErrorMessage, ERROR_MESSAGE_DURATION_MS)
 
+  const markSavedRows = useCallback((keys: Array<string | null | undefined>) => {
+    setSavedRowKeys([...new Set(keys.filter((key): key is string => Boolean(key)))])
+  }, [])
+
+  const savedMovementKeys = (
+    result: Record<string, unknown>,
+    tipo: string,
+    prefijo: string | number,
+    numeroMovimiento: string,
+    itemCount: number
+  ) => {
+    const firstOrder = Number(result.previous_last_movement_order || 0) + 1
+    return Array.from({ length: itemCount }, (_, index) =>
+      `movimientos:${movementIdentity(tipo, prefijo, numeroMovimiento, firstOrder + index)}`
+    )
+  }
+
   useEffect(() => {
-    if (!highlightedRow) {
+    if (!savedRowKeys.length) {
       return
     }
-    const timeout = window.setTimeout(() => setHighlightedRow(null), 1650)
+    const timeout = window.setTimeout(() => setSavedRowKeys([]), 2400)
     return () => window.clearTimeout(timeout)
-  }, [highlightedRow])
+  }, [savedRowKeys])
 
   const selectedIdentity = useMemo(
     () =>
@@ -213,14 +269,64 @@ export default function MovimientosView() {
     [selectedLocation]
   )
 
-  const selectedVenta = useMemo(
-    () =>
-      pendingVentas.find(
-        venta =>
-          `${venta.tipo_comprobante}/${venta.prefijo}/${venta.numero}` === selectedVentaKey
-      ) || null,
-    [pendingVentas, selectedVentaKey]
+  const activeCiNumber = useMemo(() => {
+    const raw = mode === "movimiento" || (mode === "cobro" && cobroReceiptMode === "CI")
+      ? numero
+      : mode === "venta-ci" || mode === "venta-factura"
+        ? numeroCi
+        : ""
+    const parsed = Number(raw)
+    return Number.isInteger(parsed) && parsed > 0 ? parsed : null
+  }, [cobroReceiptMode, mode, numero, numeroCi])
+
+  const selectedAbonoPeriods = useMemo(() => {
+    if (mode !== "movimiento") {
+      return []
+    }
+    return [...new Set(lines.map(line => toDisplay(line.fechaPeriodoAbono)).filter(Boolean))].slice(0, 4)
+  }, [lines, mode])
+
+  const cobroVentaKey = (venta: Record<string, unknown>) =>
+    `${toDisplay(venta.tipo_comprobante)}/${toDisplay(venta.prefijo)}/${toDisplay(venta.numero)}`
+
+  const cobroSaldo = (venta: Record<string, unknown>) => {
+    const saldo = Number(venta.saldo)
+    return Number.isFinite(saldo) ? saldo : 0
+  }
+
+  const selectedCobroVentas = useMemo(
+    () => pendingVentas.filter(venta => selectedCobroVentaKeys.includes(cobroVentaKey(venta))),
+    [pendingVentas, selectedCobroVentaKeys]
   )
+
+  const selectedCobroReceiptVenta = useMemo(
+    () => pendingVentas.find(venta => cobroVentaKey(venta) === selectedCobroReceiptKey) || null,
+    [pendingVentas, selectedCobroReceiptKey]
+  )
+
+  const cobroImporte = Number(importeCobro)
+  const cobroSelectedTotal = useMemo(
+    () => selectedCobroVentas.reduce((total, venta) => total + cobroSaldo(venta), 0),
+    [selectedCobroVentas]
+  )
+
+  const cobroAplicaciones = useMemo(() => {
+    let remaining = Number.isFinite(cobroImporte) && cobroImporte > 0 ? cobroImporte : 0
+    return [...selectedCobroVentas]
+      .sort((left, right) => {
+        const leftDate = toDisplay(left.fecha_vencimiento || left.fecha)
+        const rightDate = toDisplay(right.fecha_vencimiento || right.fecha)
+        return leftDate.localeCompare(rightDate) || cobroVentaKey(left).localeCompare(cobroVentaKey(right))
+      })
+      .map(venta => {
+        const saldo = cobroSaldo(venta)
+        const aplicado = Math.min(saldo, remaining)
+        remaining -= aplicado
+        return { venta, saldo, aplicado }
+      })
+  }, [cobroImporte, selectedCobroVentas])
+
+  const cobroSinAplicar = Math.max(0, cobroImporte - cobroSelectedTotal)
 
   const selectedCreditInvoice = useMemo(
     () => creditInvoices.find(invoice =>
@@ -228,6 +334,26 @@ export default function MovimientosView() {
     ) || null,
     [creditInvoices, selectedCreditInvoiceKey]
   )
+
+  const previewRowKeys = useMemo(() => {
+    const keys = new Set<string>()
+    if (mode === "cobro") {
+      selectedCobroVentas.forEach(venta => keys.add(accountRowKey("ventas", venta)))
+      if (selectedCobroReceiptVenta) keys.add(accountRowKey("ventas", selectedCobroReceiptVenta))
+    }
+    if (mode === "nota-credito" && selectedCreditInvoice) {
+      keys.add(accountRowKey("ventas", selectedCreditInvoice))
+    }
+    if (mode === "eliminar" && deletePreview?.movement) {
+      const movement = deletePreview.movement as Record<string, unknown>
+      const rows = (key: string) => Array.isArray(deletePreview[key]) ? deletePreview[key] as Array<Record<string, unknown>> : []
+      rows("items").forEach(item => keys.add(accountRowKey("movimientos", { ...movement, ...item })))
+      rows("linkedVentas").forEach(venta => keys.add(accountRowKey("ventas", venta)))
+      rows("receipts").forEach(receipt => keys.add(accountRowKey("cobros", receipt)))
+      rows("applications").forEach(application => keys.add(applicationRowKey(application)))
+    }
+    return [...keys]
+  }, [deletePreview, mode, selectedCobroReceiptVenta, selectedCobroVentas, selectedCreditInvoice])
 
   const availableItems = useMemo(
     () => itemsCatalog.filter(item => [1, 2, 5, 6].includes(Number(item.cod_item))),
@@ -249,28 +375,30 @@ export default function MovimientosView() {
         field: "numero" as const
       }
     }
-    if (mode === "cobro") {
+    if (mode === "cobro" && cobroReceiptMode === "CI") {
       return { tipoComprobante: "CI", prefijo: 0, field: "numero" as const }
     }
     if (mode === "venta-ci" || mode === "venta-factura") {
       return { tipoComprobante: "CI", prefijo: 0, field: "numeroCi" as const }
     }
     return null
-  }, [mode, prefijoRr, tipoMovimiento])
+  }, [cobroReceiptMode, mode, prefijoRr, tipoMovimiento])
   const numberTargetKey = numberTarget
     ? `${numberTarget.tipoComprobante}/${numberTarget.prefijo}`
     : null
 
-  const requiresClient = mode !== "eliminar"
+  const requiresClient = true
   const canOperate = !isLoading && (!requiresClient || Boolean(selectedLocation))
   const deleteTarget = useMemo(() => {
-    if (mode !== "eliminar") {
+    if (mode !== "eliminar" || !selectedIdentity || !deleteCategories.length) {
       return null
     }
     const cleanNumber = String(numero || "").replace(/\D/g, "")
     const cleanPrefix = tipoMovimiento === "CI" ? "0" : String(prefijoRr || "").trim()
-    return cleanNumber && cleanPrefix ? `${tipoMovimiento}/${cleanPrefix}/${cleanNumber}` : null
-  }, [mode, numero, prefijoRr, tipoMovimiento])
+    return cleanNumber && cleanPrefix
+      ? `${tipoMovimiento}/${cleanPrefix}/${cleanNumber}/${selectedIdentity.codCliente}/${selectedIdentity.nroLugarEntrega}/${deleteCategories.join(",")}`
+      : null
+  }, [mode, numero, prefijoRr, selectedIdentity, tipoMovimiento, deleteCategories])
   const deletePreviewReady = Boolean(
     deletePreview &&
       deletePreviewTarget === deleteTarget &&
@@ -356,14 +484,19 @@ export default function MovimientosView() {
   }, [electronAPI, selectedIdentity])
 
   const refreshAuxiliaryData = useCallback(async () => {
+    if (mode === "eliminar") {
+      await refreshAccount()
+      return
+    }
     await Promise.all([refreshAccount(), refreshPendingVentas(), refreshAbonos(), refreshCreditInvoices()])
-  }, [refreshAbonos, refreshAccount, refreshCreditInvoices, refreshPendingVentas])
+  }, [mode, refreshAbonos, refreshAccount, refreshCreditInvoices, refreshPendingVentas])
 
   const openVentaDetail = useCallback(async (venta: Record<string, unknown>) => {
     if (!electronAPI?.movimientosVentaItems) {
       setErrorMessage("Detalle de ventas no disponible.")
       return
     }
+    const requestId = ++ventaDetailRequestId.current
     setErrorMessage(null)
     try {
       const items = await handleResponse<Array<Record<string, unknown>>>(
@@ -374,11 +507,20 @@ export default function MovimientosView() {
           numero: toDisplay(venta.numero)
         })
       )
-      setVentaDetail({ venta, items })
+      if (requestId === ventaDetailRequestId.current) {
+        setVentaDetail({ venta, items })
+      }
     } catch (error) {
-      setErrorMessage(error instanceof Error ? error.message : "No se pudo cargar el detalle de la venta.")
+      if (requestId === ventaDetailRequestId.current) {
+        setErrorMessage(error instanceof Error ? error.message : "No se pudo cargar el detalle de la venta.")
+      }
     }
   }, [electronAPI])
+
+  const closeVentaDetail = useCallback(() => {
+    ventaDetailRequestId.current += 1
+    setVentaDetail(null)
+  }, [])
 
   useEffect(() => {
     if (!electronAPI?.movimientosInitialData) {
@@ -449,7 +591,8 @@ export default function MovimientosView() {
   useEffect(() => {
     setDeletePreview(null)
     setDeletePreviewTarget(null)
-    if (!deleteTarget || !electronAPI?.movimientosPreviewDelete) {
+    setDeletePreviewLoading(Boolean(deleteTarget && selectedIdentity && electronAPI?.movimientosPreviewDelete))
+    if (!deleteTarget || !selectedIdentity || !electronAPI?.movimientosPreviewDelete) {
       return
     }
 
@@ -457,13 +600,22 @@ export default function MovimientosView() {
     const cleanPrefix = tipoMovimiento === "CI" ? "0" : String(prefijoRr || "").trim()
 
     let cancelled = false
-    const timeout = window.setTimeout(() => {
+    let timeout: number
+    const loadPreview = () => {
+      if (cancelled) return
+      if (deletePreviewInFlight.current) {
+        timeout = window.setTimeout(loadPreview, 50)
+        return
+      }
+      deletePreviewInFlight.current = true
       electronAPI
         .movimientosPreviewDelete({
           environment: "produccion",
           tipoComprobante: tipoMovimiento,
           prefijo: cleanPrefix,
-          numero: cleanNumber
+          numero: cleanNumber,
+          deleteCategories,
+          ...selectedIdentity
         })
         .then(response => {
           if (cancelled) return
@@ -481,19 +633,31 @@ export default function MovimientosView() {
             setDeletePreviewTarget(deleteTarget)
           }
         })
-    }, 280)
+        .finally(() => {
+          deletePreviewInFlight.current = false
+          if (!cancelled) setDeletePreviewLoading(false)
+        })
+    }
+    timeout = window.setTimeout(loadPreview, 160)
 
     return () => {
       cancelled = true
       window.clearTimeout(timeout)
     }
-  }, [deleteTarget, electronAPI, numero, prefijoRr, tipoMovimiento])
+  }, [deleteTarget, electronAPI, numero, prefijoRr, selectedIdentity, tipoMovimiento, deleteCategories])
 
   useEffect(() => {
-    Promise.all([refreshAccount(), refreshPendingVentas()]).catch(error =>
+    refreshAccount().catch(error =>
       setErrorMessage(error instanceof Error ? error.message : "No se pudo actualizar la cuenta.")
     )
-  }, [refreshAccount, refreshPendingVentas])
+  }, [refreshAccount])
+
+  useEffect(() => {
+    if (mode !== "cobro") return
+    refreshPendingVentas().catch(error =>
+      setErrorMessage(error instanceof Error ? error.message : "No se pudieron cargar las ventas pendientes.")
+    )
+  }, [mode, refreshPendingVentas])
 
   useEffect(() => {
     const fiscalType = toDisplay(selectedLocation?.tipofactura).toUpperCase()
@@ -512,18 +676,30 @@ export default function MovimientosView() {
   }, [selectedLocation?.cod_cliente, selectedLocation?.nro_lugar_entrega])
 
   useEffect(() => {
+    if (mode !== "movimiento") return
     refreshAbonos().catch(error =>
       setErrorMessage(error instanceof Error ? error.message : "No se pudo actualizar abonos.")
     )
-  }, [refreshAbonos])
+  }, [mode, refreshAbonos])
 
   useEffect(() => {
+    if (mode !== "nota-credito") return
     setSelectedCreditInvoiceKey("")
     setNumeroNotaCredito("")
     refreshCreditInvoices().catch(error =>
       setErrorMessage(error instanceof Error ? error.message : "No se pudieron cargar las facturas del cliente.")
     )
-  }, [refreshCreditInvoices])
+  }, [mode, refreshCreditInvoices])
+
+  useEffect(() => {
+    setSelectedCobroVentaKeys([])
+    setSelectedCobroReceiptKey("")
+  }, [selectedIdentity?.codCliente, selectedIdentity?.nroLugarEntrega])
+
+  useEffect(() => {
+    ventaDetailRequestId.current += 1
+    setVentaDetail(null)
+  }, [selectedIdentity?.codCliente, selectedIdentity?.nroLugarEntrega])
 
   const buildLines = () =>
     lines.map(line => ({
@@ -564,6 +740,32 @@ export default function MovimientosView() {
   const getCatalogItem = (codItem: string) =>
     itemsCatalog.find(item => String(item.cod_item) === String(codItem))
 
+  const suggestedSalePrice = useCallback((codItem: string) => {
+    const locationPrice =
+      codItem === "1"
+        ? selectedLocation?.precio_item_1
+        : codItem === "2"
+          ? selectedLocation?.precio_item_2
+          : null
+    const listPrice = locationPrice === null || locationPrice === undefined || locationPrice === ""
+      ? Number.NaN
+      : Number(locationPrice)
+    if (Number.isFinite(listPrice) && listPrice >= 0) {
+      return String(listPrice)
+    }
+
+    const listOnePrice = getCatalogItem(codItem)?.precio_lista_1
+    const defaultListPrice = listOnePrice === null || listOnePrice === undefined || listOnePrice === ""
+      ? Number.NaN
+      : Number(listOnePrice)
+    if (Number.isFinite(defaultListPrice) && defaultListPrice >= 0) {
+      return String(defaultListPrice)
+    }
+
+    const catalogPrice = Number(getCatalogItem(codItem)?.precio)
+    return Number.isFinite(catalogPrice) && catalogPrice >= 0 ? String(catalogPrice) : ""
+  }, [itemsCatalog, selectedLocation])
+
   const buildPayload = (includeConfirmation = false): MovimientosPayload => {
     if (mode === "nota-credito") {
       return {
@@ -594,20 +796,7 @@ export default function MovimientosView() {
     }
 
     if (mode === "cobro") {
-      if (!selectedVenta) {
-        throw new Error("Seleccione una venta pendiente.")
-      }
-      return {
-        ...base,
-        mode,
-        numeroRecibo: numero,
-        importe: importeCobro,
-        venta: {
-          tipoComprobante: selectedVenta.tipo_comprobante,
-          prefijo: selectedVenta.prefijo,
-          numero: selectedVenta.numero
-        }
-      }
+      throw new Error("Los cobros se guardan mediante la aplicacion multiple.")
     }
 
     if (mode === "venta-ci") {
@@ -645,7 +834,12 @@ export default function MovimientosView() {
     setStatusMessage(null)
     setIsLoading(true)
     try {
+      let savedKeys: Array<string | null | undefined> = []
+      let deletedSummary = ""
       if (mode === "eliminar") {
+        if (!selectedIdentity) {
+          throw new Error("Seleccione el cliente y punto del movimiento a eliminar.")
+        }
         if (!electronAPI?.movimientosDelete) {
           throw new Error("Servicio de eliminacion no disponible.")
         }
@@ -663,13 +857,71 @@ export default function MovimientosView() {
             environment: "produccion",
             tipoComprobante: tipoMovimiento,
             prefijo: tipoMovimiento === "CI" ? 0 : prefijoRr,
-            numero
+            numero,
+            deleteCategories,
+            ...selectedIdentity
           })
         )
-        setHighlightedRow(savedRowKey(result, mode))
+        deletedSummary = `Eliminados: ${Number(result.movfisicos_eliminados || 0)} movimientos, ${Number(result.ventas_eliminadas || 0)} ventas, ${Number(result.cobros_eliminados || 0)} cobros y ${Number(result.cobros_aplicados_eliminados || 0)} aplicaciones.`
         setDeletePreview(null)
         setDeletePreviewTarget(null)
       } else {
+        if (mode === "cobro") {
+          if (!electronAPI?.applyTransferPayment || !selectedIdentity) {
+            throw new Error("Servicio de aplicacion de cobros no disponible.")
+          }
+          if (!selectedCobroVentas.length) {
+            throw new Error("Seleccione al menos una factura a cobrar.")
+          }
+          if (!Number.isFinite(cobroImporte) || cobroImporte <= 0) {
+            throw new Error("Ingrese un importe de cobro valido.")
+          }
+          if (cobroSinAplicar > 0.05) {
+            throw new Error("El importe supera el saldo de las facturas seleccionadas.")
+          }
+          const receipt = cobroReceiptMode === "CI"
+            ? { tipoComprobante: "CI", prefijo: 0, numero }
+            : selectedCobroReceiptVenta
+              ? {
+                  tipoComprobante: toDisplay(selectedCobroReceiptVenta.tipo_comprobante),
+                  prefijo: toDisplay(selectedCobroReceiptVenta.prefijo),
+                  numero: toDisplay(selectedCobroReceiptVenta.numero)
+                }
+              : null
+          if (!receipt || (cobroReceiptMode === "CI" && !/^\d+$/.test(numero))) {
+            throw new Error(cobroReceiptMode === "CI" ? "Ingrese el numero de CI del cobro." : "Seleccione la factura que identifica el cobro.")
+          }
+          const result = await electronAPI.applyTransferPayment({
+            receiptComprobante: receipt,
+            receiptClient: selectedIdentity,
+            transferAmount: cobroImporte,
+            retenciones: 0,
+            receiptDate: fecha,
+            selectedVentas: selectedCobroVentas.map(venta => ({
+              tipoComprobante: toDisplay(venta.tipo_comprobante),
+              prefijo: toDisplay(venta.prefijo),
+              numero: toDisplay(venta.numero)
+            }))
+          })
+          if (result.error) {
+            throw new Error(result.details || result.error)
+          }
+          if (cobroReceiptMode === "CI") {
+            rememberLocalNumber("CI", numero)
+          }
+          savedKeys = [
+            `cobros:${receipt.tipoComprobante}/${receipt.prefijo}/${receipt.numero}`,
+            ...selectedCobroVentas.map(venta => accountRowKey("ventas", venta))
+          ]
+          setImporteCobro("")
+          setSelectedCobroVentaKeys([])
+          setSelectedCobroReceiptKey("")
+          const applied = result.inserted_cobros_aplicados ?? 0
+          setStatusMessage(`Cobro guardado con ${applied} aplicacion${applied === 1 ? "" : "es"}.`)
+          await refreshAuxiliaryData()
+          markSavedRows(savedKeys)
+          return
+        }
         if (!electronAPI?.movimientosSave) {
           throw new Error("Servicio de guardado no disponible.")
         }
@@ -702,7 +954,51 @@ export default function MovimientosView() {
             .join(" ")
           throw new Error(result.localError || details || "ARCA no autorizo la nota de credito.")
         }
-        setHighlightedRow(savedRowKey(result, mode))
+        if (mode === "movimiento") {
+          savedKeys = savedMovementKeys(
+            result,
+            tipoMovimiento,
+            tipoMovimiento === "CI" ? 0 : prefijoRr,
+            numero,
+            buildLines().filter(item => Number(item.cantidad) !== 0).length
+          )
+        }
+        if (mode === "venta-ci") {
+          savedKeys = [
+            `ventas:CI/0/${numeroCi}`,
+            ...savedMovementKeys(
+              result,
+              "CI",
+              0,
+              numeroCi,
+              buildSaleMovementLines().filter(item => Number(item.cantidad) !== 0).length
+            )
+          ]
+        }
+        if (mode === "venta-factura") {
+          const saved = (result.saved as Record<string, unknown> | undefined) || {}
+          const tipo = toDisplay(saved.tipo_comprobante) || tipoFactura
+          const prefijo = toDisplay(saved.prefijo) || "8"
+          const numeroFactura = toDisplay(saved.numero)
+          savedKeys = [
+            numeroFactura ? `ventas:${tipo}/${prefijo}/${numeroFactura}` : null,
+            ...savedMovementKeys(
+              saved,
+              "CI",
+              0,
+              numeroCi,
+              buildSaleMovementLines().filter(item => Number(item.cantidad) !== 0).length
+            )
+          ]
+        }
+        if (mode === "nota-credito") {
+          const credit = (result.credit as { tipoComprobante?: string; prefijo?: number | string; numero?: number | string } | undefined)
+          savedKeys = [
+            credit?.tipoComprobante && credit?.numero
+              ? `ventas:${credit.tipoComprobante}/${credit.prefijo}/${credit.numero}`
+              : null
+          ]
+        }
         if (mode === "movimiento" && tipoMovimiento === "CI") {
           rememberLocalNumber("CI", numero)
         }
@@ -720,10 +1016,11 @@ export default function MovimientosView() {
         mode === "nota-credito"
           ? "Nota de credito autorizada y factura transformada."
           : mode === "eliminar"
-            ? "Movimiento eliminado."
+            ? deletedSummary
             : "Operacion guardada."
       )
       await refreshAuxiliaryData()
+      markSavedRows(savedKeys)
     } catch (error) {
       setErrorMessage(error instanceof Error ? error.message : "No se pudo guardar.")
     } finally {
@@ -740,7 +1037,9 @@ export default function MovimientosView() {
         const next = { ...line, [field]: value }
         if (field === "codItem") {
           const catalogItem = getCatalogItem(value)
-          next.precio = catalogItem?.precio ? String(catalogItem.precio) : next.precio
+          next.precio = (mode === "venta-ci" || mode === "venta-factura")
+            ? suggestedSalePrice(value)
+            : catalogItem?.precio ? String(catalogItem.precio) : next.precio
           next.tasaIva = catalogItem?.tasa_iva ? String(catalogItem.tasa_iva) : next.tasaIva
         }
         return next
@@ -751,7 +1050,16 @@ export default function MovimientosView() {
   const showItemLines = mode !== "cobro" && mode !== "eliminar" && mode !== "nota-credito"
 
   const addLine = () => {
-    setLines(current => [...current, lineForPosition(current.length)])
+    setLines(current => {
+      const isSale = mode === "venta-ci" || mode === "venta-factura"
+      const line = isSale ? emptyLine(DEFAULT_CONTENT_ITEM) : lineForPosition(current.length)
+      return [
+        ...current,
+        isSale
+          ? { ...line, precio: suggestedSalePrice(line.codItem) }
+          : line
+      ]
+    })
   }
 
   const applyAbonoPeriod = (period: string) => {
@@ -796,6 +1104,16 @@ export default function MovimientosView() {
     }
   }, [mode])
 
+  useEffect(() => {
+    if (mode !== "venta-ci" && mode !== "venta-factura") {
+      return
+    }
+    setLines(current => current.map(line => ({
+      ...line,
+      precio: suggestedSalePrice(line.codItem)
+    })))
+  }, [mode, selectedLocation, suggestedSalePrice])
+
   return (
     <div className="content movimientos-layout">
       <StatusToasts statusMessage={statusMessage} errorMessage={errorMessage} />
@@ -820,8 +1138,7 @@ export default function MovimientosView() {
           ))}
         </section>
 
-        {mode !== "eliminar" ? (
-          <section className="movimientos-selector">
+        <section className="movimientos-selector">
             <div className="movimientos-search-panel">
               <label className="movimientos-field movimientos-field--wide">
                 <span>Cliente / punto</span>
@@ -876,11 +1193,11 @@ export default function MovimientosView() {
                 <span className="movimientos-empty-suggestions">Sin coincidencias.</span>
               ) : null}
             </div>
-          </section>
-        ) : null}
+        </section>
 
         <section className="movimientos-workspace">
           <div className="movimientos-form">
+            <div className="movimientos-form-scroll">
             {mode === "movimiento" ? (
               <>
                 <FormRow>
@@ -911,31 +1228,92 @@ export default function MovimientosView() {
               <>
                 <FormRow>
                   <DateField label="Fecha recibo" value={fecha} onChange={setFecha} />
-                  <NumberPartsField label="Numero CI" value={numero} onChange={setNumero} />
-                  <MoneyField label="Importe" value={importeCobro} onChange={setImporteCobro} />
+                  <MoneyField label="Importe cobrado" value={importeCobro} onChange={setImporteCobro} />
+                  <SelectField
+                    label="Comprobante de cobro"
+                    value={cobroReceiptMode}
+                    onChange={value => setCobroReceiptMode(value as "CI" | "venta")}
+                  >
+                    <option value="CI">CI manual</option>
+                    <option value="venta">Factura del cliente</option>
+                  </SelectField>
                 </FormRow>
-                <NumberSuggestion
-                  value={suggestedNumber}
-                  onPick={() => {
-                    if (suggestedNumber) {
-                      setNumero(String(suggestedNumber))
-                    }
-                  }}
-                />
-                <label className="movimientos-field movimientos-field--wide">
-                  <span>Venta pendiente</span>
-                  <select value={selectedVentaKey} onChange={event => setSelectedVentaKey(event.target.value)}>
-                    <option value="">Seleccionar</option>
-                    {pendingVentas.map(venta => (
-                      <option
-                        key={`${venta.tipo_comprobante}/${venta.prefijo}/${venta.numero}`}
-                        value={`${venta.tipo_comprobante}/${venta.prefijo}/${venta.numero}`}
-                      >
-                        {venta.comprobante} - Saldo {formatMoney(venta.saldo)}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+                {cobroReceiptMode === "CI" ? (
+                  <>
+                    <NumberPartsField label="Numero CI" value={numero} onChange={setNumero} />
+                    <NumberSuggestion
+                      value={suggestedNumber}
+                      onPick={() => {
+                        if (suggestedNumber) {
+                          setNumero(String(suggestedNumber))
+                        }
+                      }}
+                    />
+                  </>
+                ) : (
+                  <label className="movimientos-field movimientos-field--wide">
+                    <span>Factura como comprobante</span>
+                    <select value={selectedCobroReceiptKey} onChange={event => setSelectedCobroReceiptKey(event.target.value)}>
+                      <option value="">Seleccionar</option>
+                      {pendingVentas.map(venta => (
+                        <option key={cobroVentaKey(venta)} value={cobroVentaKey(venta)}>
+                          {toDisplay(venta.comprobante) || movementLabel(venta.tipo_comprobante, venta.prefijo, venta.numero)} - Saldo {formatMoney(venta.saldo)}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                )}
+                <section className="movimientos-cobro-ventas" aria-label="Facturas a cobrar">
+                  <header className="movimientos-cobro-ventas-header">
+                    <strong>Facturas a cobrar</strong>
+                    <span>Seleccionado: {formatMoney(cobroSelectedTotal)}</span>
+                  </header>
+                  {pendingVentas.length ? (
+                    pendingVentas.map(venta => {
+                      const key = cobroVentaKey(venta)
+                      const selected = selectedCobroVentaKeys.includes(key)
+                      const application = cobroAplicaciones.find(row => cobroVentaKey(row.venta) === key)
+                      return (
+                        <label
+                          key={key}
+                          className={`movimientos-cobro-venta${selected ? " movimientos-cobro-venta--selected" : ""}`}
+                        >
+                          <input
+                            type="checkbox"
+                            checked={selected}
+                            onChange={() => {
+                              setSelectedCobroVentaKeys(current =>
+                                current.includes(key)
+                                  ? current.filter(currentKey => currentKey !== key)
+                                  : [...current, key]
+                              )
+                            }}
+                          />
+                          <span className="movimientos-cobro-venta-label">
+                            <strong>{toDisplay(venta.comprobante) || movementLabel(venta.tipo_comprobante, venta.prefijo, venta.numero)}</strong>
+                            <small>Vto. {formatSpanishDate(toDisplay(venta.fecha_vencimiento || venta.fecha))}</small>
+                          </span>
+                          <span className="movimientos-cobro-venta-amount">
+                            <small>Saldo {formatMoney(venta.saldo)}</small>
+                            {selected ? <strong>Aplica {formatMoney(application?.aplicado || 0)}</strong> : null}
+                          </span>
+                        </label>
+                      )
+                    })
+                  ) : (
+                    <p className="movimientos-cobro-empty">No hay facturas pendientes para este cliente y punto.</p>
+                  )}
+                </section>
+                <div className={`movimientos-cobro-summary${cobroSinAplicar > 0.05 ? " movimientos-cobro-summary--warning" : ""}`}>
+                  <span>Importe a aplicar: <strong>{formatMoney(cobroImporte)}</strong></span>
+                  {cobroImporte > 0 && cobroSinAplicar > 0.05 ? (
+                    <strong>Faltan facturas por seleccionar: {formatMoney(cobroSinAplicar)}</strong>
+                  ) : selectedCobroVentas.length ? (
+                    <span>Se aplica desde la más antigua; el parcial queda en la más reciente.</span>
+                  ) : (
+                    <span>Seleccione las facturas que paga este cobro.</span>
+                  )}
+                </div>
               </>
             ) : null}
 
@@ -1002,7 +1380,25 @@ export default function MovimientosView() {
                   ) : null}
                   <NumberPartsField label="Numero" value={numero} onChange={setNumero} />
                 </FormRow>
-                <DeleteMovementPreview value={deletePreview} />
+                <fieldset className="movimientos-delete-options" disabled={isLoading}>
+                  <label>
+                    <input type="checkbox" checked={deleteAll} onChange={event => setDeleteAll(event.target.checked)} />
+                    Eliminar todo
+                  </label>
+                  {!deleteAll ? <div className="movimientos-delete-options-list">
+                    {([['ventas', 'Ventas'], ['movimientos', 'Movimientos'], ['cobros', 'Cobros']] as const).map(([key, label]) => (
+                      <label key={key}>
+                        <input type="checkbox" checked={deleteTypes.includes(key)} onChange={event => {
+                          const checked = event.target.checked
+                          setDeleteTypes(current => checked ? [...current, key] : current.filter(value => value !== key))
+                        }} />
+                        {label}
+                      </label>
+                    ))}
+                  </div> : null}
+                </fieldset>
+                {!deleteCategories.length ? <p role="status">Seleccione al menos una opcion.</p> : null}
+                {deleteCategories.length ? <DeleteMovementPreview value={deletePreview} loading={deletePreviewLoading} /> : null}
               </>
             ) : null}
 
@@ -1087,7 +1483,14 @@ export default function MovimientosView() {
                   !canOperate ||
                   (mode === "eliminar" && !deletePreviewReady) ||
                   (mode === "venta-factura" && !confirmFiscalSave) ||
-                  (mode === "nota-credito" && (!confirmCreditNote || !selectedCreditInvoice))
+                  (mode === "nota-credito" && (!confirmCreditNote || !selectedCreditInvoice)) ||
+                  (mode === "cobro" && (
+                    !selectedCobroVentas.length ||
+                    !Number.isFinite(cobroImporte) ||
+                    cobroImporte <= 0 ||
+                    cobroSinAplicar > 0.05 ||
+                    (cobroReceiptMode === "CI" ? !/^\d+$/.test(numero) : !selectedCobroReceiptVenta)
+                  ))
                 }
               >
                 {mode === "venta-factura"
@@ -1099,12 +1502,16 @@ export default function MovimientosView() {
                       : "Guardar"}
               </button>
             </div>
-            <VentaDetail value={ventaDetail} onClose={() => setVentaDetail(null)} />
+            </div>
+            <VentaDetail value={ventaDetail} onClose={closeVentaDetail} />
           </div>
 
           <AccountPanel
             account={account}
-            highlightedRow={highlightedRow}
+            savedRowKeys={savedRowKeys}
+            previewRowKeys={previewRowKeys}
+            activeCiNumber={activeCiNumber}
+            selectedAbonoPeriods={selectedAbonoPeriods}
             onSelectVenta={openVentaDetail}
           />
         </section>
@@ -1154,7 +1561,7 @@ function MoneyField({ label, value, onChange }: { label: string; value: string; 
       <input
         className="movimientos-money-input"
         inputMode="decimal"
-        value={formatPrice(value)}
+        value={value}
         onChange={event => onChange(normalizePrice(event.target.value))}
       />
     </label>
@@ -1376,11 +1783,11 @@ function LineEditor({
   )
 }
 
-function DeleteMovementPreview({ value }: { value: Record<string, unknown> | null }) {
+function DeleteMovementPreview({ value, loading = false }: { value: Record<string, unknown> | null; loading?: boolean }) {
   if (!value) {
     return (
-      <section className="movimientos-delete-preview movimientos-delete-preview--empty">
-        Ingrese el comprobante para verificar qué se eliminará.
+      <section className="movimientos-delete-preview movimientos-delete-preview--empty" aria-busy={loading} role="status">
+        {loading ? "Buscando comprobante..." : "Ingrese el comprobante para verificar qué se eliminará."}
       </section>
     )
   }
@@ -1394,12 +1801,15 @@ function DeleteMovementPreview({ value }: { value: Record<string, unknown> | nul
   const items = Array.isArray(value.items) ? value.items as Array<Record<string, unknown>> : []
   const blocked = Boolean(value.blocked)
   const blockReason = toDisplay(value.blockReason)
+  const dependencies = (value.dependencies as Record<string, unknown>) || {}
+  const ventas = (value.linkedVentas as Array<Record<string, unknown>>) || []
+  const applications = (value.applications as Array<Record<string, unknown>>) || []
 
   return (
     <section className={`movimientos-delete-preview${blocked ? " movimientos-delete-preview--blocked" : ""}`}>
       <div className="movimientos-delete-preview-header">
         <div>
-          <strong>{blocked ? "Movimiento bloqueado" : "Movimiento a eliminar"}</strong>
+          <strong>{blocked ? "Eliminacion bloqueada" : "Registros a eliminar"}</strong>
           <span>{movementLabel(movement.tipo_comprobante, movement.prefijo_remito, movement.numero_remito)}</span>
         </div>
         <small>{formatSpanishDate(toDisplay(movement.fecha))}</small>
@@ -1408,7 +1818,18 @@ function DeleteMovementPreview({ value }: { value: Record<string, unknown> | nul
         {toDisplay(movement.razon_social) || "Cliente sin razon social"} · Cliente {toDisplay(movement.cod_cliente)} / Punto {toDisplay(movement.nro_lugar_entrega)}
       </span>
       {blockReason ? <p>{blockReason}</p> : null}
-      <table>
+      <p>{Number(dependencies.movfisicos || 0)} movimientos · {Number(dependencies.ventas || 0)} ventas · {Number(dependencies.cobros || 0)} cobros · {Number(dependencies.cobros_aplicados || 0)} aplicaciones</p>
+      {Number(dependencies.retenciones || 0) > 0 ? <p>Retenciones asociadas: {Number(dependencies.retenciones)}</p> : null}
+      {ventas.map(venta => <p key={ventaIdentity(venta)}>Venta: {movementLabel(venta.tipo_comprobante, venta.prefijo, venta.numero)}</p>)}
+      {applications.length ? <table>
+        <thead><tr><th>Cobro</th><th>Aplicado a</th><th>Importe</th></tr></thead>
+        <tbody>{applications.map((row, index) => <tr key={index}>
+          <td>{movementLabel(row.tipo_comprobante_cobro, row.prefijo_recibo, row.numero_recibo)}</td>
+          <td>{movementLabel(row.tipo_comprobante, row.prefijo, row.numero)}</td>
+          <td>{formatMoney(row.importe_aplicado)}</td>
+        </tr>)}</tbody>
+      </table> : null}
+      {items.length ? <table>
         <thead>
           <tr>
             <th>Item</th>
@@ -1425,23 +1846,51 @@ function DeleteMovementPreview({ value }: { value: Record<string, unknown> | nul
             </tr>
           ))}
         </tbody>
-      </table>
+      </table> : null}
     </section>
   )
 }
 
 function AccountPanel({
   account,
-  highlightedRow,
+  savedRowKeys,
+  previewRowKeys,
+  activeCiNumber,
+  selectedAbonoPeriods,
   onSelectVenta
 }: {
   account: MovimientosAccountState | null
-  highlightedRow: string | null
+  savedRowKeys: string[]
+  previewRowKeys: string[]
+  activeCiNumber: number | null
+  selectedAbonoPeriods: string[]
   onSelectVenta: (venta: Record<string, unknown>) => void
 }) {
   const movimientosContenido = (account?.movimientos ?? []).filter(row =>
     CONTENT_ITEM_IDS.has(String(row.cod_item))
   )
+  const periodByVenta = new Map<string, number>()
+
+  for (const venta of account?.ventas ?? []) {
+    if (!isAbonoVenta(venta)) {
+      continue
+    }
+    const periodIndex = selectedAbonoPeriods.indexOf(toDisplay(venta.fecha))
+    if (periodIndex >= 0) {
+      periodByVenta.set(ventaIdentity(venta), periodIndex)
+    }
+  }
+
+  const getPeriodIndex = (tone: AccountTone, row: Record<string, unknown>) => {
+    if (tone === "movimientos") {
+      return selectedAbonoPeriods.indexOf(toDisplay(row.fecha_periodo_abono))
+    }
+    if (tone === "ventas") {
+      return periodByVenta.get(ventaIdentity(row)) ?? -1
+    }
+    const appliedIdentity = `${toDisplay(row.aplicado_tipo)}/${toDisplay(row.aplicado_prefijo)}/${toDisplay(row.aplicado_numero)}`
+    return periodByVenta.get(appliedIdentity) ?? -1
+  }
 
   return (
     <section className="movimientos-account">
@@ -1451,7 +1900,10 @@ function AccountPanel({
           title="Ventas"
           tone="ventas"
           rows={account?.ventas ?? []}
-          highlightedRow={highlightedRow}
+          savedRowKeys={savedRowKeys}
+          previewRowKeys={previewRowKeys}
+          activeCiNumber={activeCiNumber}
+          getPeriodIndex={getPeriodIndex}
           onRowClick={onSelectVenta}
           columns={[
             ["fecha", "Vto."],
@@ -1466,7 +1918,10 @@ function AccountPanel({
           title="Movimientos fisicos"
           tone="movimientos"
           rows={movimientosContenido}
-          highlightedRow={highlightedRow}
+          savedRowKeys={savedRowKeys}
+          previewRowKeys={previewRowKeys}
+          activeCiNumber={activeCiNumber}
+          getPeriodIndex={getPeriodIndex}
           columns={[
             ["fecha", "Fecha"],
             ["comprobante", "Comp."],
@@ -1479,7 +1934,10 @@ function AccountPanel({
           title="Cobros"
           tone="cobros"
           rows={account?.cobros ?? []}
-          highlightedRow={highlightedRow}
+          savedRowKeys={savedRowKeys}
+          previewRowKeys={previewRowKeys}
+          activeCiNumber={activeCiNumber}
+          getPeriodIndex={getPeriodIndex}
           columns={[
             ["fecha", "Fecha"],
             ["recibo", "Recibo"],
@@ -1539,28 +1997,28 @@ function MiniTable({
   tone,
   rows,
   columns,
-  highlightedRow,
+  savedRowKeys,
+  previewRowKeys,
+  activeCiNumber,
+  getPeriodIndex,
   onRowClick
 }: {
   title: string
-  tone: "ventas" | "movimientos" | "cobros"
+  tone: AccountTone
   rows: Array<Record<string, unknown>>
   columns: Array<[string, string]>
-  highlightedRow: string | null
+  savedRowKeys: string[]
+  previewRowKeys: string[]
+  activeCiNumber: number | null
+  getPeriodIndex: (tone: AccountTone, row: Record<string, unknown>) => number
   onRowClick?: (row: Record<string, unknown>) => void
 }) {
-  const rowKey = (row: Record<string, unknown>) => {
-    if (tone === "cobros") {
-      return `cobros:${toDisplay(row.tipo_comprobante_cobro)}/${toDisplay(row.prefijo_recibo)}/${toDisplay(row.numero_recibo)}`
-    }
-    if (tone === "movimientos") {
-      return `movimientos:${toDisplay(row.tipo_comprobante)}/${toDisplay(row.prefijo_remito)}/${toDisplay(row.numero_remito)}`
-    }
-    return `ventas:${toDisplay(row.tipo_comprobante)}/${toDisplay(row.prefijo)}/${toDisplay(row.numero)}`
-  }
   const formatCell = (row: Record<string, unknown>, key: string) => {
     if (key === "estado") {
-      return String(row.estado || "").toLowerCase() === "pagada" ? "P" : ""
+      const estado = String(row.estado || "").toLowerCase()
+      if (estado === "pagada") return "P"
+      if (estado === "anulada") return "N"
+      return ""
     }
     if (key === "importe" || key === "pagado" || key === "saldo") {
       return formatMoney(row[key])
@@ -1586,8 +2044,15 @@ function MiniTable({
           {rows.length ? (
             rows.slice(0, 30).map((row, index) => (
               <tr
-                key={`${rowKey(row)}-${index}`}
-                className={`${rowKey(row) === highlightedRow ? "movimientos-row--saved" : ""}${onRowClick ? " movimientos-row--clickable" : ""}`}
+                key={`${accountRowKey(tone, row)}-${index}`}
+                className={[
+                  savedRowKeys.includes(accountRowKey(tone, row)) ? "movimientos-row--saved" : "",
+                  (previewRowKeys.includes(accountRowKey(tone, row)) || (tone === "cobros" && previewRowKeys.includes(applicationRowKey(row)))) ? "movimientos-row--preview" : "",
+                  onRowClick ? "movimientos-row--clickable" : "",
+                  accountRowMatchesCi(tone, row, activeCiNumber) ? "movimientos-row--ci-match" : "",
+                  tone === "ventas" && ["NA", "NB", "NC"].includes(toDisplay(row.tipo_comprobante).toUpperCase()) ? "movimientos-row--credit-note" : "",
+                  getPeriodIndex(tone, row) >= 0 ? `movimientos-row--period-${getPeriodIndex(tone, row)}` : ""
+                ].filter(Boolean).join(" ")}
                 onClick={() => onRowClick?.(row)}
               >
                 {columns.map(([key]) => (

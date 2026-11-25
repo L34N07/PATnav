@@ -2,7 +2,9 @@ const { ArcaApiProvider } = require('./arca-api-provider')
 const { postFactura, postCreditNote } = require('./arca-api-read-only-client')
 const { PendingFiscalPreflight } = require('./pending-fiscal-preflight')
 const { LegacyInvoiceRepository } = require('./legacy-invoice-repository')
+const { MovementDeletion } = require('./movement-deletion')
 const { assertNoCobroReceiptConflict } = require('./fiscal-cobro-guard')
+const { ensureFiscalTalonarioGuard, syncAuthorizedFiscalTalonarios } = require('./fiscal-talonario-sync')
 
 function sqlString(value) {
   return String(value ?? '').replace(/'/g, "''")
@@ -214,6 +216,11 @@ WITH locations AS (
     LTRIM(RTRIM(c.razon_social)) AS razon_social,
     CAST(c.estado AS int) AS cliente_estado,
     CAST(c.tipo_cliente AS int) AS tipo_cliente,
+    CAST(c.Cod_lista AS int) AS cod_lista_cliente,
+    CAST(le.Cod_lista AS int) AS cod_lista_lugar,
+    CAST(COALESCE(NULLIF(le.Cod_lista, 0), NULLIF(c.Cod_lista, 0), 1) AS int) AS cod_lista_efectiva,
+    CAST(p1.precio AS decimal(18, 2)) AS precio_item_1,
+    CAST(p2.precio AS decimal(18, 2)) AS precio_item_2,
     LTRIM(RTRIM(c.cod_categoria)) AS cod_categoria,
     LTRIM(RTRIM(ci.tipofactura)) AS tipofactura,
     LTRIM(RTRIM(ci.categoria)) AS categoria_iva,
@@ -236,6 +243,12 @@ WITH locations AS (
     ON le.cod_cliente = c.cod_cliente
   LEFT JOIN dbo.CategoriaIva AS ci
     ON ci.cod_categoria = c.cod_categoria
+  LEFT JOIN dbo.Precio AS p1
+    ON p1.Cod_lista = COALESCE(NULLIF(le.Cod_lista, 0), NULLIF(c.Cod_lista, 0), 1)
+   AND p1.cod_item = 1
+  LEFT JOIN dbo.Precio AS p2
+    ON p2.Cod_lista = COALESCE(NULLIF(le.Cod_lista, 0), NULLIF(c.Cod_lista, 0), 1)
+   AND p2.cod_item = 2
   LEFT JOIN dbo.Calle AS ca
     ON ca.cod_municipio = le.cod_municipio
    AND ca.cod_calle = le.cod_calle
@@ -279,11 +292,19 @@ SELECT TOP (1)
   LTRIM(RTRIM(c.razon_social)) AS razon_social,
   CAST(c.estado AS int) AS cliente_estado,
   CAST(c.tipo_cliente AS int) AS tipo_cliente,
+  CAST(c.Cod_lista AS int) AS cod_lista_cliente,
+  CAST(le.Cod_lista AS int) AS cod_lista_lugar,
+  CAST(COALESCE(NULLIF(le.Cod_lista, 0), NULLIF(c.Cod_lista, 0), 1) AS int) AS cod_lista_efectiva,
+  CAST(p1.precio AS decimal(18, 2)) AS precio_item_1,
+  CAST(p2.precio AS decimal(18, 2)) AS precio_item_2,
   LTRIM(RTRIM(c.cod_categoria)) AS cod_categoria,
   LTRIM(RTRIM(ci.tipofactura)) AS tipofactura,
   LTRIM(RTRIM(ci.categoria)) AS categoria_iva,
   CAST(c.cuit AS varchar(20)) AS cuit,
+  NULLIF(LTRIM(RTRIM(le.email)), '') AS email,
   CONVERT(varchar(10), le.fecha_fin_contrato, 23) AS fecha_fin_contrato,
+  NULLIF(LTRIM(RTRIM(ca.nombre)), '') AS calle,
+  CAST(le.numeropuerta AS int) AS numeropuerta,
   LTRIM(RTRIM(CONCAT(
     COALESCE(NULLIF(LTRIM(RTRIM(ca.nombre)), ''), ''),
     CASE WHEN le.numeropuerta IS NULL OR le.numeropuerta = 0 THEN '' ELSE CONCAT(' ', CONVERT(varchar(20), le.numeropuerta)) END,
@@ -296,6 +317,12 @@ INNER JOIN dbo.LugarEntrega AS le
   ON le.cod_cliente = c.cod_cliente
 LEFT JOIN dbo.CategoriaIva AS ci
   ON ci.cod_categoria = c.cod_categoria
+LEFT JOIN dbo.Precio AS p1
+  ON p1.Cod_lista = COALESCE(NULLIF(le.Cod_lista, 0), NULLIF(c.Cod_lista, 0), 1)
+ AND p1.cod_item = 1
+LEFT JOIN dbo.Precio AS p2
+  ON p2.Cod_lista = COALESCE(NULLIF(le.Cod_lista, 0), NULLIF(c.Cod_lista, 0), 1)
+ AND p2.cod_item = 2
 LEFT JOIN dbo.Calle AS ca
   ON ca.cod_municipio = le.cod_municipio
  AND ca.cod_calle = le.cod_calle
@@ -329,10 +356,14 @@ SELECT TOP (${maxRows})
   LTRIM(RTRIM(i.denominacion)) AS denominacion,
   LTRIM(RTRIM(i.denom_corto)) AS denom_corto,
   CAST(i.precio AS decimal(18, 2)) AS precio,
+  CAST(p1.precio AS decimal(18, 2)) AS precio_lista_1,
   CAST(i.tasa_iva AS decimal(18, 2)) AS tasa_iva,
   CAST(COALESCE(i.litros_abonados, 0) AS decimal(18, 2)) AS litros_abonados,
   LTRIM(RTRIM(i.tipo_item)) AS tipo_item
 FROM dbo.Item AS i
+LEFT JOIN dbo.Precio AS p1
+  ON p1.Cod_lista = 1
+ AND p1.cod_item = i.cod_item
 WHERE i.cod_item IN (1, 2, 5, 6)
   AND (
     @query = ''
@@ -393,7 +424,9 @@ venta_totals AS (
     v.tipo_comprobante,
     v.prefijo,
     v.numero,
+    CAST(v.numero_ci AS int) AS numero_ci,
     CONVERT(varchar(10), v.fecha_vencimiento, 23) AS fecha,
+    LTRIM(RTRIM(COALESCE(v.Mcampo_control, ''))) AS Mcampo_control,
     SUM(COALESCE(vi.importe, 0)) AS importe,
     COALESCE(aplicado.pagado, 0) AS pagado
   FROM dbo.Ventas AS v
@@ -410,7 +443,7 @@ venta_totals AS (
   ) AS aplicado
   WHERE v.cod_cliente = @cod_cliente
     AND v.nro_lugar_entrega = @nro_lugar_entrega
-  GROUP BY v.tipo_comprobante, v.prefijo, v.numero, v.fecha_vencimiento, aplicado.pagado
+  GROUP BY v.tipo_comprobante, v.prefijo, v.numero, v.numero_ci, v.fecha_vencimiento, v.Mcampo_control, aplicado.pagado
 )
 SELECT
   JSON_QUERY((SELECT * FROM active_location FOR JSON PATH, WITHOUT_ARRAY_WRAPPER, INCLUDE_NULL_VALUES)) AS cliente,
@@ -419,11 +452,13 @@ SELECT
       LTRIM(RTRIM(tipo_comprobante)) AS tipo_comprobante,
       CAST(prefijo AS int) AS prefijo,
       CAST(numero AS int) AS numero,
+      numero_ci,
       fecha,
       CAST(importe AS decimal(18, 2)) AS importe,
-      CAST(pagado AS decimal(18, 2)) AS pagado,
-      CAST(importe - pagado AS decimal(18, 2)) AS saldo,
+      CAST(CASE WHEN LTRIM(RTRIM(tipo_comprobante)) IN ('NA', 'NB', 'NC') THEN importe ELSE pagado END AS decimal(18, 2)) AS pagado,
+      CAST(CASE WHEN LTRIM(RTRIM(tipo_comprobante)) IN ('NA', 'NB', 'NC') THEN 0 ELSE importe - pagado END AS decimal(18, 2)) AS saldo,
       CASE
+        WHEN LTRIM(RTRIM(tipo_comprobante)) IN ('NA', 'NB', 'NC') THEN 'anulada'
         WHEN ABS(importe - pagado) <= 0.05 THEN 'pagada'
         WHEN pagado > 0 THEN 'parcial'
         ELSE 'impaga'
@@ -811,6 +846,8 @@ WITH venta_totals AS (
     v.prefijo,
     v.numero,
     CONVERT(varchar(10), v.fecha_operacion, 23) AS fecha,
+    CONVERT(varchar(10), v.fecha_vencimiento, 23) AS fecha_vencimiento,
+    v.Mcampo_control,
     SUM(COALESCE(vi.importe, 0)) AS importe,
     COALESCE(aplicado.pagado, 0) AS pagado
   FROM dbo.Ventas AS v
@@ -827,19 +864,22 @@ WITH venta_totals AS (
   ) AS aplicado
   WHERE v.cod_cliente = ${cod}
     AND v.nro_lugar_entrega = ${lugar}
-  GROUP BY v.tipo_comprobante, v.prefijo, v.numero, v.fecha_operacion, aplicado.pagado
+  GROUP BY v.tipo_comprobante, v.prefijo, v.numero, v.fecha_operacion, v.fecha_vencimiento, v.Mcampo_control, aplicado.pagado
 )
 SELECT TOP (${maxRows})
   LTRIM(RTRIM(tipo_comprobante)) AS tipo_comprobante,
   CAST(prefijo AS int) AS prefijo,
   CAST(numero AS int) AS numero,
   fecha,
+  fecha_vencimiento,
   CAST(importe AS decimal(18, 2)) AS importe,
   CAST(pagado AS decimal(18, 2)) AS pagado,
   CAST(importe - pagado AS decimal(18, 2)) AS saldo,
   CASE WHEN pagado > 0 THEN 'parcial' ELSE 'impaga' END AS estado
 FROM venta_totals
 WHERE importe - pagado > 0.05
+  AND NULLIF(LTRIM(RTRIM(COALESCE(Mcampo_control, ''))), '') IS NULL
+  AND LTRIM(RTRIM(tipo_comprobante)) NOT IN ('NA', 'NB', 'NC')
 ORDER BY fecha DESC, numero DESC
 FOR JSON PATH, INCLUDE_NULL_VALUES;
 `)
@@ -953,6 +993,7 @@ SELECT TOP (1)
   CAST(mf.prefijo_remito AS int) AS prefijo_remito,
   CAST(mf.numero_remito AS int) AS numero_remito,
   CONVERT(varchar(10), mf.fecha_remito, 23) AS fecha,
+  CONVERT(varchar(23), mf.fecha_remito, 121) AS fecha_remito_hora,
   CAST(mf.cod_cliente AS int) AS cod_cliente,
   CAST(mf.nro_lugar_entrega AS int) AS nro_lugar_entrega,
   LTRIM(RTRIM(c.razon_social)) AS razon_social
@@ -1035,6 +1076,52 @@ FOR JSON PATH, WITHOUT_ARRAY_WRAPPER, INCLUDE_NULL_VALUES;
     }
   }
 
+  getMovimientoReadiness({ tipoComprobante, prefijo, numero, fecha, codCliente, nroLugarEntrega }) {
+    const date = sqlDate(fecha, 'fecha')
+    const cod = positiveInt(codCliente, 'codCliente')
+    const lugar = positiveInt(nroLugarEntrega, 'nroLugarEntrega')
+    const existingMovement = this.getExistingMovement({ tipoComprobante, prefijo, numero })
+
+    if (!existingMovement) {
+      return {
+        status: 'ok_new_movement',
+        movementMode: 'insert',
+        nextMovementOrder: 1
+      }
+    }
+
+    const matches =
+      Number(existingMovement.cod_cliente) === cod &&
+      Number(existingMovement.nro_lugar_entrega) === lugar &&
+      compact(existingMovement.fecha) === date
+
+    if (!matches) {
+      return {
+        status: 'blocked',
+        blockReason: `El movimiento ${tipoComprobante}/${prefijo}-${numero} ya existe pero no coincide cliente/punto/dia.`,
+        existingMovement
+      }
+    }
+
+    const row = this.sql.queryJson(
+      forJson(`
+SELECT COALESCE(MAX(CAST(nro_orden AS int)), 0) AS max_orden_movimiento
+FROM dbo.MovFisicosItems
+WHERE tipo_comprobante = '${sqlString(tipoComprobante)}'
+  AND prefijo_remito = ${prefijo}
+  AND numero_remito = ${numero}
+FOR JSON PATH, WITHOUT_ARRAY_WRAPPER, INCLUDE_NULL_VALUES;
+`)
+    ) || {}
+
+    return {
+      status: 'ok_append_movement',
+      movementMode: 'append',
+      existingMovement,
+      nextMovementOrder: Number(row.max_orden_movimiento || 0) + 1
+    }
+  }
+
   getInvoiceRecordForNewVenta({ tipoComprobante, prefijo, numero, fecha, codCliente, nroLugarEntrega, items }) {
     const location = this.getActiveLocation({ codCliente, nroLugarEntrega })
     return {
@@ -1068,23 +1155,19 @@ FOR JSON PATH, WITHOUT_ARRAY_WRAPPER, INCLUDE_NULL_VALUES;
         precio: item.precio,
         importe: item.importe,
         tasa_iva: item.tasa_iva,
+        tipo_item: item.tipo_item,
         litros_abonados: item.litros_abonados
       }))
     }
   }
 
   executeInsertMovement({ tipoComprobante, prefijo, numero, fecha, codCliente, nroLugarEntrega, items }) {
-    const itemValues = items
-      .map(item => `(
-        '${sqlString(tipoComprobante)}', ${prefijo}, ${numero}, ${item.nro_orden},
-        ${item.cod_item}, ${item.cantidad}, ${item.fecha_periodo_abono ? `'${sqlString(item.fecha_periodo_abono)}'` : 'NULL'},
-        NULL, NULL, NULL, NULL
-      )`)
-      .join(',\n')
-
     return this.sql.executeWriteBatch(`
 SET XACT_ABORT ON;
 BEGIN TRANSACTION;
+
+DECLARE @movement_exists bit = 0;
+DECLARE @mov_start int = 0;
 
 IF EXISTS (
   SELECT 1 FROM dbo.MovFisicos WITH (UPDLOCK, HOLDLOCK)
@@ -1093,22 +1176,52 @@ IF EXISTS (
     AND numero_remito = ${numero}
 )
 BEGIN
-  THROW 52000, 'Movimiento already exists.', 1;
+  IF NOT EXISTS (
+    SELECT 1
+    FROM dbo.MovFisicos WITH (UPDLOCK, HOLDLOCK)
+    WHERE tipo_comprobante = '${sqlString(tipoComprobante)}'
+      AND prefijo_remito = ${prefijo}
+      AND numero_remito = ${numero}
+      AND cod_cliente = ${codCliente}
+      AND nro_lugar_entrega = ${nroLugarEntrega}
+      AND CONVERT(date, fecha_remito) = '${sqlString(fecha)}'
+  )
+  BEGIN
+    THROW 52000, 'Movimiento already exists for another client/location/day.', 1;
+  END;
+
+  SET @movement_exists = 1;
+  SELECT @mov_start = COALESCE(MAX(CAST(nro_orden AS int)), 0)
+  FROM dbo.MovFisicosItems WITH (UPDLOCK, HOLDLOCK)
+  WHERE tipo_comprobante = '${sqlString(tipoComprobante)}'
+    AND prefijo_remito = ${prefijo}
+    AND numero_remito = ${numero};
 END;
 
+IF @movement_exists = 0
+BEGIN
 INSERT INTO dbo.MovFisicos
 (tipo_comprobante, prefijo_remito, numero_remito, fecha_remito, cod_cliente, nro_lugar_entrega, saca_M)
 VALUES
 ('${sqlString(tipoComprobante)}', ${prefijo}, ${numero}, '${sqlString(fecha)}', ${codCliente}, ${nroLugarEntrega}, NULL);
+END;
 
 INSERT INTO dbo.MovFisicosItems
 (tipo_comprobante, prefijo_remito, numero_remito, nro_orden, cod_item, cantidad, fecha_periodo_abono, saca_mi, INFOEXTRA, STOCK, ultimo_stock)
 VALUES
-${itemValues};
+${items
+  .map(item => `(
+        '${sqlString(tipoComprobante)}', ${prefijo}, ${numero}, @mov_start + ${item.nro_orden},
+        ${item.cod_item}, ${item.cantidad}, ${item.fecha_periodo_abono ? `'${sqlString(item.fecha_periodo_abono)}'` : 'NULL'},
+        NULL, NULL, NULL, NULL
+      )`)
+  .join(',\n')};
 
 COMMIT TRANSACTION;
 
-SELECT 'ok' AS status, '${sqlString(tipoComprobante)}' AS tipo_comprobante, ${prefijo} AS prefijo, ${numero} AS numero
+SELECT 'ok' AS status, '${sqlString(tipoComprobante)}' AS tipo_comprobante, ${prefijo} AS prefijo, ${numero} AS numero,
+       CASE WHEN @movement_exists = 1 THEN 'append' ELSE 'insert' END AS movement_mode,
+       @mov_start AS previous_last_movement_order
 FOR JSON PATH, WITHOUT_ARRAY_WRAPPER, INCLUDE_NULL_VALUES;
 `)
   }
@@ -1332,6 +1445,14 @@ INSERT INTO dbo.MovFisicosItems
 VALUES
 ${movValues};
 
+UPDATE dbo.Talonario
+SET ult_numero = CASE
+  WHEN COALESCE(CAST(ult_numero AS int), 0) < ${numero} THEN ${numero}
+  ELSE ult_numero
+END
+WHERE LTRIM(RTRIM(tipo_comprobante)) = '${sqlString(tipoComprobante)}'
+  AND prefijo = ${prefijo};
+
 COMMIT TRANSACTION;
 
 SELECT 'ok' AS status, '${sqlString(tipoComprobante)}' AS tipo_comprobante, ${prefijo} AS prefijo, ${numero} AS numero,
@@ -1342,256 +1463,69 @@ FOR JSON PATH, WITHOUT_ARRAY_WRAPPER, INCLUDE_NULL_VALUES;
 `)
   }
 
-  getMovementForDelete({ tipoComprobante, prefijo, numero }) {
-    const tipo = normalizeTipo(tipoComprobante, ['CI', 'RR'], 'tipoComprobante')
-    const pref = tipo === 'CI' ? 0 : intValue(prefijo, 'prefijo')
-    const num = positiveInt(numero, 'numero')
+  getCommittedFiscalVenta({ tipoComprobante, prefijo, numero, numeroCi, codCliente, nroLugarEntrega }) {
+    const tipo = normalizeTipo(tipoComprobante, ['FA', 'FB'], 'tipoComprobante')
+    const point = intValue(prefijo, 'prefijo')
+    const fiscalNumber = positiveInt(numero, 'numero')
+    const ci = positiveInt(numeroCi, 'numeroCi')
+    const client = positiveInt(codCliente, 'codCliente')
+    const location = positiveInt(nroLugarEntrega, 'nroLugarEntrega')
 
-    const movement = this.sql.queryJson(
+    return this.sql.queryJson(
       forJson(`
 SELECT TOP (1)
-  LTRIM(RTRIM(mf.tipo_comprobante)) AS tipo_comprobante,
-  CAST(mf.prefijo_remito AS int) AS prefijo_remito,
-  CAST(mf.numero_remito AS int) AS numero_remito,
-  CONVERT(varchar(10), mf.fecha_remito, 23) AS fecha,
-  CAST(mf.cod_cliente AS int) AS cod_cliente,
-  CAST(mf.nro_lugar_entrega AS int) AS nro_lugar_entrega,
-  LTRIM(RTRIM(c.razon_social)) AS razon_social
-FROM dbo.MovFisicos AS mf
-LEFT JOIN dbo.Cliente AS c
-  ON c.cod_cliente = mf.cod_cliente
-WHERE mf.tipo_comprobante = '${sqlString(tipo)}'
-  AND mf.prefijo_remito = ${pref}
-  AND mf.numero_remito = ${num}
-FOR JSON PATH, WITHOUT_ARRAY_WRAPPER, INCLUDE_NULL_VALUES;
-`)
-    )
-    if (!movement) {
-      throw new Error('Movimiento not found.')
-    }
-
-    const linkedVentas = this.sql.queryJson(
-      forJson(`
-SELECT
   LTRIM(RTRIM(v.tipo_comprobante)) AS tipo_comprobante,
   CAST(v.prefijo AS int) AS prefijo,
   CAST(v.numero AS int) AS numero,
+  CAST(v.numero_ci AS int) AS numero_ci,
+  CAST(v.cod_cliente AS int) AS cod_cliente,
+  CAST(v.nro_lugar_entrega AS int) AS nro_lugar_entrega,
   NULLIF(LTRIM(RTRIM(v.cae)), '') AS cae,
-  CASE
-    WHEN v.tipo_comprobante = '${sqlString(tipo)}' AND v.prefijo = ${pref} AND v.numero = ${num}
-      THEN 'misma_triple'
-    ELSE 'numero_ci'
-  END AS relacion
+  CAST((
+    SELECT COUNT_BIG(1)
+    FROM dbo.VentasItems AS vi
+    WHERE vi.tipo_comprobante = v.tipo_comprobante
+      AND vi.prefijo = v.prefijo
+      AND vi.numero = v.numero
+  ) AS int) AS venta_items,
+  CAST((
+    SELECT COUNT_BIG(1)
+    FROM dbo.MovFisicosItems AS mi
+    WHERE mi.tipo_comprobante = 'CI'
+      AND mi.prefijo_remito = 0
+      AND mi.numero_remito = v.numero_ci
+  ) AS int) AS movimiento_items
 FROM dbo.Ventas AS v
-WHERE (
-    v.tipo_comprobante = '${sqlString(tipo)}'
-    AND v.prefijo = ${pref}
-    AND v.numero = ${num}
-  )
-  OR (
-    '${sqlString(tipo)}' = 'CI'
-    AND ${pref} = 0
-    AND
-    v.numero_ci = ${num}
-    AND v.cod_cliente = ${Number(movement.cod_cliente)}
-    AND v.nro_lugar_entrega = ${Number(movement.nro_lugar_entrega)}
-  )
-FOR JSON PATH, INCLUDE_NULL_VALUES;
-`)
-    ) || []
-
-    const dependencies = this.sql.queryJson(
-      forJson(`
-WITH linked_ventas AS (
-  SELECT v.tipo_comprobante, v.prefijo, v.numero
-  FROM dbo.Ventas AS v
-  WHERE (
-      v.tipo_comprobante = '${sqlString(tipo)}'
-      AND v.prefijo = ${pref}
-      AND v.numero = ${num}
-    )
-    OR (
-      '${sqlString(tipo)}' = 'CI'
-      AND ${pref} = 0
-      AND
-      v.numero_ci = ${num}
-      AND v.cod_cliente = ${Number(movement.cod_cliente)}
-      AND v.nro_lugar_entrega = ${Number(movement.nro_lugar_entrega)}
-    )
-)
-SELECT
-  (SELECT COUNT_BIG(1) FROM dbo.MovFisicosItems WHERE tipo_comprobante = '${sqlString(tipo)}' AND prefijo_remito = ${pref} AND numero_remito = ${num}) AS movfisicos_items,
-  (SELECT COUNT_BIG(1) FROM linked_ventas) AS ventas,
-  (SELECT COUNT_BIG(1) FROM dbo.VentasItems AS vi INNER JOIN linked_ventas AS lv ON lv.tipo_comprobante = vi.tipo_comprobante AND lv.prefijo = vi.prefijo AND lv.numero = vi.numero) AS ventas_items,
-  (SELECT COUNT_BIG(1) FROM dbo.CobrosAplicados AS ca INNER JOIN linked_ventas AS lv ON lv.tipo_comprobante = ca.tipo_comprobante AND lv.prefijo = ca.prefijo AND lv.numero = ca.numero) AS cobros_aplicados
+WHERE LTRIM(RTRIM(v.tipo_comprobante)) = '${sqlString(tipo)}'
+  AND v.prefijo = ${point}
+  AND v.numero = ${fiscalNumber}
+  AND v.numero_ci = ${ci}
+  AND v.cod_cliente = ${client}
+  AND v.nro_lugar_entrega = ${location}
+  AND NULLIF(LTRIM(RTRIM(COALESCE(v.cae, ''))), '') IS NOT NULL
 FOR JSON PATH, WITHOUT_ARRAY_WRAPPER, INCLUDE_NULL_VALUES;
 `)
-    ) || {}
-
-    const items = this.sql.queryJson(
-      forJson(`
-SELECT
-  CAST(mfi.nro_orden AS int) AS nro_orden,
-  CAST(mfi.cod_item AS int) AS cod_item,
-  LTRIM(RTRIM(i.denominacion)) AS item,
-  CAST(mfi.cantidad AS decimal(18, 2)) AS cantidad,
-  CONVERT(varchar(10), mfi.fecha_periodo_abono, 23) AS fecha_periodo_abono
-FROM dbo.MovFisicosItems AS mfi
-LEFT JOIN dbo.Item AS i
-  ON i.cod_item = mfi.cod_item
-WHERE mfi.tipo_comprobante = '${sqlString(tipo)}'
-  AND mfi.prefijo_remito = ${pref}
-  AND mfi.numero_remito = ${num}
-ORDER BY mfi.nro_orden
-FOR JSON PATH, INCLUDE_NULL_VALUES;
-`)
-    ) || []
-
-    const fiscalLinkedVentas = linkedVentas.filter(row =>
-      ['FA', 'FB', 'NA', 'NB'].includes(compact(row.tipo_comprobante))
     )
-
-    return {
-      movement,
-      items,
-      linkedVentas,
-      linkedVenta: linkedVentas[0] || null,
-      fiscalLinkedVentas,
-      dependencies
-    }
   }
 
-  executeDeleteMovement({ tipoComprobante, prefijo, numero }) {
+  buildMovementDeletion({ tipoComprobante, prefijo, numero, codCliente, nroLugarEntrega, deleteCategories }) {
     const tipo = normalizeTipo(tipoComprobante, ['CI', 'RR'], 'tipoComprobante')
-    const pref = tipo === 'CI' ? 0 : intValue(prefijo, 'prefijo')
-    const num = positiveInt(numero, 'numero')
+    return new MovementDeletion(this.sql, {
+      tipo,
+      pref: tipo === 'CI' ? 0 : intValue(prefijo, 'prefijo'),
+      num: positiveInt(numero, 'numero'),
+      client: positiveInt(codCliente, 'codCliente'),
+      location: positiveInt(nroLugarEntrega, 'nroLugarEntrega'),
+      deleteCategories
+    })
+  }
 
-    return this.sql.executeWriteBatch(`
-SET XACT_ABORT ON;
-BEGIN TRANSACTION;
+  getMovementForDelete(payload) {
+    return this.buildMovementDeletion(payload).preview()
+  }
 
-DECLARE @cod_cliente int;
-DECLARE @nro_lugar_entrega int;
-DECLARE @deleted_cobros_aplicados int = 0;
-DECLARE @deleted_cobros int = 0;
-DECLARE @deleted_ventas_items int = 0;
-DECLARE @deleted_ventas int = 0;
-DECLARE @deleted_movfisicos_items int = 0;
-DECLARE @deleted_movfisicos int = 0;
-
-SELECT
-  @cod_cliente = CAST(cod_cliente AS int),
-  @nro_lugar_entrega = CAST(nro_lugar_entrega AS int)
-FROM dbo.MovFisicos WITH (UPDLOCK, HOLDLOCK)
-WHERE tipo_comprobante = '${sqlString(tipo)}'
-  AND prefijo_remito = ${pref}
-  AND numero_remito = ${num};
-
-IF @cod_cliente IS NULL
-BEGIN
-  THROW 52009, 'Movimiento not found.', 1;
-END;
-
-IF EXISTS (
-  SELECT 1 FROM dbo.Ventas
-  WHERE tipo_comprobante IN ('FA', 'FB', 'NA', 'NB')
-    AND (
-      (
-        tipo_comprobante = '${sqlString(tipo)}' AND prefijo = ${pref} AND numero = ${num}
-      )
-      OR (
-        '${sqlString(tipo)}' = 'CI'
-        AND ${pref} = 0
-        AND numero_ci = ${num}
-        AND cod_cliente = @cod_cliente
-        AND nro_lugar_entrega = @nro_lugar_entrega
-      )
-    )
-)
-BEGIN
-  THROW 52010, 'Movimiento is linked to a fiscal FA/FB/NA/NB venta and cannot be deleted here.', 1;
-END;
-
-DECLARE @affected_receipts TABLE (
-  tipo_comprobante_cobro char(2) NOT NULL,
-  prefijo_recibo numeric(4, 0) NOT NULL,
-  numero_recibo numeric(8, 0) NOT NULL
-);
-
-INSERT INTO @affected_receipts (tipo_comprobante_cobro, prefijo_recibo, numero_recibo)
-SELECT DISTINCT
-  ca.tipo_comprobante_cobro,
-  ca.prefijo_recibo,
-  ca.numero_recibo
-FROM dbo.CobrosAplicados AS ca
-WHERE ca.tipo_comprobante = 'CI'
-  AND ca.prefijo = 0
-  AND '${sqlString(tipo)}' = 'CI'
-  AND ca.numero = ${num}
-  AND ${pref} = 0;
-
-DELETE FROM dbo.CobrosAplicados
-WHERE tipo_comprobante = 'CI'
-  AND prefijo = 0
-  AND '${sqlString(tipo)}' = 'CI'
-  AND numero = ${num}
-  AND ${pref} = 0;
-SET @deleted_cobros_aplicados = @@ROWCOUNT;
-
-DELETE c
-FROM dbo.Cobros AS c
-INNER JOIN @affected_receipts AS r
-  ON r.tipo_comprobante_cobro = c.tipo_comprobante_cobro
- AND r.prefijo_recibo = c.prefijo_recibo
- AND r.numero_recibo = c.numero_recibo
-WHERE NOT EXISTS (
-  SELECT 1
-  FROM dbo.CobrosAplicados AS ca
-  WHERE ca.tipo_comprobante_cobro = c.tipo_comprobante_cobro
-    AND ca.prefijo_recibo = c.prefijo_recibo
-    AND ca.numero_recibo = c.numero_recibo
-);
-SET @deleted_cobros = @@ROWCOUNT;
-
-DELETE FROM dbo.VentasItems
-WHERE tipo_comprobante = 'CI'
-  AND prefijo = 0
-  AND '${sqlString(tipo)}' = 'CI'
-  AND numero = ${num}
-  AND ${pref} = 0;
-SET @deleted_ventas_items = @@ROWCOUNT;
-
-DELETE FROM dbo.Ventas
-WHERE tipo_comprobante = 'CI'
-  AND prefijo = 0
-  AND '${sqlString(tipo)}' = 'CI'
-  AND numero = ${num}
-  AND ${pref} = 0;
-SET @deleted_ventas = @@ROWCOUNT;
-
-DELETE FROM dbo.MovFisicosItems
-WHERE tipo_comprobante = '${sqlString(tipo)}'
-  AND prefijo_remito = ${pref}
-  AND numero_remito = ${num};
-SET @deleted_movfisicos_items = @@ROWCOUNT;
-
-DELETE FROM dbo.MovFisicos
-WHERE tipo_comprobante = '${sqlString(tipo)}'
-  AND prefijo_remito = ${pref}
-  AND numero_remito = ${num};
-SET @deleted_movfisicos = @@ROWCOUNT;
-
-COMMIT TRANSACTION;
-
-SELECT 'ok' AS status, '${sqlString(tipo)}' AS tipo_comprobante, ${pref} AS prefijo, ${num} AS numero,
-       @deleted_movfisicos AS movfisicos_eliminados,
-       @deleted_movfisicos_items AS movfisicos_items_eliminados,
-       @deleted_ventas AS ventas_eliminadas,
-       @deleted_ventas_items AS ventas_items_eliminados,
-       @deleted_cobros_aplicados AS cobros_aplicados_eliminados,
-       @deleted_cobros AS cobros_eliminados
-FOR JSON PATH, WITHOUT_ARRAY_WRAPPER, INCLUDE_NULL_VALUES;
-`)
+  executeDeleteMovement(payload) {
+    return this.buildMovementDeletion(payload).execute()
   }
 }
 
@@ -1651,18 +1585,16 @@ class MovimientosService {
     const fiscalLinkedVenta = data.fiscalLinkedVentas[0] || null
     return {
       ...data,
-      blocked: Boolean(fiscalLinkedVenta),
+      blocked: Boolean(fiscalLinkedVenta) || data.emptySelection,
       blockReason: fiscalLinkedVenta
-        ? `${data.movement.tipo_comprobante}/${data.movement.prefijo_remito}/${data.movement.numero_remito} esta asociado a ${fiscalLinkedVenta.tipo_comprobante}/${fiscalLinkedVenta.prefijo}/${fiscalLinkedVenta.numero}.`
-        : null
+        ? `${data.movement.tipo_comprobante}/${data.movement.prefijo_remito}/${data.movement.numero_remito} esta asociado a ${fiscalLinkedVenta.tipo_comprobante}/${fiscalLinkedVenta.prefijo}/${fiscalLinkedVenta.numero}. La factura fiscal debe regularizarse con nota de credito.`
+        : data.emptySelection ? 'No hay registros del tipo seleccionado para eliminar.' : null
     }
   }
 
   deleteMovement(payload) {
-    const preview = this.previewDeleteMovement(payload)
-    if (preview.blocked) {
-      throw new Error(preview.blockReason)
-    }
+    // The transaction rechecks ownership, fiscal links and selected categories
+    // under locks. A second unlocked preview only repeats the expensive reads.
     return this.repository.executeDeleteMovement(payload)
   }
 
@@ -1721,8 +1653,15 @@ class MovimientosService {
     const numero = positiveInt(payload.numero, 'numero')
     const fechaReferencia = sqlDate(payload.fechaReferencia || payload.fecha || todayIsoDate(), 'fechaReferencia')
     const items = normalizeMovItems(payload.items, { requireAbono: false })
-    const existingMovement = this.repository.getExistingMovement({ tipoComprobante, prefijo, numero })
-    const blocked = Boolean(existingMovement)
+    const dbReady = this.repository.getMovimientoReadiness({
+      tipoComprobante,
+      prefijo,
+      numero,
+      fecha: base.fecha,
+      codCliente: base.codCliente,
+      nroLugarEntrega: base.nroLugarEntrega
+    })
+    const blocked = dbReady.status === 'blocked'
     return {
       mode: 'movimiento',
       cliente: base.cliente,
@@ -1732,10 +1671,9 @@ class MovimientosService {
       items,
       totals: { lineas: items.length },
       blocked,
-      blockReason: blocked
-        ? `El movimiento ${tipoComprobante}/${prefijo}-${numero} ya existe.`
-        : null,
-      existingMovement: existingMovement || null
+      blockReason: blocked ? dbReady.blockReason : null,
+      existingMovement: dbReady.existingMovement || null,
+      dbReady
     }
   }
 
@@ -1902,6 +1840,7 @@ class MovimientosService {
   }
 
   async saveVentaFactura(payload) {
+    ensureFiscalTalonarioGuard(this.repository.sql)
     const preview = this.previewVentaFactura(payload)
     if (payload.confirmation !== 'AUTORIZAR_Y_GUARDAR') {
       throw new Error('Explicit fiscal confirmation is required.')
@@ -1966,8 +1905,49 @@ class MovimientosService {
         cae,
         caeFchVto: normalizeCaeFchVto(caeFchVto)
       })
-      return { status: 'ok', preflight, arca: response, saved, arcaExpectedNumber: expectedArca.proximoComprobante }
+      // The local transaction is already committed. A later Talonario refresh
+      // must never turn a successfully saved fiscal invoice into an error.
+      let talonario = null
+      let talonarioSyncWarning = null
+      try {
+        talonario = syncAuthorizedFiscalTalonarios(this.repository.sql)
+      } catch (error) {
+        talonarioSyncWarning = error instanceof Error ? error.message : String(error)
+      }
+      return {
+        status: 'ok',
+        preflight,
+        arca: response,
+        saved,
+        talonario,
+        talonarioSyncWarning,
+        arcaExpectedNumber: expectedArca.proximoComprobante
+      }
     } catch (error) {
+      // A SQL driver can fail while reading the result set after COMMIT. Check
+      // the exact fiscal identity before reporting an authorized invoice lost.
+      const committed = this.repository.getCommittedFiscalVenta({
+        tipoComprobante: preview.venta.tipoComprobante,
+        prefijo: 8,
+        numero: cbteNro,
+        numeroCi: preview.movimiento.numero,
+        codCliente: preview.cliente.cod_cliente,
+        nroLugarEntrega: preview.cliente.nro_lugar_entrega
+      })
+      if (committed) {
+        return {
+          status: 'ok',
+          preflight,
+          arca: response,
+          saved: {
+            ...committed,
+            status: 'committed_recovered',
+            movement_mode: Number(committed.movimiento_items || 0) > preview.movItems.length ? 'append' : 'insert'
+          },
+          persistenceWarning: error instanceof Error ? error.message : String(error),
+          arcaExpectedNumber: expectedArca.proximoComprobante
+        }
+      }
       return {
         status: 'arca_authorized_db_failed',
         preflight,
@@ -2029,6 +2009,7 @@ class MovimientosService {
   }
 
   async saveNotaCredito(payload) {
+    ensureFiscalTalonarioGuard(this.repository.sql)
     const preview = this.previewNotaCredito(payload)
     if (payload.confirmation !== 'AUTORIZAR_NC_Y_GUARDAR') {
       throw new Error('Confirmacion explicita requerida para solicitar la NC.')
@@ -2062,7 +2043,24 @@ class MovimientosService {
         credit: { ptoVta, cbteNro, cae, caeFchVto },
         fechaEmision: preview.fecha
       })
-      return { status: 'ok', original: preview.original, credit: { ...preview.credit, numero: cbteNro, cae, caeFchVto }, arca: response, saved }
+      // Keep a committed NC as successful even if the non-critical refresh
+      // after it cannot be completed.
+      let talonario = null
+      let talonarioSyncWarning = null
+      try {
+        talonario = syncAuthorizedFiscalTalonarios(this.repository.sql)
+      } catch (error) {
+        talonarioSyncWarning = error instanceof Error ? error.message : String(error)
+      }
+      return {
+        status: 'ok',
+        original: preview.original,
+        credit: { ...preview.credit, numero: cbteNro, cae, caeFchVto },
+        arca: response,
+        saved,
+        talonario,
+        talonarioSyncWarning
+      }
     } catch (error) {
       return {
         status: 'arca_authorized_db_failed',

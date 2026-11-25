@@ -1,6 +1,7 @@
 const { PendingFiscalPreflight } = require('./pending-fiscal-preflight')
+const { ensureFiscalTalonarioGuard, syncAuthorizedFiscalTalonarios } = require('./fiscal-talonario-sync')
 const { LegacyInvoiceRepository } = require('./legacy-invoice-repository')
-const { postFactura } = require('./arca-api-read-only-client')
+const { postFactura, getUltimoComprobante } = require('./arca-api-read-only-client')
 
 const SERIES = [
   { tipo: 'FA', prefijo: 7, concepto: 2 },
@@ -137,10 +138,11 @@ function seriesKey({ tipo, prefijo }) {
 }
 
 class FiscalBacklogAuthorizationService {
-  constructor({ sql, representada, arcaPostFactura = postFactura } = {}) {
+  constructor({ sql, representada, arcaPostFactura = postFactura, arcaGetUltimoComprobante = getUltimoComprobante } = {}) {
     this.sql = sql
     this.representada = representada || process.env.ARCA_REPRESENTADA_CUIT || '20220334857'
     this.arcaPostFactura = arcaPostFactura
+    this.arcaGetUltimoComprobante = arcaGetUltimoComprobante
     this.legacyRepository = new LegacyInvoiceRepository(sql)
   }
 
@@ -210,7 +212,8 @@ FOR JSON PATH, INCLUDE_NULL_VALUES;
       ptoVta: series.prefijo,
       ptoVtas: [series.prefijo],
       concepto: series.concepto,
-      arcaPostFactura: this.arcaPostFactura
+      arcaPostFactura: this.arcaPostFactura,
+      arcaGetUltimoComprobante: this.arcaGetUltimoComprobante
     })
   }
 
@@ -269,6 +272,10 @@ FOR JSON PATH, INCLUDE_NULL_VALUES;
     if (approval.result !== 'A' || !approval.cbteNro || !approval.cae || !approval.caeFchVto) {
       throw new Error(`ARCA rechazo ${seriesKey(original)}-${original.numero}: ${arcaIssueSummary(response)}`)
     }
+    if ((Number.isFinite(approval.ptoVta) && approval.ptoVta !== original.prefijo) ||
+        (Number.isFinite(approval.cbteTipo) && approval.cbteTipo !== authorizationPreview.payload.cbteTipo)) {
+      throw new Error('ARCA devolvio una aprobacion de otra serie; NAVIERA no se modifico.')
+    }
     if (approval.cbteNro !== expected.proximoComprobante) {
       throw new Error(
         `ARCA devolvio ${seriesKey(original)}-${approval.cbteNro}; se esperaba ${expected.proximoComprobante}. NAVIERA no se modifico.`
@@ -308,9 +315,14 @@ FOR JSON PATH, INCLUDE_NULL_VALUES;
       throw new Error('Confirmacion explicita requerida para autorizar facturas pendientes.')
     }
 
-    const today = todayIsoDate()
     const range = normalizeRange({ desde, hasta })
     const pending = this.findPending(range)
+    return this.processPending(pending, { range })
+  }
+
+  async processPending(pending, { range = null, fiscalDate = todayIsoDate() } = {}) {
+    ensureFiscalTalonarioGuard(this.sql)
+    const today = maxDate(todayIsoDate(), fiscalDate)
     const results = []
 
     for (const series of SERIES) {
@@ -320,13 +332,28 @@ FOR JSON PATH, INCLUDE_NULL_VALUES;
       let stopped = false
       let fiscalFloor = today
 
-      for (const row of rows) {
+      const preflight = this.createPreflight(series)
+      while (rows.length) {
+        let row = rows[0]
+        let selectionError = null
+        if (!stopped) {
+          try {
+            const next = await preflight.getNextFiscalNumber(series)
+            // Authorize the pending owner of ARCA's next number first. Older
+            // reused numbers can then move into a free slot with dependencies.
+            row = rows.find(candidate => Number(candidate.numero) === next.proximoComprobante) || row
+          } catch (error) {
+            selectionError = error
+          }
+        }
+        rows.splice(rows.indexOf(row), 1)
         const original = { tipo: series.tipo, prefijo: series.prefijo, numero: Number(row.numero) }
         if (stopped) {
           results.push({ ok: false, skipped: true, original, error: `Serie ${seriesKey(series)} detenida por un fallo previo.` })
           continue
         }
         try {
+          if (selectionError) throw selectionError
           const result = await this.authorizeOne(row, series, { fiscalFloor })
           results.push(result)
           fiscalFloor = maxDate(fiscalFloor, result.fechaUsada) || fiscalFloor
@@ -340,10 +367,12 @@ FOR JSON PATH, INCLUDE_NULL_VALUES;
     const authorized = results.filter(result => result.ok)
     const failed = results.filter(result => !result.ok && !result.skipped)
     const skipped = results.filter(result => result.skipped)
+    const talonario = syncAuthorizedFiscalTalonarios(this.sql)
     return {
       date: today,
       range,
       results,
+      talonario,
       summary: {
         pending: pending.length,
         authorized: authorized.length,

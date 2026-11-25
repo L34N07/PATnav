@@ -24,17 +24,20 @@ ${query}
 `
 }
 
-function parseUbicacion(value) {
-  const location = String(value || '').trim()
-  const nativeMonth = location.match(/^(\d{4})-(\d{2})$/)
-  if (nativeMonth && Number(nativeMonth[2]) >= 1 && Number(nativeMonth[2]) <= 12) {
-    return `${nativeMonth[2]}/${nativeMonth[1].slice(-2)}`
+function parseIsoDate(value, name) {
+  const date = String(value || '').trim()
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    throw new Error(`${name} debe tener formato AAAA-MM-DD.`)
   }
-  const match = location.match(/^(\d{2})\/(\d{2})$/)
-  if (!match || Number(match[1]) < 1 || Number(match[1]) > 12) {
-    throw new Error('Ubicacion debe tener formato MM/AA.')
+  const parsed = new Date(`${date}T00:00:00Z`)
+  if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== date) {
+    throw new Error(`${name} no es una fecha valida.`)
   }
-  return location
+  return date
+}
+
+function ubicacionFromDate(date) {
+  return `${date.slice(5, 7)}/${date.slice(2, 4)}`
 }
 
 function dispenserLabel(row) {
@@ -68,7 +71,7 @@ SELECT TOP (250)
   NULLIF(LTRIM(RTRIM(i.tipo_item)), '') AS tipo_item
 FROM dbo.Item AS i
 WHERE i.cod_item IS NOT NULL
-  AND LTRIM(RTRIM(i.tipo_item)) = 'A'
+  AND LTRIM(RTRIM(i.tipo_item)) IN ('A', 'Q')
 ORDER BY i.cod_item
 FOR JSON PATH, INCLUDE_NULL_VALUES;
 `)
@@ -157,7 +160,10 @@ FOR JSON PATH, WITHOUT_ARRAY_WRAPPER, INCLUDE_NULL_VALUES;
     const removedCode = mode === 'instalacion'
       ? null
       : positiveInt(payload.codDispenserRetirado || payload.codDispenserInstalado, 'codDispenserRetirado')
-    const ubicacion = mode === 'retiro' ? null : parseUbicacion(payload.ubicacion)
+    const fechaInstalacion = mode === 'retiro'
+      ? null
+      : parseIsoDate(payload.fechaInstalacion, 'Fecha de instalacion')
+    const ubicacion = fechaInstalacion ? ubicacionFromDate(fechaInstalacion) : null
     const instalado = deliveredCode ? this.findDispenser(deliveredCode) : null
     const retirado = removedCode ? this.findDispenser(removedCode) : null
     const codAbono = mode === 'retiro'
@@ -186,6 +192,7 @@ FOR JSON PATH, WITHOUT_ARRAY_WRAPPER, INCLUDE_NULL_VALUES;
       retirado,
       cambios: {
         codAbono,
+        fechaInstalacion,
         ubicacion,
         activaMControl2: mode !== 'retiro'
       }
@@ -199,7 +206,17 @@ FOR JSON PATH, WITHOUT_ARRAY_WRAPPER, INCLUDE_NULL_VALUES;
     const installedCode = preview.instalado ? Number(preview.instalado.cod_dispenser) : null
     const removedCode = preview.retirado ? Number(preview.retirado.cod_dispenser) : null
     const codAbono = preview.cambios.codAbono
+    const fechaInstalacion = preview.cambios.fechaInstalacion
     const ubicacion = preview.cambios.ubicacion
+    // A cambio inherits the current alquiler/abono from the dispenser removed.
+    // Both A (abono) and Q (alquiler) are valid dispenser concepts.
+    const abonoValidationSql = installedCode
+      ? preview.mode === 'cambio'
+        ? `IF NOT EXISTS (SELECT 1 FROM dbo.Item WHERE cod_item = ${codAbono})
+  THROW 52103, 'El abono o alquiler del dispenser retirado ya no existe.', 1;`
+        : `IF NOT EXISTS (SELECT 1 FROM dbo.Item WHERE cod_item = ${codAbono} AND LTRIM(RTRIM(tipo_item)) IN ('A', 'Q'))
+  THROW 52103, 'El abono o alquiler seleccionado no existe o no es de tipo A/Q.', 1;`
+      : ''
     const installSql = installedCode
       ? `
 UPDATE dbo.Dispenser
@@ -207,6 +224,8 @@ SET cod_cliente = ${codCliente},
     nro_lugar_entrega = ${nroLugarEntrega},
     cod_abono_o_alquiler = ${codAbono},
     MControl2 = 'S',
+    fecha_inicio_contrato = CONVERT(datetime, '${fechaInstalacion.replace(/-/g, '')}', 112),
+    fecha_fin_contrato = NULL,
     ubicacion = '${sqlString(ubicacion)}'
 WHERE cod_dispenser = ${installedCode}
   AND cod_cliente IS NULL;
@@ -248,8 +267,7 @@ IF NOT EXISTS (
 )
   THROW 52102, 'El cliente o punto ya no se encuentra activo.', 1;
 
-${installedCode ? `IF NOT EXISTS (SELECT 1 FROM dbo.Item WHERE cod_item = ${codAbono} AND LTRIM(RTRIM(tipo_item)) = 'A')
-  THROW 52103, 'El abono seleccionado no existe o no es de tipo A.', 1;` : ''}
+${abonoValidationSql}
 
 ${installSql}
 ${removeSql}

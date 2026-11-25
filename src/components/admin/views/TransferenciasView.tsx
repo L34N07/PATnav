@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from "react"
 import type {
   ApplyTransferPaymentResult,
   AssignTransferenciaAccountResult,
+  CobroVentaSearchResult,
   CobroComprobanteCheckResult,
   TransferAddressCandidate,
   TransferAddressCandidatesResult,
@@ -40,6 +41,27 @@ const formatAmount = (value: string) => {
     : value
 }
 
+const parseRetencionesInput = (value: string) => {
+  const raw = value.trim().replace(/\s/g, "")
+  const normalized = raw.includes(",") ? raw.replace(/\./g, "").replace(",", ".") : raw
+  const amount = Number(normalized)
+  return Number.isFinite(amount) && amount >= 0 ? amount : 0
+}
+
+const sanitizeDecimalInput = (value: string) => {
+  const raw = value.replace(/[^0-9.,]/g, "")
+  const separatorIndex = Math.max(raw.lastIndexOf(","), raw.lastIndexOf("."))
+  if (separatorIndex < 0) return raw
+  const integer = raw.slice(0, separatorIndex).replace(/[.,]/g, "")
+  const decimal = raw.slice(separatorIndex + 1).replace(/[.,]/g, "")
+  return `${integer || "0"}${raw[separatorIndex]}${decimal}`
+}
+
+const initialRetencionesInput = (value: unknown) => {
+  const amount = Number(value)
+  return Number.isFinite(amount) && amount >= 0 ? String(amount) : "0"
+}
+
 const formatDate = (transfer: UnidentifiedTransferenciaResult) =>
   transfer.fecha_display || toDisplayValue(transfer.fecha).replace("T", " ")
 
@@ -59,6 +81,14 @@ const formatOperationDate = (value: unknown) => {
     month: "2-digit",
     year: "numeric"
   }).format(date)
+}
+
+const todayIso = () => {
+  const date = new Date()
+  const year = date.getFullYear()
+  const month = String(date.getMonth() + 1).padStart(2, "0")
+  const day = String(date.getDate()).padStart(2, "0")
+  return `${year}-${month}-${day}`
 }
 
 const buildVentaLabel = (venta: TransferVentaResult) =>
@@ -105,6 +135,9 @@ const comprobanteFromVenta = (venta: TransferVentaResult): SelectedComprobante =
 
 const isVentaBlocked = (venta: TransferVentaResult) =>
   Boolean(toDisplayValue(venta.mcampo_control).trim())
+
+const isCreditNote = (venta: Pick<TransferVentaResult, "tipo_comprobante">) =>
+  ["NA", "NB", "NC"].includes(toDisplayValue(venta.tipo_comprobante).toUpperCase())
 
 const getVentaKey = (venta: TransferVentaResult) =>
   `${toDisplayValue(venta.tipo_comprobante)}-${toDisplayValue(venta.prefijo)}-${toDisplayValue(venta.numero)}`
@@ -403,6 +436,390 @@ function CobroComprobanteModal({
   )
 }
 
+type RetentionCobroModalProps = {
+  addresses: TransferAddressCandidate[]
+  onCancel: () => void
+  onSaved: (message: string) => void
+}
+
+function RetentionCobroModal({ addresses, onCancel, onSaved }: RetentionCobroModalProps) {
+  const electronAPI = window.electronAPI
+  const [searchMode, setSearchMode] = useState<"client" | "invoice">("client")
+  const [query, setQuery] = useState("")
+  const [invoiceSuggestions, setInvoiceSuggestions] = useState<CobroVentaSearchResult["rows"]>([])
+  const [selectedCandidate, setSelectedCandidate] = useState<TransferAddressCandidate | null>(null)
+  const [ventas, setVentas] = useState<TransferVentaResult[]>([])
+  const [selectedVentas, setSelectedVentas] = useState<TransferVentaResult[]>([])
+  const [areBillsConfirmed, setAreBillsConfirmed] = useState(false)
+  const [receiptVenta, setReceiptVenta] = useState<TransferVentaResult | null>(null)
+  const [amountInput, setAmountInput] = useState("")
+  const [retencionesInputs, setRetencionesInputs] = useState<string[]>([])
+  const [receiptDate, setReceiptDate] = useState(todayIso)
+  const [isLoading, setIsLoading] = useState(false)
+  const [isSaving, setIsSaving] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  const suggestions = useMemo(() => {
+    const normalizedQuery = normalizeSearchText(query)
+    if (!normalizedQuery) {
+      return []
+    }
+    return addresses
+      .map(candidate => {
+        const text = normalizeSearchText(buildCandidateSearchText(candidate))
+        return { candidate, index: text.indexOf(normalizedQuery) }
+      })
+      .filter(match => match.index >= 0)
+      .sort((left, right) => left.index - right.index)
+      .slice(0, MAX_SUGGESTIONS)
+      .map(match => match.candidate)
+  }, [addresses, query])
+
+  const visibleVentas = useMemo(
+    () =>
+      selectedCandidate
+        ? ventas.filter(
+            venta =>
+              Number(venta.cod_cliente) === Number(selectedCandidate.cod_cliente) &&
+              Number(venta.nro_lugar_entrega) === Number(selectedCandidate.nro_lugar_entrega) &&
+              !isCreditNote(venta)
+          )
+        : [],
+    [selectedCandidate, ventas]
+  )
+  const selectedKeys = new Set(selectedVentas.map(getVentaKey))
+  const amount = parseRetencionesInput(amountInput)
+  const retenciones = retencionesInputs.reduce(
+    (total, value) => total + parseRetencionesInput(value),
+    0
+  )
+  const available = amount
+  const receivedAmount = amount - retenciones
+  const selectedTotal = selectedVentas.reduce((total, venta) => total + getVentaDebt(venta), 0)
+
+  const loadCandidate = useCallback(
+    async (candidate: TransferAddressCandidate) => {
+      if (!electronAPI?.listTransferVentas) {
+        setError("No se encuentra disponible la lista de ventas.")
+        return
+      }
+      setSelectedCandidate(candidate)
+      setSelectedVentas([])
+      setAreBillsConfirmed(false)
+      setReceiptVenta(null)
+      setVentas([])
+      setError(null)
+      setIsLoading(true)
+      try {
+        const result = await electronAPI.listTransferVentas({
+          codCliente: candidate.cod_cliente,
+          nroLugarEntrega: candidate.nro_lugar_entrega,
+          includeAll: true
+        })
+        if (result.error) {
+          throw new Error(result.details || result.error)
+        }
+        setVentas(result.rows ?? [])
+      } catch (loadError) {
+        setError(loadError instanceof Error ? loadError.message : "No se pudieron cargar las facturas.")
+      } finally {
+        setIsLoading(false)
+      }
+    },
+    [electronAPI]
+  )
+
+  useEffect(() => {
+    if (searchMode !== "invoice" || query.trim().length < 2 || !electronAPI?.searchCobroVentas) {
+      setInvoiceSuggestions([])
+      return
+    }
+
+    const timeoutId = window.setTimeout(() => {
+      void (async () => {
+        try {
+          const result = await electronAPI.searchCobroVentas({ query })
+          if (result.error) {
+            throw new Error(result.details || result.error)
+          }
+          setInvoiceSuggestions(result.rows ?? [])
+        } catch (searchError) {
+          setInvoiceSuggestions([])
+          setError(searchError instanceof Error ? searchError.message : "No se pudo buscar la factura.")
+        }
+      })()
+    }, 180)
+
+    return () => window.clearTimeout(timeoutId)
+  }, [electronAPI, query, searchMode])
+
+  const handleInvoiceSelect = async (invoice: NonNullable<CobroVentaSearchResult["rows"]>[number]) => {
+    const candidate: TransferAddressCandidate = {
+      cod_cliente: Number(invoice.cod_cliente),
+      nro_lugar_entrega: Number(invoice.nro_lugar_entrega),
+      razon_social: invoice.razon_social,
+      direccion: invoice.direccion
+    }
+    await loadCandidate(candidate)
+    setSelectedVentas([
+      {
+        tipo_comprobante: invoice.tipo_comprobante,
+        prefijo: invoice.prefijo,
+        numero: invoice.numero,
+        fecha_vencimiento: "",
+        cod_cliente: invoice.cod_cliente,
+        nro_lugar_entrega: invoice.nro_lugar_entrega,
+        cliente: `${invoice.cod_cliente}-${invoice.nro_lugar_entrega}`,
+        monto: invoice.deuda,
+        deuda: invoice.deuda
+      }
+    ])
+    setQuery("")
+    setInvoiceSuggestions([])
+  }
+
+  const toggleVenta = (venta: TransferVentaResult) => {
+    if (isVentaBlocked(venta) || isLoading || isSaving) {
+      return
+    }
+    const key = getVentaKey(venta)
+    if (selectedKeys.has(key)) {
+      setReceiptVenta(receipt => getVentaKey(receipt ?? venta) === key ? null : receipt)
+    }
+    setSelectedVentas(current => {
+      if (current.some(candidate => getVentaKey(candidate) === key)) {
+        return current.filter(candidate => getVentaKey(candidate) !== key)
+      }
+      if (selectedTotal + getVentaDebt(venta) > amount) {
+        setError("El total seleccionado supera el total del cobro.")
+        return current
+      }
+      setError(null)
+      setAreBillsConfirmed(false)
+      setReceiptVenta(null)
+      return [...current, venta]
+    })
+  }
+
+  const handleSave = async () => {
+    if (!electronAPI?.createRetentionCobro || !electronAPI?.checkCobroComprobante || !selectedCandidate) {
+      return
+    }
+    if (selectedVentas.length === 0) {
+      setError("Seleccione al menos una factura para imputar.")
+      return
+    }
+    if (!receiptVenta) {
+      setError("Seleccione el comprobante de cobro.")
+      return
+    }
+    if (amount <= 0) {
+      setError("Ingrese el total del cobro.")
+      return
+    }
+    if (retenciones > amount) {
+      setError("Las retenciones no pueden superar el total del cobro.")
+      return
+    }
+    if (selectedTotal > amount) {
+      setError("El total seleccionado supera el total del cobro.")
+      return
+    }
+
+    setIsSaving(true)
+    setError(null)
+    try {
+      const comprobante = {
+        tipoComprobante: receiptVenta.tipo_comprobante,
+        prefijo: receiptVenta.prefijo,
+        numero: receiptVenta.numero
+      }
+      const existing = await electronAPI.checkCobroComprobante(comprobante)
+      if (existing.error) {
+        throw new Error(existing.details || existing.error)
+      }
+      if (existing.exists) {
+        throw new Error("Ese comprobante de cobro ya existe.")
+      }
+      const result = await electronAPI.createRetentionCobro({
+        receiptComprobante: comprobante,
+        receiptClient: {
+          codCliente: selectedCandidate.cod_cliente,
+          nroLugarEntrega: selectedCandidate.nro_lugar_entrega
+        },
+        amount,
+        retenciones: retencionesInputs,
+        selectedVentas: selectedVentas.map(venta => ({
+          tipoComprobante: venta.tipo_comprobante,
+          prefijo: venta.prefijo,
+          numero: venta.numero
+        })),
+        receiptDate
+      })
+      if (result.error) {
+        throw new Error(result.details || result.error)
+      }
+      const applied = result.inserted_cobros_aplicados ?? 0
+      onSaved(
+        `Cobro guardado con ${applied} aplicacion${applied === 1 ? "" : "es"}${retenciones > 0 ? ` y ${retencionesInputs.filter(value => parseRetencionesInput(value) > 0).length} retencion${retencionesInputs.filter(value => parseRetencionesInput(value) > 0).length === 1 ? "" : "es"}` : ""}.`
+      )
+    } catch (saveError) {
+      setError(saveError instanceof Error ? saveError.message : "No se pudo guardar el cobro.")
+    } finally {
+      setIsSaving(false)
+    }
+  }
+
+  return (
+    <div className="image-modal" role="dialog" aria-modal="true">
+      <div className="image-modal__panel retention-cobro-modal">
+        <div className="image-modal__header">
+          <div>
+            <h3 className="image-modal__title">Cobro con retencion</h3>
+            <p className="transfer-assign-modal__intro">
+              Registra un recibo, su retencion y la imputacion a facturas pendientes.
+            </p>
+          </div>
+          <button className="image-modal__close action-button--neutral" type="button" onClick={onCancel} disabled={isSaving}>
+            Cerrar
+          </button>
+        </div>
+
+        <div className="retention-cobro-modal__lookup">
+          <label className="retention-cobro-modal__mode">
+            <span>Buscar por</span>
+            <select
+              value={searchMode}
+              onChange={event => {
+                setSearchMode(event.target.value as "client" | "invoice")
+                setQuery("")
+                setInvoiceSuggestions([])
+                setSelectedCandidate(null)
+                setSelectedVentas([])
+                setAreBillsConfirmed(false)
+                setReceiptVenta(null)
+              }}
+              disabled={isSaving}
+            >
+              <option value="client">Cliente / punto</option>
+              <option value="invoice">Factura</option>
+            </select>
+          </label>
+          <label className="transfer-assign-modal__search">
+            <span>{searchMode === "client" ? "Buscar cliente / punto" : "Buscar factura"}</span>
+            <input
+              value={query}
+              onChange={event => {
+                setQuery(event.target.value)
+                setSelectedCandidate(null)
+                setSelectedVentas([])
+                setAreBillsConfirmed(false)
+                setReceiptVenta(null)
+              }}
+              placeholder={searchMode === "client" ? "Domicilio, cliente o localidad" : "Ej. FB 7 48898 o 48898"}
+              autoFocus
+              disabled={isSaving}
+            />
+          </label>
+        </div>
+
+        {query.trim() && !selectedCandidate && searchMode === "client" ? (
+          <div className="retention-cobro-modal__suggestions">
+            {suggestions.map(candidate => (
+              <button key={`${candidate.cod_cliente}-${candidate.nro_lugar_entrega}`} type="button" className="transfer-address-suggestion" onClick={() => void loadCandidate(candidate)} disabled={isLoading || isSaving}>
+                <span className="transfer-address-suggestion__address">{buildAddressLabel(candidate) || "Sin domicilio"}</span>
+                <span className="transfer-address-suggestion__meta">{toDisplayValue(candidate.razon_social)} · {candidate.cod_cliente}/{candidate.nro_lugar_entrega}</span>
+              </button>
+            ))}
+            {suggestions.length === 0 ? <div className="transfer-assign-modal__empty">Sin coincidencias.</div> : null}
+          </div>
+        ) : null}
+
+        {query.trim() && !selectedCandidate && searchMode === "invoice" ? (
+          <div className="retention-cobro-modal__suggestions">
+            {invoiceSuggestions.map(invoice => (
+              <button
+                key={`${invoice.tipo_comprobante}-${invoice.prefijo}-${invoice.numero}`}
+                type="button"
+                className="transfer-address-suggestion"
+                onClick={() => void handleInvoiceSelect(invoice)}
+                disabled={isLoading || isSaving}
+              >
+                <span className="transfer-address-suggestion__address">
+                  {invoice.tipo_comprobante}/{invoice.prefijo}-{invoice.numero} · {formatAmount(invoice.deuda)}
+                </span>
+                <span className="transfer-address-suggestion__meta">
+                  {toDisplayValue(invoice.razon_social)} · {toDisplayValue(invoice.direccion)} · {invoice.cod_cliente}/{invoice.nro_lugar_entrega}
+                </span>
+              </button>
+            ))}
+            {invoiceSuggestions.length === 0 ? <div className="transfer-assign-modal__empty">Escriba al menos dos caracteres del comprobante.</div> : null}
+          </div>
+        ) : null}
+
+        {selectedCandidate ? (
+          <>
+            <div className="retention-cobro-modal__selected-client">
+              <strong>{toDisplayValue(selectedCandidate.razon_social) || "Cliente"}</strong>
+              <span>{buildAddressLabel(selectedCandidate) || "Sin domicilio"}</span>
+              <small>Cliente {selectedCandidate.cod_cliente} / Punto {selectedCandidate.nro_lugar_entrega}</small>
+            </div>
+            <div className="retention-cobro-modal__payment-fields">
+              <label><span>Fecha cobro</span><input type="date" value={receiptDate} onChange={event => setReceiptDate(event.target.value)} disabled={isSaving} /></label>
+              <label><span>Total cobro</span><input value={amountInput} onChange={event => setAmountInput(sanitizeDecimalInput(event.target.value))} inputMode="decimal" placeholder="0" disabled={isSaving} /></label>
+              <strong>Retenido: {formatAmount(String(retenciones))}</strong>
+              <strong>Recibido: {formatAmount(String(receivedAmount))}</strong>
+            </div>
+            <div className="retention-cobro-modal__retentions">
+              <div><strong>Retenciones</strong><span>Se guardan como registros separados del mismo cobro.</span></div>
+              {retencionesInputs.map((value, index) => (
+                <label key={index}>
+                  <span>Retencion {index + 1}</span>
+                  <input value={value} onChange={event => setRetencionesInputs(current => current.map((item, itemIndex) => itemIndex === index ? sanitizeDecimalInput(event.target.value) : item))} inputMode="decimal" placeholder="0" disabled={isSaving} />
+                  <button type="button" className="image-modal__close" onClick={() => setRetencionesInputs(current => current.filter((_item, itemIndex) => itemIndex !== index))} disabled={isSaving}>Quitar</button>
+                </label>
+              ))}
+              <button type="button" className="image-modal__close" onClick={() => setRetencionesInputs(current => [...current, ""])} disabled={isSaving}>Agregar retencion</button>
+            </div>
+            <div className="retention-cobro-modal__ventas">
+              <div className="retention-cobro-modal__ventas-header">
+                <strong>{areBillsConfirmed ? "Seleccione comprobante de cobro" : "Facturas pendientes"}</strong>
+                <span>Seleccionado: {formatAmount(String(selectedTotal))}</span>
+                {!areBillsConfirmed ? (
+                  <button type="button" className="image-modal__close" onClick={() => setAreBillsConfirmed(true)} disabled={selectedVentas.length === 0 || isSaving}>Confirmar facturas</button>
+                ) : (
+                  <button type="button" className="image-modal__close" onClick={() => { setAreBillsConfirmed(false); setReceiptVenta(null) }} disabled={isSaving}>Editar facturas</button>
+                )}
+              </div>
+              {isLoading ? <div className="transfer-identified-modal__blank">Cargando facturas...</div> : null}
+              {!isLoading && (!areBillsConfirmed ? visibleVentas.length === 0 : selectedVentas.length === 0) ? <div className="transfer-identified-modal__blank">No hay facturas pendientes para este punto.</div> : null}
+              {!isLoading ? (areBillsConfirmed ? selectedVentas : visibleVentas).map(venta => {
+                const selected = selectedKeys.has(getVentaKey(venta))
+                const blocked = isVentaBlocked(venta)
+                const receiptSelected = getVentaKey(receiptVenta ?? venta) === getVentaKey(venta) && receiptVenta !== null
+                return <button key={getVentaKey(venta)} type="button" className={`transfer-venta-card${selected ? " selected" : ""}${areBillsConfirmed ? " receipt-mode" : ""}${receiptSelected ? " receipt-selected" : ""}${blocked ? " transfer-venta-card--blocked" : ""}`} onClick={() => areBillsConfirmed ? setReceiptVenta(venta) : toggleVenta(venta)} disabled={blocked || isSaving}>
+                  <span className="transfer-venta-card__bill">{buildVentaLabel(venta)}</span>
+                  <span className="transfer-venta-card__date">{formatOperationDate(venta.fecha_vencimiento)}</span>
+                  <span className="transfer-venta-card__amount">{formatAmount(venta.monto)}</span>
+                  <span className="transfer-venta-card__debt">{areBillsConfirmed ? (receiptSelected ? "Comprobante" : "Usar comprobante") : (blocked ? "No disponible" : formatAmount(String(getVentaDebt(venta))))}</span>
+                </button>
+              }) : null}
+            </div>
+          </>
+        ) : null}
+
+        {error ? <div className="transfer-comprobante-modal__error">{error}</div> : null}
+        <div className="duplicate-transfer-modal__actions">
+          <button className="image-modal__close action-button--neutral" type="button" onClick={onCancel} disabled={isSaving}>Cancelar</button>
+          <button className="fetch-button action-button--confirm" type="button" onClick={() => void handleSave()} disabled={!selectedCandidate || !receiptVenta || selectedVentas.length === 0 || isSaving}>
+            {isSaving ? "Guardando..." : "Guardar cobro"}
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 type IdentifiedDetailsModalProps = {
   transfer: UnidentifiedTransferenciaResult
   ventas: TransferVentaResult[]
@@ -415,12 +832,14 @@ type IdentifiedDetailsModalProps = {
   isSavingPayment: boolean
   isLoadingVentas: boolean
   ventasError: string | null
+  retencionesInput: string
   onCancel: () => void
   onTogglePaymentVenta: (venta: TransferVentaResult) => void
   onConfirmBillSelection: () => void
   onEditBillSelection: () => void
   onSelectReceiptClient: (clientKey: string) => void
   onSelectReceiptVenta: (venta: TransferVentaResult) => void
+  onRetencionesChange: (value: string) => void
   onSavePayment: () => void
 }
 
@@ -436,18 +855,22 @@ function IdentifiedDetailsModal({
   isSavingPayment,
   isLoadingVentas,
   ventasError,
+  retencionesInput,
   onCancel,
   onTogglePaymentVenta,
   onConfirmBillSelection,
   onEditBillSelection,
   onSelectReceiptClient,
   onSelectReceiptVenta,
+  onRetencionesChange,
   onSavePayment
 }: IdentifiedDetailsModalProps) {
   const [hoveredClientKey, setHoveredClientKey] = useState<string | null>(null)
   const transferAmount = Number(transfer.monto)
+  const retencionesAmount = parseRetencionesInput(retencionesInput)
+  const availableAmount = (Number.isFinite(transferAmount) ? transferAmount : 0) + retencionesAmount
   const accumulated = selectedPaymentVentas.reduce((total, venta) => total + getVentaDebt(venta), 0)
-  const canSelectMore = !Number.isFinite(transferAmount) || accumulated < transferAmount
+  const canSelectMore = accumulated < availableAmount
   const selectedVentaKeys = new Set(selectedPaymentVentas.map(getVentaKey))
   const selectedReceiptClients = useMemo(() => {
     const entries: Array<{
@@ -536,7 +959,19 @@ function IdentifiedDetailsModal({
           >
             <span>{summaryText}</span>
           </div>
-          <span className="transfer-identified-modal__top-row-spacer" aria-hidden="true" />
+          <div className="transfer-identified-modal__retenciones">
+            <label>
+              <span>Retenciones</span>
+              <input
+                value={retencionesInput}
+                onChange={event => onRetencionesChange(sanitizeDecimalInput(event.target.value))}
+                inputMode="decimal"
+                placeholder="0"
+                disabled={isCheckingCobro || isSavingPayment}
+              />
+            </label>
+            <strong>Disponible: {formatAmount(String(availableAmount))}</strong>
+          </div>
         </div>
 
         <div
@@ -619,6 +1054,8 @@ function IdentifiedDetailsModal({
 
             <div className="transfer-identified-modal__accumulated">
               <span>Transferencia: {formatAmount(transfer.monto)}</span>
+              <span>Retenciones: {formatAmount(String(retencionesAmount))}</span>
+              <strong>DISPONIBLE: {formatAmount(String(availableAmount))}</strong>
               <strong>ACUMULADO: {formatAmount(String(accumulated))}</strong>
             </div>
           </div>
@@ -730,6 +1167,7 @@ export default function TransferenciasView({
   const [selectedIdentifiedTransfer, setSelectedIdentifiedTransfer] =
     useState<UnidentifiedTransferenciaResult | null>(null)
   const [assignmentTransfer, setAssignmentTransfer] = useState<UnidentifiedTransferenciaResult | null>(null)
+  const [isRetentionCobroOpen, setIsRetentionCobroOpen] = useState(false)
   const [identifiedDetailsTransfer, setIdentifiedDetailsTransfer] =
     useState<UnidentifiedTransferenciaResult | null>(null)
   const [transferVentas, setTransferVentas] = useState<TransferVentaResult[]>([])
@@ -737,6 +1175,7 @@ export default function TransferenciasView({
   const [selectedPaymentVentas, setSelectedPaymentVentas] = useState<TransferVentaResult[]>([])
   const [selectedReceiptsByClient, setSelectedReceiptsByClient] =
     useState<Record<string, SelectedReceipt>>({})
+  const [retencionesInput, setRetencionesInput] = useState("0")
   const [areBillsConfirmed, setAreBillsConfirmed] = useState(false)
   const [activeReceiptClientKey, setActiveReceiptClientKey] = useState<string | null>(null)
   const [pendingReplacementReceipt, setPendingReplacementReceipt] =
@@ -854,6 +1293,7 @@ export default function TransferenciasView({
       setTransferVentaAddresses([])
       setSelectedPaymentVentas([])
       setSelectedReceiptsByClient({})
+      setRetencionesInput(initialRetencionesInput(transfer.retenciones))
       setAreBillsConfirmed(false)
       setActiveReceiptClientKey(null)
       setPendingReplacementReceipt(null)
@@ -958,6 +1398,7 @@ export default function TransferenciasView({
       setTransferVentaAddresses([])
       setSelectedPaymentVentas([])
       setSelectedReceiptsByClient({})
+      setRetencionesInput("0")
       setAreBillsConfirmed(false)
       setActiveReceiptClientKey(null)
       setPendingReplacementReceipt(null)
@@ -1239,15 +1680,18 @@ export default function TransferenciasView({
         }
 
         const transferAmount = Number(identifiedDetailsTransfer?.monto)
+        const availableAmount =
+          (Number.isFinite(transferAmount) ? transferAmount : 0) +
+          parseRetencionesInput(retencionesInput)
         const accumulated = prev.reduce((total, selected) => total + getVentaDebt(selected), 0)
-        if (Number.isFinite(transferAmount) && accumulated >= transferAmount) {
+        if (accumulated >= availableAmount) {
           return prev
         }
 
         return [...prev, venta]
       })
     },
-    [areBillsConfirmed, identifiedDetailsTransfer]
+    [areBillsConfirmed, identifiedDetailsTransfer, retencionesInput]
   )
 
   const closeIdentifiedDetailsModal = useCallback(() => {
@@ -1256,6 +1700,7 @@ export default function TransferenciasView({
     setTransferVentaAddresses([])
     setSelectedPaymentVentas([])
     setSelectedReceiptsByClient({})
+    setRetencionesInput("0")
     setAreBillsConfirmed(false)
     setActiveReceiptClientKey(null)
     setPendingReplacementReceipt(null)
@@ -1274,6 +1719,7 @@ export default function TransferenciasView({
       return
     }
 
+    const retencionesAmount = parseRetencionesInput(retencionesInput)
     const receiptAssignments = selectedReceiptClients.map(client => {
       const receipt = selectedReceiptsByClient[client.key]
       const ventasForClient = selectedPaymentVentas.filter(
@@ -1360,6 +1806,7 @@ export default function TransferenciasView({
         receiptComprobante: firstAssignment.receiptComprobante,
         receiptClient: firstAssignment.receiptClient,
         transferAmount: identifiedDetailsTransfer.monto,
+        retenciones: retencionesAmount,
         selectedVentas: selectedPaymentVentas.map(venta => ({
           tipoComprobante: toDisplayValue(venta.tipo_comprobante),
           prefijo: venta.prefijo,
@@ -1396,7 +1843,8 @@ export default function TransferenciasView({
     areBillsConfirmed,
     selectedPaymentVentas,
     selectedReceiptClients,
-    selectedReceiptsByClient
+    selectedReceiptsByClient,
+    retencionesInput
   ])
 
   const isLoadingActiveTransfers =
@@ -1543,6 +1991,14 @@ export default function TransferenciasView({
             >
               {isLoadingActiveTransfers ? "Cargando..." : "Actualizar"}
             </button>
+            <button
+              className="fetch-button action-button--confirm"
+              type="button"
+              onClick={() => setIsRetentionCobroOpen(true)}
+              disabled={isLoadingAddresses || isAssigning}
+            >
+              COBRO CON RETENCION
+            </button>
             {(isLoadingTransfers || isLoadingIdentifiedTransfers || isLoadingAddresses || isAssigning) ? (
               <span className="loan-actions__loading">
                 {isAssigning ? "Asignando..." : "Procesando..."}
@@ -1592,6 +2048,17 @@ export default function TransferenciasView({
         />
       ) : null}
 
+      {isRetentionCobroOpen ? (
+        <RetentionCobroModal
+          addresses={addresses}
+          onCancel={() => setIsRetentionCobroOpen(false)}
+          onSaved={message => {
+            setIsRetentionCobroOpen(false)
+            setStatusMessage(message)
+          }}
+        />
+      ) : null}
+
       {identifiedDetailsTransfer ? (
         <IdentifiedDetailsModal
           transfer={identifiedDetailsTransfer}
@@ -1605,12 +2072,14 @@ export default function TransferenciasView({
           isSavingPayment={isSavingPayment}
           isLoadingVentas={isLoadingVentas}
           ventasError={ventasError}
+          retencionesInput={retencionesInput}
           onCancel={closeIdentifiedDetailsModal}
           onTogglePaymentVenta={handleTogglePaymentVenta}
           onConfirmBillSelection={handleConfirmBillSelection}
           onEditBillSelection={handleEditBillSelection}
           onSelectReceiptClient={handleSelectReceiptClient}
           onSelectReceiptVenta={handleSelectReceiptVenta}
+          onRetencionesChange={setRetencionesInput}
           onSavePayment={handleSavePayment}
         />
       ) : null}

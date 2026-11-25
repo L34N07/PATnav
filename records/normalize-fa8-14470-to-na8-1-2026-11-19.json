@@ -1,0 +1,134 @@
+{
+  "operation": "normalize_legacy_credit_note_replacement",
+  "executed_on": "2026-11-19",
+  "arca_verified": {
+    "invoice": {
+      "tipo_comprobante": "FA",
+      "prefijo": 8,
+      "numero": 14470,
+      "resultado": "A",
+      "cae": "86384391975788",
+      "importe": 18000
+    },
+    "credit_note": {
+      "tipo_comprobante": "NA",
+      "prefijo": 8,
+      "numero": 1,
+      "resultado": "A",
+      "cae": "86384392229823",
+      "importe": 18000
+    }
+  },
+  "removed": {
+    "venta": {
+      "tipo_comprobante": "FA",
+      "prefijo": 8,
+      "numero": 14470,
+      "fecha_operacion": "2026-09-23T00:00:00",
+      "cod_cliente": 154,
+      "nro_lugar_entrega": 4,
+      "fecha_vencimiento": "2026-09-23T00:00:00",
+      "remitos_facturados": null,
+      "Mcampo_control": null,
+      "cae": "86384391975788",
+      "fecha_vencimiento_cae": "2026-10-02T00:00:00",
+      "tipo_facturacion": 3,
+      "numero_ci": 467542,
+      "saca_v": null
+    },
+    "venta_items": [
+      {
+        "tipo_comprobante": "FA",
+        "prefijo": 8,
+        "numero": 14470,
+        "orden": 1,
+        "cod_item": 1,
+        "cantidad": 2,
+        "precio": 9000,
+        "importe": 18000,
+        "tasa_iva": 21,
+        "litros_abonados": 0,
+        "saca_vi": null
+      }
+    ],
+    "movimiento": {
+      "tipo_comprobante": "CI",
+      "prefijo_remito": 0,
+      "numero_remito": 467542,
+      "fecha_remito": "2026-09-22T00:00:00",
+      "cod_cliente": 154,
+      "nro_lugar_entrega": 4,
+      "saca_M": null
+    },
+    "movimiento_items": [
+      {
+        "tipo_comprobante": "CI",
+        "prefijo_remito": 0,
+        "numero_remito": 467542,
+        "nro_orden": 1,
+        "cod_item": 1,
+        "cantidad": 2,
+        "fecha_periodo_abono": null,
+        "saca_mi": null,
+        "INFOEXTRA": null,
+        "STOCK": null,
+        "ultimo_stock": null
+      },
+      {
+        "tipo_comprobante": "CI",
+        "prefijo_remito": 0,
+        "numero_remito": 467542,
+        "nro_orden": 2,
+        "cod_item": 5,
+        "cantidad": -2,
+        "fecha_periodo_abono": null,
+        "saca_mi": null,
+        "INFOEXTRA": null,
+        "STOCK": null,
+        "ultimo_stock": null
+      }
+    ]
+  },
+  "retained": {
+    "venta": {
+      "tipo_comprobante": "NA",
+      "prefijo": 8,
+      "numero": 1,
+      "fecha_operacion": "2026-09-23T00:00:00",
+      "cod_cliente": 154,
+      "nro_lugar_entrega": 4,
+      "fecha_vencimiento": "2026-09-22T00:00:00",
+      "Mcampo_control": "N",
+      "cae": "86384392229823",
+      "fecha_vencimiento_cae": "2026-10-03T00:00:00",
+      "tipo_facturacion": 3,
+      "numero_ci": null
+    },
+    "venta_items": [
+      {
+        "tipo_comprobante": "NA",
+        "prefijo": 8,
+        "numero": 1,
+        "orden": 1,
+        "cod_item": 1,
+        "cantidad": 2,
+        "precio": 9000,
+        "importe": 18000,
+        "tasa_iva": 21,
+        "litros_abonados": 0
+      }
+    ],
+    "movimiento": {
+      "tipo_comprobante": "NA",
+      "prefijo_remito": 8,
+      "numero_remito": 1,
+      "fecha_remito": "2026-09-23T00:00:00",
+      "cod_cliente": 154,
+      "nro_lugar_entrega": 4
+    },
+    "movimiento_items": [
+      { "nro_orden": 1, "cod_item": 1, "cantidad": 2 },
+      { "nro_orden": 2, "cod_item": 5, "cantidad": -2 }
+    ]
+  }
+}

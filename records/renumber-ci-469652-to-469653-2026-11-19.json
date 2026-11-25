@@ -1,0 +1,43 @@
+{
+  "operation": "renumber_ci",
+  "executed_on": "2026-11-19",
+  "from": { "tipo_comprobante": "CI", "prefijo": 0, "numero": 469652 },
+  "to": { "tipo_comprobante": "CI", "prefijo": 0, "numero": 469653 },
+  "movement": {
+    "tipo_comprobante": "CI",
+    "prefijo_remito": 0,
+    "numero_remito": 469652,
+    "fecha_remito": "2026-11-02T16:14:56",
+    "cod_cliente": 781,
+    "nro_lugar_entrega": 1,
+    "saca_M": null
+  },
+  "items": [
+    {
+      "tipo_comprobante": "CI",
+      "prefijo_remito": 0,
+      "numero_remito": 469652,
+      "nro_orden": 1,
+      "cod_item": 1,
+      "cantidad": 4,
+      "fecha_periodo_abono": "2026-10-19",
+      "saca_mi": null,
+      "INFOEXTRA": null,
+      "STOCK": null,
+      "ultimo_stock": null
+    },
+    {
+      "tipo_comprobante": "CI",
+      "prefijo_remito": 0,
+      "numero_remito": 469652,
+      "nro_orden": 2,
+      "cod_item": 5,
+      "cantidad": -4,
+      "fecha_periodo_abono": "2026-10-19",
+      "saca_mi": null,
+      "INFOEXTRA": null,
+      "STOCK": null,
+      "ultimo_stock": null
+    }
+  ]
+}

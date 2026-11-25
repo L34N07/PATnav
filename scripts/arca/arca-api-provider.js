@@ -24,6 +24,10 @@ const IVA_RECEPTOR_BY_LEGACY_CATEGORY = {
 }
 
 const SUPPORTED_ALICUOTAS = new Set([0, 2.5, 5, 10.5, 21, 27])
+const SPANISH_MONTHS = [
+  'ENERO', 'FEBRERO', 'MARZO', 'ABRIL', 'MAYO', 'JUNIO',
+  'JULIO', 'AGOSTO', 'SEPTIEMBRE', 'OCTUBRE', 'NOVIEMBRE', 'DICIEMBRE'
+]
 
 function normalizeDateOverride(value) {
   if (!value) {
@@ -89,10 +93,71 @@ function expectedCreditNoteTipoForCategory(tipofactura) {
   return normalized ? `N${normalized}` : null
 }
 
-function normalizeDescription(item) {
-  return String(item.denominacion || item.denom_corto || `Item ${item.cod_item || ''}`)
-    .trim()
-    .replace(/\s+/g, ' ')
+function billingMonthLabel(value) {
+  const match = String(value || '').match(/^(\d{4})-(\d{2})-\d{2}/)
+  if (!match) return null
+  const year = Number(match[1])
+  const month = Number(match[2])
+  return month >= 1 && month <= 12 ? `${SPANISH_MONTHS[month - 1]} ${year}` : null
+}
+
+function billedAddressLabel(invoiceRecord) {
+  // tipo_facturacion=1 consolidates the whole customer on one invoice.  There
+  // is no single delivery point to show in that case.
+  if (Number(invoiceRecord?.venta?.tipo_facturacion) === 1) return null
+
+  const lugarEntrega = invoiceRecord?.lugarEntrega || {}
+  const calle = String(lugarEntrega.calle || '').trim().replace(/\s+/g, ' ')
+  const numeropuerta = String(lugarEntrega.numeropuerta ?? '').trim()
+  const parts = [calle]
+  if (numeropuerta && numeropuerta !== '0') parts.push(numeropuerta)
+  return parts.length ? parts.join(' ') : null
+}
+
+function itemBillingKind(item) {
+  const codItem = Number(item.cod_item ?? item.codItem)
+  if (codItem === 1 || codItem === 31) return { priority: 3, label: 'BIDON 20L' }
+  if (codItem === 2) return { priority: 3, label: 'BIDON 10L' }
+
+  const tipoItem = String(item.tipo_item ?? item.item_tipo_item ?? '').trim().toUpperCase()
+  const sourceLabel = String(item.denominacion ?? item.denom_corto ?? '').trim().toUpperCase()
+  if (tipoItem === 'Q' || sourceLabel.includes('ALQUILER')) return { priority: 2, label: 'ALQUILER' }
+  return { priority: 1, label: 'ABONO' }
+}
+
+function billedAddressItemIndex(items, invoiceRecord) {
+  if (!billedAddressLabel(invoiceRecord)) return -1
+
+  let selected = -1
+  let selectedPriority = Number.POSITIVE_INFINITY
+  items.forEach((item, index) => {
+    const { priority } = itemBillingKind(item)
+    if (priority < selectedPriority) {
+      selected = index
+      selectedPriority = priority
+    }
+  })
+  return selected
+}
+
+function billingItemDescription(item, invoiceRecord, includeAddress = false) {
+  const { label } = itemBillingKind(item)
+  let description = label
+  if (label === 'ABONO' || label === 'ALQUILER') {
+    const period = billingMonthLabel(
+      invoiceRecord?.venta?.fecha_vencimiento || invoiceRecord?.venta?.fecha_operacion
+    )
+    description = period ? `${label} - ${period}` : label
+  }
+
+  const address = includeAddress ? billedAddressLabel(invoiceRecord) : null
+  return address ? `${description} - ${address}` : description
+}
+
+function validEmail(value) {
+  const email = String(value || '').trim()
+  if (!email) return null
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : null
 }
 
 function sum(values) {
@@ -113,7 +178,9 @@ class ArcaApiProvider {
     this.cotizacion = parseNumber(options.cotizacion || process.env.PATNAV_ARCA_COTIZACION || 1)
     this.legacyPriceMode =
       options.legacyPriceMode || process.env.PATNAV_ARCA_LEGACY_PRICE_MODE || 'gross'
-    this.includeEmail = Boolean(options.includeEmail)
+    this.includeEmail = options.includeEmail === undefined
+      ? this.environment === 'produccion' && [7, 8].includes(Number(this.ptoVta))
+      : Boolean(options.includeEmail)
     this.fechaHomologacion = normalizeDateOverride(options.fechaHomologacion)
   }
 
@@ -194,7 +261,10 @@ class ArcaApiProvider {
       warnings.push('La factura no tiene renglones en VentasItems.')
     }
 
-    const payloadItems = items.map(item => this.mapItem(item, warnings))
+    const addressItemIndex = billedAddressItemIndex(items, invoiceRecord)
+    const payloadItems = items.map((item, index) => (
+      this.mapItem(item, warnings, invoiceRecord, index === addressItemIndex)
+    ))
     const originalCbteFch = toDateYYYYMMDD(venta.fecha_operacion)
     const payload = {
       environment: this.environment,
@@ -211,8 +281,12 @@ class ArcaApiProvider {
       items: payloadItems
     }
 
-    if (this.includeEmail && lugarEntrega && lugarEntrega.email) {
-      payload.email = lugarEntrega.email
+    const rawEmail = lugarEntrega?.email
+    const recipientEmail = validEmail(rawEmail)
+    if (this.includeEmail && recipientEmail) {
+      payload.email = recipientEmail
+    } else if (this.includeEmail && String(rawEmail || '').trim()) {
+      warnings.push('LugarEntrega.email no tiene un formato valido; se emitira sin envio automatico por email.')
     }
 
     const legacyGrossTotal = round(sum(items.map(item => parseNumber(item.importe) || 0)), 2)
@@ -241,8 +315,6 @@ class ArcaApiProvider {
 
     unmapped.push('Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.')
     unmapped.push('Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura.')
-    unmapped.push('Confirmar si LugarEntrega.email debe enviarse en etapa de emision; el dry-run lo omite por defecto.')
-
     return {
       provider: 'ArcaApiProvider',
       endpoint: ENDPOINT,
@@ -260,6 +332,9 @@ class ArcaApiProvider {
           ? `CategoriaIva ${categoryCode} (${receptorMapping.label}) -> ${receptorMapping.id}`
           : null,
         docTipo: hasClientCuit ? 'Cliente.cuit valido -> CUIT (80)' : 'sin CUIT valido -> consumidor final (99)',
+        email: recipientEmail
+          ? `LugarEntrega.email -> envio automatico a ${recipientEmail}`
+          : 'Sin email valido en LugarEntrega -> no se envia comprobante.',
         priceMode:
           this.legacyPriceMode === 'gross'
             ? 'VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto.'
@@ -321,12 +396,12 @@ class ArcaApiProvider {
     return preview
   }
 
-  mapItem(item, warnings) {
+  mapItem(item, warnings, invoiceRecord, includeAddress) {
     const cantidad = parseNumber(item.cantidad)
     const precio = parseNumber(item.precio)
     const importe = parseNumber(item.importe)
     const tasaIva = parseNumber(item.tasa_iva ?? item.item_tasa_iva)
-    const description = normalizeDescription(item)
+    const description = billingItemDescription(item, invoiceRecord, includeAddress)
 
     if (!cantidad || cantidad <= 0) {
       warnings.push(`Item orden ${item.orden || '?'} tiene cantidad invalida.`)

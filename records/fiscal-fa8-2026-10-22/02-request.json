@@ -1,0 +1,24 @@
+{
+  "payload": {
+    "environment": "produccion",
+    "representada": "20220334857",
+    "cbteTipo": 1,
+    "ptoVta": 8,
+    "docTipo": 80,
+    "docNro": "27247507553",
+    "concepto": 1,
+    "condicionIvaReceptorId": 1,
+    "cbteFch": "20261022",
+    "moneda": "PES",
+    "cotizacion": 1,
+    "items": [
+      {
+        "cantidad": 1,
+        "descripcion": "CONTENIDO X 20L",
+        "precioUnitario": 7438.016529,
+        "alicuotaIva": 21
+      }
+    ]
+  },
+  "idempotencyKey": "PROD-BACKLOG-FA-8-14522-F20261022"
+}

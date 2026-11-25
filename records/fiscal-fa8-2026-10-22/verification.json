@@ -1,0 +1,86 @@
+{
+  "invoices": [
+    {
+      "numero": 14521,
+      "cod_cliente": 2227,
+      "nro_lugar_entrega": 2,
+      "numero_ci": 468827,
+      "fecha_operacion": "2026-10-22T00:00:00",
+      "fecha_vencimiento": "2026-10-19T00:00:00",
+      "cae": "86439017554218",
+      "Mcampo_control": "P ",
+      "total": 27000,
+      "pagado": 27000
+    },
+    {
+      "numero": 14522,
+      "cod_cliente": 332,
+      "nro_lugar_entrega": 1,
+      "numero_ci": 468995,
+      "fecha_operacion": "2026-10-22T00:00:00",
+      "fecha_vencimiento": "2026-10-19T00:00:00",
+      "cae": "86439017559284",
+      "Mcampo_control": "P ",
+      "total": 9000,
+      "pagado": 9000
+    },
+    {
+      "numero": 14523,
+      "cod_cliente": 2683,
+      "nro_lugar_entrega": 1,
+      "numero_ci": 468844,
+      "fecha_operacion": "2026-10-22T00:00:00",
+      "fecha_vencimiento": "2026-10-19T00:00:00",
+      "cae": "86439017564245",
+      "Mcampo_control": "P ",
+      "total": 18000,
+      "pagado": 18000
+    },
+    {
+      "numero": 14524,
+      "cod_cliente": 761,
+      "nro_lugar_entrega": 1,
+      "numero_ci": 468919,
+      "fecha_operacion": "2026-10-22T00:00:00",
+      "fecha_vencimiento": "2026-10-19T00:00:00",
+      "cae": "86439017568383",
+      "Mcampo_control": "P ",
+      "total": 18000,
+      "pagado": 18000
+    },
+    {
+      "numero": 14525,
+      "cod_cliente": 2227,
+      "nro_lugar_entrega": 1,
+      "numero_ci": 469111,
+      "fecha_operacion": "2026-10-22T00:00:00",
+      "fecha_vencimiento": "2026-10-21T00:00:00",
+      "cae": "86439017572474",
+      "Mcampo_control": "P ",
+      "total": 18000,
+      "pagado": 18000
+    }
+  ],
+  "arca": [
+    {
+      "tipo": "FA",
+      "prefijo": 8,
+      "ultimo": 14525,
+      "proximo": 14526
+    },
+    {
+      "tipo": "FB",
+      "prefijo": 8,
+      "ultimo": 4787,
+      "proximo": 4788
+    }
+  ],
+  "pending": [],
+  "checks": [
+    "Movimientos sin cambios",
+    "Importes y aplicaciones conservados",
+    "Cinco ventas pagadas y con CAE",
+    "Vencimientos locales y CI conservados",
+    "Talonario coincide con ARCA"
+  ]
+}

@@ -9,6 +9,8 @@ import { useAutoDismissMessage } from "../../../hooks/useAutoDismissMessage"
 import StatusToasts from "../../StatusToasts"
 import SpanishDateInput from "../../SpanishDateInput"
 import CuentaCorrienteBillingView from "./CuentaCorrienteBillingView"
+import FacultadBillingView from "./FacultadBillingView"
+import InvoiceEmailView from "./InvoiceEmailView"
 
 const SUCCESS_MESSAGE_DURATION_MS = 2500
 const ERROR_MESSAGE_DURATION_MS = 4000
@@ -89,7 +91,7 @@ export default function AbonosView() {
   const [isGenerating, setIsGenerating] = useState(false)
   const [statusMessage, setStatusMessage] = useState<string | null>(null)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
-  const [section, setSection] = useState<"abonos" | "cc">("abonos")
+  const [section, setSection] = useState<"abonos" | "cc" | "facultad" | "emails">("abonos")
 
   useAutoDismissMessage(statusMessage, setStatusMessage, SUCCESS_MESSAGE_DURATION_MS)
   useAutoDismissMessage(errorMessage, setErrorMessage, ERROR_MESSAGE_DURATION_MS)
@@ -235,7 +237,15 @@ export default function AbonosView() {
   }, [generation])
 
   if (section === "cc") {
-    return <CuentaCorrienteBillingView onShowAbonos={() => setSection("abonos")} />
+    return <CuentaCorrienteBillingView onShowAbonos={() => setSection("abonos")} onShowFacultad={() => setSection("facultad")} />
+  }
+
+  if (section === "facultad") {
+    return <FacultadBillingView onShowAbonos={() => setSection("abonos")} onShowCuentaCorriente={() => setSection("cc")} />
+  }
+
+  if (section === "emails") {
+    return <InvoiceEmailView onShowAbonos={() => setSection("abonos")} onShowCc={() => setSection("cc")} onShowFacultad={() => setSection("facultad")} />
   }
 
   return (
@@ -246,6 +256,8 @@ export default function AbonosView() {
         <div className="abonos-mode-tabs" role="tablist" aria-label="Tipo de facturacion">
           <button className="abonos-mode-tabs--active" type="button" aria-selected="true">Abonos</button>
           <button type="button" onClick={() => setSection("cc")}>Cuentas corrientes</button>
+          <button type="button" onClick={() => setSection("facultad")}>Facultad</button>
+          <button type="button" onClick={() => setSection("emails")}>Emails</button>
         </div>
         <div className="abonos-toolbar">
           <label className="abonos-field">

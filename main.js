@@ -10,11 +10,16 @@ const { AbonoRepository } = require('./scripts/arca/abono-repository')
 const { ArcaApiProvider } = require('./scripts/arca/arca-api-provider')
 const { AbonoAuthorizationService } = require('./scripts/arca/abono-authorization-service')
 const { CuentaCorrienteRepository, CuentaCorrienteAuthorizationService } = require('./scripts/arca/cc-billing-service')
+const { FacultadBillingService } = require('./scripts/arca/facultad-billing-service')
+const { FacultadPdfService } = require('./scripts/arca/facultad-pdf-service')
 const { MovimientosRepository, MovimientosService } = require('./scripts/arca/movimientos-repository')
+const { runMovementDeletion } = require('./scripts/arca/run-movement-deletion')
 const { DispensersRepository, DispensersService } = require('./scripts/arca/dispensers-repository')
 const { ClientOnboardingRepository } = require('./scripts/arca/client-onboarding-repository')
 const { FiscalBacklogAuthorizationService } = require('./scripts/arca/fiscal-backlog-authorization-service')
 const { getArcaRuntimeConfig, assertRuntimeDatabase } = require('./scripts/arca/arca-runtime-config')
+const { sendInvoiceEmail, getInvoiceEmailStatus, getInvoicePdfUrl } = require('./scripts/arca/arca-api-read-only-client')
+const { listEmailEvents, updateEmailEvent } = require('./scripts/arca/email-invoice-log')
 
 const getResourcesRoot = () => (app.isPackaged ? process.resourcesPath : path.resolve(__dirname))
 const resolveResourcePath = (...segments) => path.join(getResourcesRoot(), ...segments)
@@ -63,6 +68,12 @@ const loadLocalEnvFile = () => {
 }
 
 loadLocalEnvFile()
+
+// Billing-email history is intentionally local to this installed app. It is
+// not stored in NAVIERA and therefore never changes customer accounting data.
+if (!process.env.PATNAV_EMAIL_LOG_PATH) {
+  process.env.PATNAV_EMAIL_LOG_PATH = path.join(app.getPath('userData'), 'invoice-email-log.json')
+}
 
 if (process.platform === 'linux' && process.env.PATNAV_ENABLE_GPU !== '1') {
   app.disableHardwareAcceleration()
@@ -525,8 +536,9 @@ const getFacultadTemplateDataUrl = () => {
   return `data:image/png;base64,${template.toString('base64')}`
 }
 
-const buildFacultadFacturasHtml = ({ invoices }) => {
+const buildFacultadFacturasHtml = ({ invoices, includeIndex = false, includeInvoices = true }) => {
   const templateDataUrl = getFacultadTemplateDataUrl()
+  const normalizedInvoices = Array.isArray(invoices) ? invoices : []
 
   const renderItemRows = invoice => {
     const items = Array.isArray(invoice?.items) ? invoice.items : []
@@ -580,7 +592,35 @@ const buildFacultadFacturasHtml = ({ invoices }) => {
     `
   }
 
-  const pageMarkup = (Array.isArray(invoices) ? invoices : []).map(renderInvoice).join('')
+  const renderIndex = () => {
+    const rows = [...normalizedInvoices]
+      .sort((left, right) => Number(left?.numero) - Number(right?.numero))
+      .map(invoice => {
+        return `
+          <tr>
+            <td>${escapeHtml(`${String(invoice?.tipo_comprobante || FACULTAD_TIPO_COMPROBANTE).trim()}/${Number(invoice?.prefijo) || FACULTAD_PREFIJO}-${Number(invoice?.numero) || ''}`)}</td>
+            <td>${escapeHtml(`${invoice?.cod_cliente ?? '-'} / ${invoice?.nro_lugar_entrega ?? '-'}`)}</td>
+          </tr>
+        `
+      })
+      .join('')
+
+    return `
+      <section class="index-page">
+        <h1>Listado de facturas Facultad</h1>
+        <p>Referencia de cliente y punto de entrega. No forma parte de los comprobantes fiscales.</p>
+        <table class="index-table">
+          <thead>
+            <tr><th>Factura</th><th>Cliente / punto de entrega</th></tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </section>
+    `
+  }
+
+  const pageMarkup = includeInvoices ? normalizedInvoices.map(renderInvoice).join('') : ''
+  const indexMarkup = includeIndex ? renderIndex() : ''
 
   return `<!doctype html>
 <html lang="es">
@@ -649,13 +689,36 @@ const buildFacultadFacturasHtml = ({ invoices }) => {
       .total { left: 173.14mm; top: 130.5mm; width: 17mm; text-align: left; font-size: 9pt; font-weight: 700; }
       .cae-number { left: 52.3mm; top: 140.22mm; width: 50mm; font-size: 9.8pt; font-weight: 700; }
       .cae-date { left: 146.9mm; top: 140.22mm; width: 32mm; font-size: 9.8pt; font-weight: 700; }
+
+      .index-page {
+        width: 210mm;
+        min-height: 148mm;
+        padding: 9mm 10mm;
+        page-break-after: always;
+        font-size: 8pt;
+      }
+      .index-page h1 { margin: 0 0 1.5mm; font-size: 15pt; }
+      .index-page p { margin: 0 0 5mm; color: #444; font-size: 8pt; }
+      .index-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+      .index-table th, .index-table td { border: 1px solid #777; padding: 1.4mm 1.6mm; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+      .index-table th { background: #e8e8e8; font-weight: 700; }
+      .index-table thead { display: table-header-group; }
+      .index-table tr { page-break-inside: avoid; }
+      .index-table th:nth-child(1) { width: 45%; }
+      .index-table th:nth-child(2) { width: 55%; }
     </style>
   </head>
-  <body>${pageMarkup}</body>
+  <body>${indexMarkup}${pageMarkup}</body>
 </html>`
 }
 
 const printFacultadHtmlToPdfBuffer = async html => {
+  // The Faculty template is embedded as a PNG. A batch can exceed Chromium's
+  // data: URL limit, so load a temporary local document instead.
+  const tempDirectory = await fs.promises.mkdtemp(path.join(app.getPath('temp'), 'patnav-facultad-'))
+  const htmlPath = path.join(tempDirectory, 'facultad.html')
+  await fs.promises.writeFile(htmlPath, html, 'utf8')
+
   const pdfWindow = new BrowserWindow({
     show: false,
     webPreferences: {
@@ -665,7 +728,7 @@ const printFacultadHtmlToPdfBuffer = async html => {
   })
 
   try {
-    await loadHtmlInWindow(pdfWindow, html)
+    await pdfWindow.loadFile(htmlPath)
     return await pdfWindow.webContents.printToPDF({
       printBackground: true,
       pageSize: 'A5',
@@ -674,6 +737,7 @@ const printFacultadHtmlToPdfBuffer = async html => {
     })
   } finally {
     pdfWindow.destroy()
+    await fs.promises.rm(tempDirectory, { recursive: true, force: true })
   }
 }
 
@@ -1020,8 +1084,191 @@ const buildAbonosPayload = payload => ({
         codCliente: Number(candidate?.codCliente),
         nroLugarEntrega: Number(candidate?.nroLugarEntrega)
       }))
-    : undefined
+    : undefined,
+  allowExtensions: payload?.allowExtensions === true
 })
+
+const EMAIL_BILL_TYPES = new Set(['FA', 'FB'])
+const EMAIL_BILL_PREFIXES = new Set([7, 8])
+const emailIsValid = value => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value || '').trim())
+
+const normalizeEmailBillFilter = payload => {
+  const types = Array.isArray(payload?.types) ? payload.types : ['FA', 'FB']
+  const prefixes = Array.isArray(payload?.prefixes) ? payload.prefixes : [7, 8]
+  const normalizedTypes = [...new Set(types.map(value => String(value || '').trim().toUpperCase()).filter(value => EMAIL_BILL_TYPES.has(value)))]
+  const normalizedPrefixes = [...new Set(prefixes.map(value => Number(value)).filter(value => EMAIL_BILL_PREFIXES.has(value)))]
+  const from = payload?.numeroDesde === '' || payload?.numeroDesde === undefined ? null : Number(payload.numeroDesde)
+  const to = payload?.numeroHasta === '' || payload?.numeroHasta === undefined ? null : Number(payload.numeroHasta)
+  if (from !== null && (!Number.isInteger(from) || from <= 0)) throw new Error('Numero desde invalido.')
+  if (to !== null && (!Number.isInteger(to) || to <= 0)) throw new Error('Numero hasta invalido.')
+  if (from !== null && to !== null && from > to) throw new Error('Numero desde no puede superar numero hasta.')
+  const clients = String(payload?.clientes || '').split(/[\s,;]+/).filter(Boolean).map(Number)
+  if (clients.some(value => !Number.isInteger(value) || value <= 0)) throw new Error('Clientes debe contener codigos numericos separados por coma.')
+  const normalizeDate = (value, label) => {
+    const raw = String(value || '').trim()
+    if (!raw) return null
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(raw)) throw new Error(`${label} debe usar formato YYYY-MM-DD.`)
+    return raw
+  }
+  const fechaDesde = normalizeDate(payload?.fechaDesde, 'Fecha desde')
+  const fechaHasta = normalizeDate(payload?.fechaHasta, 'Fecha hasta')
+  if (fechaDesde && fechaHasta && fechaDesde > fechaHasta) throw new Error('Fecha desde no puede ser posterior a fecha hasta.')
+  return {
+    types: normalizedTypes.length ? normalizedTypes : ['FA', 'FB'],
+    prefixes: normalizedPrefixes.length ? normalizedPrefixes : [7, 8],
+    from,
+    to,
+    clients: [...new Set(clients)],
+    fechaDesde,
+    fechaHasta
+  }
+}
+
+const invoiceEmailKey = entry => `${String(entry?.tipo || '').trim().toUpperCase()}/${Number(entry?.prefijo)}-${Number(entry?.numero)}`
+
+const listEmailDeliveryRegister = payload => {
+  const filter = normalizeEmailBillFilter(payload)
+  const page = Math.max(Number.parseInt(String(payload?.page || 1), 10) || 1, 1)
+  const pageSize = [50, 100].includes(Number(payload?.pageSize)) ? Number(payload.pageSize) : 50
+  const runtime = getArcaRuntimeConfig('produccion')
+  const sql = new PythonOdbcSqlServer({ database: runtime.sql.database })
+  assertRuntimeDatabase({ runtime, sqlSummary: sql.getConnectionSummary() })
+  const typeList = filter.types.map(value => `'${value}'`).join(',')
+  const prefixList = filter.prefixes.join(',')
+  const clauses = [
+    `LTRIM(RTRIM(v.tipo_comprobante)) IN (${typeList})`,
+    `v.prefijo IN (${prefixList})`,
+    `NULLIF(LTRIM(RTRIM(v.cae)), '') IS NOT NULL`,
+    `COALESCE(LTRIM(RTRIM(v.Mcampo_control)), '') <> 'N'`,
+    filter.from !== null ? `v.numero >= ${filter.from}` : '',
+    filter.to !== null ? `v.numero <= ${filter.to}` : '',
+    filter.clients.length ? `v.cod_cliente IN (${filter.clients.join(',')})` : '',
+    filter.fechaDesde ? `CONVERT(date, v.fecha_operacion) >= '${filter.fechaDesde}'` : '',
+    filter.fechaHasta ? `CONVERT(date, v.fecha_operacion) <= '${filter.fechaHasta}'` : ''
+  ].filter(Boolean).join('\n  AND ')
+  const total = Number(sql.queryJson(`
+SET NOCOUNT ON;
+SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
+SELECT COUNT_BIG(*) AS total
+FROM dbo.Ventas AS v
+WHERE ${clauses}
+FOR JSON PATH, WITHOUT_ARRAY_WRAPPER, INCLUDE_NULL_VALUES;
+`)?.total || 0)
+  const offset = (page - 1) * pageSize
+  const bills = sql.queryJson(`
+SET NOCOUNT ON;
+SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
+SELECT
+  LTRIM(RTRIM(v.tipo_comprobante)) AS tipo,
+  CAST(v.prefijo AS int) AS prefijo,
+  CAST(v.numero AS int) AS numero,
+  CAST(v.cod_cliente AS int) AS cod_cliente,
+  CAST(v.nro_lugar_entrega AS int) AS nro_lugar_entrega,
+  NULLIF(LTRIM(RTRIM(c.razon_social)), '') AS razon_social,
+  NULLIF(LTRIM(RTRIM(le.email)), '') AS email_lugar_entrega,
+  CONVERT(varchar(10), v.fecha_operacion, 23) AS fecha_operacion,
+  CAST(COALESCE(SUM(vi.importe), 0) AS decimal(18, 2)) AS total,
+  NULLIF(LTRIM(RTRIM(v.cae)), '') AS cae
+FROM dbo.Ventas AS v
+LEFT JOIN dbo.VentasItems AS vi
+  ON vi.tipo_comprobante = v.tipo_comprobante AND vi.prefijo = v.prefijo AND vi.numero = v.numero
+LEFT JOIN dbo.Cliente AS c ON c.cod_cliente = v.cod_cliente
+LEFT JOIN dbo.LugarEntrega AS le ON le.cod_cliente = v.cod_cliente AND le.nro_lugar_entrega = v.nro_lugar_entrega
+WHERE ${clauses}
+GROUP BY v.tipo_comprobante, v.prefijo, v.numero, v.cod_cliente, v.nro_lugar_entrega, c.razon_social, le.email, v.fecha_operacion, v.cae
+ORDER BY v.fecha_operacion DESC, v.prefijo DESC, v.tipo_comprobante, v.numero DESC
+OFFSET ${offset} ROWS FETCH NEXT ${pageSize} ROWS ONLY
+FOR JSON PATH, INCLUDE_NULL_VALUES;
+`) || []
+  const latestEvents = new Map()
+  for (const entry of listEmailEvents()) {
+    const key = invoiceEmailKey(entry)
+    if (!latestEvents.has(key)) latestEvents.set(key, entry)
+  }
+  const entries = bills.map(bill => {
+    const event = latestEvents.get(invoiceEmailKey(bill))
+    return {
+      ...bill,
+      id: event?.id || `sin-envio:${invoiceEmailKey(bill)}`,
+      logId: event?.id || null,
+      operation: event?.operation || null,
+      occurredAt: event?.occurredAt || null,
+      environment: event?.environment || 'produccion',
+      representada: event?.representada || String(process.env.ARCA_REPRESENTADA_CUIT || '20220334857'),
+      cbteTipo: event?.cbteTipo || (bill.tipo === 'FA' ? 1 : 6),
+      destinatario: event?.destinatario || bill.email_lugar_entrega || null,
+      estado: event?.estado || 'not_sent',
+      error: event?.error || null,
+      pdfUrl: event?.pdfUrl || null
+    }
+  })
+  return { entries, total, page, pageSize, totalPages: Math.max(Math.ceil(total / pageSize), 1) }
+}
+
+const listEmailBillCandidates = payload => {
+  const filter = normalizeEmailBillFilter(payload)
+  const runtime = getArcaRuntimeConfig('produccion')
+  const sql = new PythonOdbcSqlServer({ database: runtime.sql.database })
+  assertRuntimeDatabase({ runtime, sqlSummary: sql.getConnectionSummary() })
+  const typeList = filter.types.map(value => `'${value}'`).join(',')
+  const prefixList = filter.prefixes.join(',')
+  const range = [filter.from !== null ? `AND v.numero >= ${filter.from}` : '', filter.to !== null ? `AND v.numero <= ${filter.to}` : ''].filter(Boolean).join('\n')
+  const clientClause = filter.clients.length ? `AND v.cod_cliente IN (${filter.clients.join(',')})` : ''
+  return sql.queryJson(`
+SET NOCOUNT ON;
+SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
+SELECT TOP (1000)
+  LTRIM(RTRIM(v.tipo_comprobante)) AS tipo,
+  CAST(v.prefijo AS int) AS prefijo,
+  CAST(v.numero AS int) AS numero,
+  CAST(v.cod_cliente AS int) AS cod_cliente,
+  CAST(v.nro_lugar_entrega AS int) AS nro_lugar_entrega,
+  NULLIF(LTRIM(RTRIM(c.razon_social)), '') AS razon_social,
+  NULLIF(LTRIM(RTRIM(le.email)), '') AS email_lugar_entrega,
+  CONVERT(varchar(10), v.fecha_operacion, 23) AS fecha_operacion,
+  CAST(COALESCE(SUM(vi.importe), 0) AS decimal(18, 2)) AS total,
+  NULLIF(LTRIM(RTRIM(v.cae)), '') AS cae
+FROM dbo.Ventas AS v
+LEFT JOIN dbo.VentasItems AS vi
+  ON vi.tipo_comprobante = v.tipo_comprobante AND vi.prefijo = v.prefijo AND vi.numero = v.numero
+LEFT JOIN dbo.Cliente AS c ON c.cod_cliente = v.cod_cliente
+LEFT JOIN dbo.LugarEntrega AS le ON le.cod_cliente = v.cod_cliente AND le.nro_lugar_entrega = v.nro_lugar_entrega
+WHERE LTRIM(RTRIM(v.tipo_comprobante)) IN (${typeList})
+  AND v.prefijo IN (${prefixList})
+  AND NULLIF(LTRIM(RTRIM(v.cae)), '') IS NOT NULL
+  ${range}
+  ${clientClause}
+GROUP BY v.tipo_comprobante, v.prefijo, v.numero, v.cod_cliente, v.nro_lugar_entrega, c.razon_social, le.email, v.fecha_operacion, v.cae
+ORDER BY v.prefijo, v.tipo_comprobante, v.numero DESC
+FOR JSON PATH, INCLUDE_NULL_VALUES;
+`) || []
+}
+
+const getEmailBillDetail = entry => {
+  const tipo = String(entry?.tipo || '').trim().toUpperCase()
+  const prefijo = Number(entry?.prefijo)
+  const numero = Number(entry?.numero)
+  if (!['FA', 'FB', 'NA', 'NB'].includes(tipo) || ![7, 8].includes(prefijo) || !Number.isInteger(numero) || numero <= 0) return null
+  const runtime = getArcaRuntimeConfig('produccion')
+  const sql = new PythonOdbcSqlServer({ database: runtime.sql.database })
+  assertRuntimeDatabase({ runtime, sqlSummary: sql.getConnectionSummary() })
+  return sql.queryJson(`
+SET NOCOUNT ON;
+SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
+SELECT TOP (1)
+  CAST(v.cod_cliente AS int) AS cod_cliente, CAST(v.nro_lugar_entrega AS int) AS nro_lugar_entrega,
+  NULLIF(LTRIM(RTRIM(c.razon_social)), '') AS razon_social,
+  CONVERT(varchar(10), v.fecha_operacion, 23) AS fecha_operacion,
+  NULLIF(LTRIM(RTRIM(v.cae)), '') AS cae,
+  CAST(COALESCE(SUM(vi.importe), 0) AS decimal(18, 2)) AS total
+FROM dbo.Ventas AS v
+LEFT JOIN dbo.VentasItems AS vi ON vi.tipo_comprobante = v.tipo_comprobante AND vi.prefijo = v.prefijo AND vi.numero = v.numero
+LEFT JOIN dbo.Cliente AS c ON c.cod_cliente = v.cod_cliente
+WHERE LTRIM(RTRIM(v.tipo_comprobante)) = '${tipo}' AND v.prefijo = ${prefijo} AND v.numero = ${numero}
+GROUP BY v.cod_cliente, v.nro_lugar_entrega, c.razon_social, v.fecha_operacion, v.cae
+FOR JSON PATH, WITHOUT_ARRAY_WRAPPER, INCLUDE_NULL_VALUES;
+`) || null
+}
 
 const buildCuentaCorrienteRuntime = payload => {
   const runtime = getArcaRuntimeConfig(payload?.environment || 'produccion')
@@ -1051,9 +1298,28 @@ const buildCuentaCorrientePayload = payload => ({
   selectedCandidates: Array.isArray(payload?.selectedCandidates)
     ? payload.selectedCandidates.map(candidate => ({
         codCliente: Number(candidate?.codCliente),
-        nroLugarEntrega: Number(candidate?.nroLugarEntrega)
+        nroLugarEntrega: Number(candidate?.nroLugarEntrega),
+        difConsumo: candidate?.difConsumo === undefined || candidate?.difConsumo === ''
+          ? 0
+          : Number(candidate.difConsumo)
       }))
     : []
+})
+
+const buildFacultadBillingRuntime = payload => {
+  const runtime = getArcaRuntimeConfig(payload?.environment || 'produccion')
+  const sql = runtime.sqlMode === 'python-odbc'
+    ? new PythonOdbcSqlServer({ database: runtime.sql.database })
+    : new LocalSqlServer()
+
+  assertRuntimeDatabase({ runtime, sqlSummary: sql.getConnectionSummary() })
+  return { runtime, sql, service: new FacultadBillingService(sql) }
+}
+
+const buildFacultadBillingPayload = payload => ({
+  periodo: normalizeCuentaCorrientePeriod(payload?.periodo),
+  precio20: payload?.precio20,
+  topeFactura: payload?.topeFactura
 })
 
 const buildMovimientosRuntime = payload => {
@@ -1082,6 +1348,11 @@ const buildClientOnboardingRuntime = () => {
 const movimientosHandler = (channel, action) => {
   ipcMain.handle(channel, async (_event, payload) => {
     try {
+      if (action === 'previewDeleteMovement' || action === 'deleteMovement') {
+        const response = await runMovementDeletion(action, payload || {})
+        if (response.error) throw new Error(response.details || 'No se pudo completar la eliminacion.')
+        return response
+      }
       const { runtime, sql, service } = buildMovimientosRuntime(payload)
       const result = await service[action](payload || {})
       return {
@@ -1201,6 +1472,70 @@ ipcMain.handle('abonos:preview', async (_event, payload) => {
   try {
     const { runtime, sql, service } = buildAbonosRuntime(payload)
     const request = buildAbonosPayload(payload)
+    const preflight = service.buildPendingFiscalPreflight().buildPreview({
+      targetDate: request.fechaHomologacion || request.desde
+    })
+
+    if (request.allowExtensions) {
+      const batch = service.buildBatchPreview(request)
+      const candidatos = [
+        ...batch.previews.map(preview => {
+          const action = preview.billingAction
+          const existing = preview.existingAbonoToUpdate
+          const motivo = action === 'actualizar_f4'
+            ? `Se actualizara FC/4-${existing.numero} con los dispensers activos.`
+            : action === 'ampliar_f7'
+              ? `Se creara un abono F/7 adicional solo por ${preview.abono.items.reduce((sum, item) => sum + Number(item.cantidad || 0), 0)} dispenser(es) nuevo(s).`
+              : null
+          return {
+            cliente: preview.selectedCandidate.cod_cliente,
+            punto: preview.selectedCandidate.nro_lugar_entrega,
+            razon_social: preview.selectedCandidate.razon_social,
+            tipo: preview.abono.tipoComprobante,
+            prefijo: preview.abono.fiscalClassification.prefijo,
+            destino: preview.abono.fiscalClassification.destination,
+            total: preview.totals.legacyGrossTotal,
+            dispensers: preview.abono.items.reduce((sum, item) => sum + Number(item.cantidad || 0), 0),
+            items: preview.abono.items.length,
+            periodo: preview.abono.periodoServicio.yyyymm,
+            fecha_vencimiento: preview.abono.fechaVencimiento,
+            estado: 'listo',
+            motivo,
+            warnings: motivo ? [motivo] : []
+          }
+        }),
+        ...batch.discarded.map(discard => ({
+          cliente: discard.cod_cliente,
+          punto: discard.nro_lugar_entrega,
+          razon_social: discard.razon_social,
+          tipo: 'REVISAR',
+          prefijo: 0,
+          destino: 'revisar',
+          total: 0,
+          dispensers: discard.valid_dispenser_count || 0,
+          items: 0,
+          periodo: request.desde.slice(0, 7).replace('-', ''),
+          estado: 'descartado',
+          motivo: (discard.reasons || []).join('; ') || 'No se pudo preparar el abono.',
+          warnings: discard.reasons || []
+        }))
+      ]
+
+      return {
+        modo: 'PREVIEW',
+        environment: runtime.environment,
+        escribe_db: false,
+        llama_arca: false,
+        confirmacion_requerida_para_generar:
+          runtime.environment === 'produccion' ? ABONOS_PRODUCTION_CONFIRMATION : 'CONFIRMAR_ABONOS_HOMOLOGACION',
+        db: sql.getConnectionSummary(),
+        preflight,
+        resumen: service.buildPreviewSummary(batch),
+        candidatos,
+        descartes: batch.discarded
+      }
+    }
+
     const rangePreview = service.repository.getRangePreview({
       desde: request.desde,
       hasta: request.hasta,
@@ -1208,9 +1543,6 @@ ipcMain.handle('abonos:preview', async (_event, payload) => {
       periodoDate: request.desde
     })
     const evaluatedCandidates = rangePreview.candidatos || []
-    const preflight = service.buildPendingFiscalPreflight().buildPreview({
-      targetDate: request.fechaHomologacion || request.desde
-    })
 
     return {
       modo: 'PREVIEW',
@@ -1277,6 +1609,123 @@ ipcMain.handle('abonos:generate', async (_event, payload) => {
   }
 })
 
+ipcMain.handle('emails:list_log', async () => {
+  try {
+    return { entries: listEmailEvents() }
+  } catch (error) {
+    return { error: 'email_log_failed', details: getUserFacingError(error, 'No se pudo leer el historial de emails.') }
+  }
+})
+
+ipcMain.handle('emails:list_register', async (_event, payload) => {
+  try {
+    return listEmailDeliveryRegister(payload)
+  } catch (error) {
+    return { error: 'email_register_failed', details: getUserFacingError(error, 'No se pudo consultar el registro de envios.') }
+  }
+})
+
+ipcMain.handle('emails:bill_detail', async (_event, payload) => {
+  try {
+    return { detail: getEmailBillDetail(payload) }
+  } catch (error) {
+    return { error: 'email_bill_detail_failed', details: getUserFacingError(error, 'No se pudo consultar el comprobante.') }
+  }
+})
+
+ipcMain.handle('emails:list_candidates', async (_event, payload) => {
+  try {
+    return { entries: listEmailBillCandidates(payload) }
+  } catch (error) {
+    return { error: 'email_candidates_failed', details: getUserFacingError(error, 'No se pudieron buscar los comprobantes.') }
+  }
+})
+
+ipcMain.handle('emails:resend', async (_event, payload) => {
+  try {
+    const documents = Array.isArray(payload?.documents) ? payload.documents.slice(0, 200) : []
+    if (!documents.length) throw new Error('Seleccione al menos un comprobante.')
+    const overrideEmail = String(payload?.email || '').trim()
+    if (overrideEmail && !emailIsValid(overrideEmail)) throw new Error('El email de destino no es valido.')
+    const representada = String(payload?.representada || process.env.ARCA_REPRESENTADA_CUIT || '20220334857').replace(/\D/g, '')
+    const results = []
+    for (const document of documents) {
+      const tipo = String(document?.tipo || '').trim().toUpperCase()
+      const cbteTipo = Number(document?.cbteTipo || (tipo === 'FA' ? 1 : tipo === 'FB' ? 6 : tipo === 'NA' ? 3 : tipo === 'NB' ? 8 : 0))
+      const prefijo = Number(document?.prefijo)
+      const numero = Number(document?.numero)
+      const recipient = overrideEmail || String(document?.email || document?.destinatario || '').trim()
+      if (![1, 3, 6, 8].includes(cbteTipo) || ![7, 8].includes(prefijo) || !Number.isInteger(numero) || numero <= 0) {
+        results.push({ tipo, prefijo, numero, ok: false, error: 'Comprobante invalido.' })
+        continue
+      }
+      if (!emailIsValid(recipient)) {
+        results.push({ tipo, prefijo, numero, ok: false, error: 'No tiene un email de destino valido.' })
+        continue
+      }
+      try {
+        const result = await sendInvoiceEmail({
+          payload: { environment: 'produccion', representada, ptoVta: prefijo, cbteTipo, cbteNro: numero, email: recipient }
+        })
+        results.push({ tipo, prefijo, numero, email: recipient, ok: result.ok, status: result.response?.email?.status || null, error: result.ok ? null : result.response?.error || `HTTP ${result.statusCode}` })
+      } catch (error) {
+        results.push({ tipo, prefijo, numero, email: recipient, ok: false, error: getUserFacingError(error, 'No se pudo reenviar.') })
+      }
+    }
+    return { results }
+  } catch (error) {
+    return { error: 'email_resend_failed', details: getUserFacingError(error, 'No se pudieron reenviar los comprobantes.') }
+  }
+})
+
+ipcMain.handle('emails:refresh_status', async (_event, payload) => {
+  try {
+    const ids = new Set((Array.isArray(payload?.ids) ? payload.ids : []).map(value => String(value)))
+    const entries = listEmailEvents().filter(entry => ids.has(String(entry.id))).slice(0, 100)
+    const results = []
+    for (const entry of entries) {
+      try {
+        const result = await getInvoiceEmailStatus({
+          payload: { environment: entry.environment || 'produccion', representada: entry.representada, ptoVta: entry.prefijo, cbteTipo: entry.cbteTipo, cbteNro: entry.numero }
+        })
+        const email = result.response?.email || {}
+        const updated = updateEmailEvent(entry.id, {
+          estado: email.status || (result.ok ? entry.estado : 'failed'),
+          destinatario: email.to || entry.destinatario,
+          error: email.error || (result.ok ? null : `HTTP ${result.statusCode}`),
+          pdfUrl: result.response?.pdfUrl || result.response?.pdf_url || entry.pdfUrl
+        })
+        results.push({ id: entry.id, ok: result.ok, entry: updated })
+      } catch (error) {
+        results.push({ id: entry.id, ok: false, error: getUserFacingError(error, 'No se pudo actualizar.') })
+      }
+    }
+    return { results }
+  } catch (error) {
+    return { error: 'email_refresh_failed', details: getUserFacingError(error, 'No se pudieron actualizar los estados.') }
+  }
+})
+
+ipcMain.handle('emails:open_pdf', async (_event, payload) => {
+  try {
+    const entry = payload?.entry || payload
+    let url = String(entry?.pdfUrl || '').trim()
+    if (!url) {
+      const result = await getInvoicePdfUrl({
+        payload: { environment: entry.environment || 'produccion', representada: entry.representada, ptoVta: entry.prefijo, cbteTipo: entry.cbteTipo, cbteNro: entry.numero }
+      })
+      if (!result.ok || !result.url) throw new Error('ARCA no devolvio una URL de PDF para este comprobante.')
+      url = result.url
+      if (entry.id) updateEmailEvent(entry.id, { pdfUrl: url })
+    }
+    if (!/^https:\/\//i.test(url)) throw new Error('La URL de PDF recibida no es segura.')
+    await shell.openExternal(url)
+    return { ok: true, url }
+  } catch (error) {
+    return { error: 'email_pdf_failed', details: getUserFacingError(error, 'No se pudo abrir el PDF.') }
+  }
+})
+
 ipcMain.handle('cc:preview', async (_event, payload) => {
   try {
     const { runtime, sql, service } = buildCuentaCorrienteRuntime(payload)
@@ -1293,6 +1742,29 @@ ipcMain.handle('cc:preview', async (_event, payload) => {
     return {
       error: 'cc_preview_failed',
       details: getUserFacingError(error, 'No se pudo generar el preview de cuentas corrientes.')
+    }
+  }
+})
+
+ipcMain.handle('facultad:billing_preview', async (_event, payload) => {
+  try {
+    if (payload?.environment !== 'produccion') {
+      return { error: 'invalid_environment', details: 'Facultad solo puede consultar NAVIERA produccion.' }
+    }
+    const { runtime, sql, service } = buildFacultadBillingRuntime(payload)
+    const result = service.buildPreview(buildFacultadBillingPayload(payload))
+    return {
+      environment: runtime.environment,
+      db: sql.getConnectionSummary(),
+      escribe_db: false,
+      llama_arca: false,
+      ...result
+    }
+  } catch (error) {
+    console.error('Failed Facultad billing preview:', error)
+    return {
+      error: 'facultad_billing_preview_failed',
+      details: getUserFacingError(error, 'No se pudo preparar el preview de Facultad.')
     }
   }
 })
@@ -1374,6 +1846,62 @@ ipcMain.handle('clientes:onboarding_create_route', async (_event, payload) => {
     return buildClientOnboardingRuntime().createRouteAssignment(payload)
   } catch (error) {
     return { error: 'client_onboarding_create_route_failed', details: getUserFacingError(error, 'No se pudo asignar la ruta.') }
+  }
+})
+
+ipcMain.handle('clientes:onboarding_manage_context', async (_event, payload) => {
+  try {
+    return buildClientOnboardingRuntime().getManagementContext(payload)
+  } catch (error) {
+    return { error: 'client_onboarding_manage_context_failed', details: getUserFacingError(error, 'No se pudo cargar el cliente.') }
+  }
+})
+
+ipcMain.handle('clientes:onboarding_update_client', async (_event, payload) => {
+  try {
+    return buildClientOnboardingRuntime().updateManagedClient(payload)
+  } catch (error) {
+    return { error: 'client_onboarding_update_client_failed', details: getUserFacingError(error, 'No se pudo actualizar el cliente.') }
+  }
+})
+
+ipcMain.handle('clientes:onboarding_update_delivery', async (_event, payload) => {
+  try {
+    return buildClientOnboardingRuntime().updateManagedDelivery(payload)
+  } catch (error) {
+    return { error: 'client_onboarding_update_delivery_failed', details: getUserFacingError(error, 'No se pudo actualizar el punto de entrega.') }
+  }
+})
+
+ipcMain.handle('clientes:onboarding_update_dispenser', async (_event, payload) => {
+  try {
+    return buildClientOnboardingRuntime().updateManagedDispenser(payload)
+  } catch (error) {
+    return { error: 'client_onboarding_update_dispenser_failed', details: getUserFacingError(error, 'No se pudo actualizar el dispenser.') }
+  }
+})
+
+ipcMain.handle('clientes:onboarding_update_route', async (_event, payload) => {
+  try {
+    return buildClientOnboardingRuntime().updateManagedRoute(payload)
+  } catch (error) {
+    return { error: 'client_onboarding_update_route_failed', details: getUserFacingError(error, 'No se pudo actualizar la ruta.') }
+  }
+})
+
+ipcMain.handle('clientes:onboarding_preview_baja', async (_event, payload) => {
+  try {
+    return buildClientOnboardingRuntime().previewOffboarding(payload)
+  } catch (error) {
+    return { error: 'client_onboarding_preview_baja_failed', details: getUserFacingError(error, 'No se pudo preparar la baja.') }
+  }
+})
+
+ipcMain.handle('clientes:onboarding_execute_baja', async (_event, payload) => {
+  try {
+    return buildClientOnboardingRuntime().executeOffboarding(payload)
+  } catch (error) {
+    return { error: 'client_onboarding_execute_baja_failed', details: getUserFacingError(error, 'No se pudo registrar la baja.') }
   }
 })
 
@@ -1522,6 +2050,13 @@ const buildFacultadFacturasHtmlForRange = async payload => {
   return { html: buildFacultadFacturasHtml({ invoices }), rows: invoices }
 }
 
+const fetchFacultadLedgerFacturas = () => {
+  const runtime = getArcaRuntimeConfig('produccion')
+  const sql = new PythonOdbcSqlServer({ database: runtime.sql.database })
+  assertRuntimeDatabase({ runtime, sqlSummary: sql.getConnectionSummary() })
+  return new FacultadPdfService(sql).listLedgerInvoices()
+}
+
 ipcMain.handle('facultad:list_facturas', async (_event, payload) => {
   try {
     return await fetchFacultadFacturas(payload)
@@ -1531,6 +2066,29 @@ ipcMain.handle('facultad:list_facturas', async (_event, payload) => {
       error: 'fetch_failed',
       details: error instanceof Error ? error.message : 'No se pudieron consultar las facturas.'
     }
+  }
+})
+
+ipcMain.handle('facultad:list_ledger_facturas', async () => {
+  try {
+    return { rows: fetchFacultadLedgerFacturas() }
+  } catch (error) {
+    console.error('Failed to fetch Facultad ledger facturas:', error)
+    return { error: 'fetch_failed', details: getUserFacingError(error, 'No se pudieron consultar las facturas del CSV.') }
+  }
+})
+
+ipcMain.handle('pdf:preview_facultad_ledger_facturas', async () => {
+  try {
+    const rows = fetchFacultadLedgerFacturas()
+    if (!rows.length) return { error: 'not_found', details: 'No hay facturas autorizadas en el CSV.' }
+    const buffer = await printFacultadHtmlToPdfBuffer(
+      buildFacultadFacturasHtml({ invoices: rows, includeIndex: true })
+    )
+    return { base64: buffer.toString('base64'), rows }
+  } catch (error) {
+    console.error('Failed to generate Facultad ledger PDF preview:', error)
+    return { error: 'pdf_generation_failed', details: getUserFacingError(error, 'No se pudieron generar los PDFs de Facultad.') }
   }
 })
 
@@ -1642,10 +2200,17 @@ ipcMain.handle('pdf:save_facultad_facturas_to_directory', async (_event, payload
       filePaths.push(filePath)
     }
 
+    const indexBuffer = await printFacultadHtmlToPdfBuffer(
+      buildFacultadFacturasHtml({ invoices, includeIndex: true, includeInvoices: false })
+    )
+    const indexFilePath = path.join(directoryPath, 'LISTADO_FACTURAS_FACULTAD.pdf')
+    await fs.promises.writeFile(indexFilePath, indexBuffer)
+
     return {
       status: 'ok',
       saved: filePaths.length,
-      filePaths
+      filePaths,
+      indexFilePath
     }
   } catch (error) {
     console.error('Failed to save Facultad PDFs:', error)
@@ -2104,7 +2669,35 @@ registerPythonHandler('python:list_transfer_ventas', 'list_transfer_ventas', {
     }
     return undefined
   },
-  mapPayload: payload => [payload.codCliente, payload.nroLugarEntrega, payload.cvuCbu || '']
+  mapPayload: payload => [
+    payload.codCliente,
+    payload.nroLugarEntrega,
+    payload.cvuCbu || '',
+    Boolean(payload.includeAll)
+  ]
+})
+
+registerPythonHandler('python:find_cobro_venta', 'find_cobro_venta', {
+  validate: payload => {
+    if (!payload?.tipoComprobante || payload.prefijo === undefined || payload.numero === undefined) {
+      return {
+        error: 'invalid_params',
+        details: 'tipoComprobante, prefijo and numero are required'
+      }
+    }
+    return undefined
+  },
+  mapPayload: payload => [payload.tipoComprobante, payload.prefijo, payload.numero]
+})
+
+registerPythonHandler('python:search_cobro_ventas', 'search_cobro_ventas', {
+  validate: payload => {
+    if (!payload?.query || String(payload.query).trim().length < 2) {
+      return { error: 'invalid_params', details: 'query must contain at least 2 characters' }
+    }
+    return undefined
+  },
+  mapPayload: payload => [payload.query]
 })
 
 registerPythonHandler('python:check_cobro_comprobante', 'check_cobro_comprobante', {
@@ -2139,9 +2732,37 @@ registerPythonHandler('python:apply_transfer_payment', 'apply_transfer_payment',
     payload.receiptComprobante,
     payload.receiptClient,
     payload.transferAmount,
+    payload.retenciones ?? 0,
     payload.selectedVentas,
     payload.transferId,
-    payload.receiptAssignments || []
+    payload.receiptAssignments || [],
+    payload.receiptDate || ''
+  ]
+})
+
+registerPythonHandler('python:create_retention_cobro', 'create_retention_cobro', {
+  validate: payload => {
+    if (
+      !payload?.receiptComprobante ||
+      !payload?.receiptClient ||
+      payload.amount === undefined ||
+      !Array.isArray(payload.selectedVentas) ||
+      payload.selectedVentas.length === 0
+    ) {
+      return {
+        error: 'invalid_params',
+        details: 'receiptComprobante, receiptClient, amount and selectedVentas are required'
+      }
+    }
+    return undefined
+  },
+  mapPayload: payload => [
+    payload.receiptComprobante,
+    payload.receiptClient,
+    payload.amount,
+    payload.retenciones ?? 0,
+    payload.selectedVentas,
+    payload.receiptDate || ''
   ]
 })
 
@@ -2158,7 +2779,57 @@ registerPythonHandler('python:assign_transferencia_account', 'assign_transferenc
   mapPayload: payload => [payload.cvuCbu, payload.codCliente, payload.nroLugarEntrega]
 })
 
+const SPECIAL_FACULTAD_PDF_FLAG = '--generate-facultad-special-pdfs'
+
+const getSpecialFacultadPdfOutputDirectory = () => {
+  const flagIndex = process.argv.indexOf(SPECIAL_FACULTAD_PDF_FLAG)
+  const requestedDirectory = process.argv[flagIndex + 1]
+  if (requestedDirectory && !requestedDirectory.startsWith('--')) {
+    return path.resolve(requestedDirectory)
+  }
+  return path.resolve(__dirname, 'outputs', 'facultad-especial-2026-10-15')
+}
+
+const generateSpecialFacultadPdfs = async () => {
+  const invoices = fetchFacultadLedgerFacturas()
+  if (!invoices.length) {
+    throw new Error('No hay facturas autorizadas en el registro especial de Facultad.')
+  }
+
+  const outputDirectory = getSpecialFacultadPdfOutputDirectory()
+  await fs.promises.mkdir(outputDirectory, { recursive: true })
+  const filePaths = []
+
+  for (const invoice of invoices) {
+    const buffer = await printFacultadHtmlToPdfBuffer(buildFacultadFacturasHtml({ invoices: [invoice] }))
+    const fileName = `${sanitizePdfBaseName(formatFacultadInvoiceFileBaseName(invoice))}.pdf`
+    const filePath = path.join(outputDirectory, fileName)
+    await fs.promises.writeFile(filePath, buffer)
+    filePaths.push(filePath)
+  }
+
+  const indexBuffer = await printFacultadHtmlToPdfBuffer(
+    buildFacultadFacturasHtml({ invoices, includeIndex: true, includeInvoices: false })
+  )
+  const indexFilePath = path.join(outputDirectory, 'LISTADO_FACTURAS_FACULTAD.pdf')
+  await fs.promises.writeFile(indexFilePath, indexBuffer)
+
+  return { outputDirectory, filePaths, indexFilePath }
+}
+
 app.whenReady().then(async () => {
+  if (process.argv.includes(SPECIAL_FACULTAD_PDF_FLAG)) {
+    try {
+      console.log(JSON.stringify(await generateSpecialFacultadPdfs(), null, 2))
+    } catch (error) {
+      console.error(error instanceof Error ? error.stack : String(error))
+      process.exitCode = 1
+    } finally {
+      app.quit()
+    }
+    return
+  }
+
   try {
     getPythonBridge()
   } catch (error) {
@@ -2169,6 +2840,10 @@ app.whenReady().then(async () => {
 })
 
 app.on('window-all-closed', () => {
+  if (process.argv.includes(SPECIAL_FACULTAD_PDF_FLAG)) {
+    return
+  }
+
   if (process.platform !== 'darwin') {
     pythonBridge?.dispose()
     app.quit()

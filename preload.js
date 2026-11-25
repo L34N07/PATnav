@@ -12,6 +12,13 @@ const electronAPI = Object.freeze({
   clientOnboardingReferenceRoutes: payload => ipcRenderer.invoke('clientes:onboarding_reference_routes', payload),
   clientOnboardingPreviewRoute: payload => ipcRenderer.invoke('clientes:onboarding_preview_route', payload),
   createOnboardingRoute: payload => ipcRenderer.invoke('clientes:onboarding_create_route', payload),
+  clientOnboardingManageContext: payload => ipcRenderer.invoke('clientes:onboarding_manage_context', payload),
+  updateOnboardingClient: payload => ipcRenderer.invoke('clientes:onboarding_update_client', payload),
+  updateOnboardingDelivery: payload => ipcRenderer.invoke('clientes:onboarding_update_delivery', payload),
+  updateOnboardingDispenser: payload => ipcRenderer.invoke('clientes:onboarding_update_dispenser', payload),
+  updateOnboardingRoute: payload => ipcRenderer.invoke('clientes:onboarding_update_route', payload),
+  previewOnboardingBaja: payload => ipcRenderer.invoke('clientes:onboarding_preview_baja', payload),
+  executeOnboardingBaja: payload => ipcRenderer.invoke('clientes:onboarding_execute_baja', payload),
   getAppUser: username => ipcRenderer.invoke('python:get_app_user', { username }),
   getAppUsers: userType => ipcRenderer.invoke('python:get_app_users', { userType }),
   traerIncongruencias: () => ipcRenderer.invoke('python:traer_incongruencias'),
@@ -37,8 +44,11 @@ const electronAPI = Object.freeze({
   traer_hoja_de_ruta: () => ipcRenderer.invoke('python:traer_hoja_de_ruta'),
   previewHojaDeRutaPdf: payload => ipcRenderer.invoke('pdf:preview_hoja_de_ruta', payload),
   listFacultadFacturas: payload => ipcRenderer.invoke('facultad:list_facturas', payload),
+  listFacultadLedgerFacturas: () => ipcRenderer.invoke('facultad:list_ledger_facturas'),
   previewFacultadFacturasPdf: payload =>
     ipcRenderer.invoke('pdf:preview_facultad_facturas', payload),
+  previewFacultadLedgerFacturasPdf: () =>
+    ipcRenderer.invoke('pdf:preview_facultad_ledger_facturas'),
   printHojaDeRutaPdf: payload => ipcRenderer.invoke('pdf:print_hoja_de_ruta', payload),
   selectDirectory: () => ipcRenderer.invoke('dialog:select_directory'),
   saveFacultadFacturasPdfs: payload =>
@@ -67,16 +77,28 @@ const electronAPI = Object.freeze({
     ipcRenderer.invoke('python:list_transfer_address_candidates'),
   listTransferVentas: payload =>
     ipcRenderer.invoke('python:list_transfer_ventas', payload),
+  findCobroVenta: payload => ipcRenderer.invoke('python:find_cobro_venta', payload),
+  searchCobroVentas: payload => ipcRenderer.invoke('python:search_cobro_ventas', payload),
   checkCobroComprobante: payload =>
     ipcRenderer.invoke('python:check_cobro_comprobante', payload),
   applyTransferPayment: payload =>
     ipcRenderer.invoke('python:apply_transfer_payment', payload),
+  createRetentionCobro: payload =>
+    ipcRenderer.invoke('python:create_retention_cobro', payload),
   assignTransferenciaAccount: payload =>
     ipcRenderer.invoke('python:assign_transferencia_account', payload),
   previewAbonos: payload => ipcRenderer.invoke('abonos:preview', payload),
   generateAbonos: payload => ipcRenderer.invoke('abonos:generate', payload),
+  emailInvoiceLog: () => ipcRenderer.invoke('emails:list_log'),
+  emailInvoiceRegister: payload => ipcRenderer.invoke('emails:list_register', payload),
+  emailInvoiceBillDetail: payload => ipcRenderer.invoke('emails:bill_detail', payload),
+  emailInvoiceCandidates: payload => ipcRenderer.invoke('emails:list_candidates', payload),
+  resendInvoiceEmails: payload => ipcRenderer.invoke('emails:resend', payload),
+  refreshInvoiceEmailStatus: payload => ipcRenderer.invoke('emails:refresh_status', payload),
+  openInvoiceEmailPdf: payload => ipcRenderer.invoke('emails:open_pdf', payload),
   previewCuentaCorriente: payload => ipcRenderer.invoke('cc:preview', payload),
   generateCuentaCorriente: payload => ipcRenderer.invoke('cc:generate', payload),
+  previewFacultadBilling: payload => ipcRenderer.invoke('facultad:billing_preview', payload),
   movimientosInitialData: payload => ipcRenderer.invoke('movimientos:initial_data', payload),
   movimientosSearchLocations: payload => ipcRenderer.invoke('movimientos:search_locations', payload),
   movimientosAccountState: payload => ipcRenderer.invoke('movimientos:account_state', payload),

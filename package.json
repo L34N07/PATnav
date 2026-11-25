@@ -27,6 +27,7 @@
     "arca:dry-run": "node scripts/test-arca-invoice.js",
     "arca:abono-test": "node scripts/test-arca-abono.js",
     "arca:abonos": "node scripts/generate-arca-abonos.js",
+    "pdf:facultad-special": "env -u ELECTRON_RUN_AS_NODE electron . --generate-facultad-special-pdfs",
     "arca:nc-ctacte-agosto": "node scripts/arca/convert-august-ctacte-to-credit-notes.js",
     "test:ocr": "python -m unittest discover -s tests -p \"test_*.py\" -v",
     "build": "vite build",

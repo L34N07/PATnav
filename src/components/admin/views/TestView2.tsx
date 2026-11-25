@@ -592,7 +592,7 @@ const toLoanMovementRow = (
     itemLabel,
     cantidad,
     infoExtra,
-    nuevoStock: 0
+    nuevoStock: Number(row.ultimo_stock ?? 0)
   }
 }
 

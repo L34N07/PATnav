@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from "react"
 import type { DispensersPayload, MovimientosApiResult, MovimientosLocation } from "../../../global"
 import { useAutoDismissMessage } from "../../../hooks/useAutoDismissMessage"
 import StatusToasts from "../../StatusToasts"
+import SpanishDateInput from "../../SpanishDateInput"
 
 const MODES = [
   { key: "instalacion", label: "Instalacion" },
@@ -17,6 +18,11 @@ const SUCCESS_MESSAGE_DURATION_MS = 3000
 const ERROR_MESSAGE_DURATION_MS = 5000
 
 const toDisplay = (value: unknown) => String(value ?? "").trim()
+
+const todayIsoDate = () => {
+  const date = new Date()
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`
+}
 
 const locationTitle = (location: MovimientosLocation) =>
   toDisplay(location.razon_social || location.label)
@@ -44,7 +50,7 @@ export default function DispensersView() {
   const [codInstalado, setCodInstalado] = useState("")
   const [codRetirado, setCodRetirado] = useState("")
   const [codAbono, setCodAbono] = useState("")
-  const [ubicacion, setUbicacion] = useState("")
+  const [fechaInstalacion, setFechaInstalacion] = useState(todayIsoDate)
   const [instaladoInfo, setInstaladoInfo] = useState<RecordRow | null>(null)
   const [retiradoInfo, setRetiradoInfo] = useState<RecordRow | null>(null)
   const [preview, setPreview] = useState<RecordRow | null>(null)
@@ -65,8 +71,8 @@ export default function DispensersView() {
   )
 
   const operationKey = useMemo(
-    () => [mode, selectedIdentity?.codCliente || "", selectedIdentity?.nroLugarEntrega || "", codInstalado, codRetirado, codAbono, ubicacion].join("|"),
-    [codAbono, codInstalado, codRetirado, mode, selectedIdentity, ubicacion]
+    () => [mode, selectedIdentity?.codCliente || "", selectedIdentity?.nroLugarEntrega || "", codInstalado, codRetirado, codAbono, fechaInstalacion].join("|"),
+    [codAbono, codInstalado, codRetirado, fechaInstalacion, mode, selectedIdentity]
   )
   const previewIsCurrent = Boolean(preview && previewKey === operationKey)
 
@@ -139,7 +145,7 @@ export default function DispensersView() {
       codDispenserInstalado: codInstalado,
       codDispenserRetirado: mode === "retiro" ? codInstalado : codRetirado,
       codAbono,
-      ubicacion
+      fechaInstalacion
     }
   }
 
@@ -232,7 +238,7 @@ export default function DispensersView() {
     setCodInstalado("")
     setCodRetirado("")
     setCodAbono("")
-    setUbicacion("")
+    setFechaInstalacion(todayIsoDate())
     setInstaladoInfo(null)
     setRetiradoInfo(null)
   }
@@ -240,13 +246,13 @@ export default function DispensersView() {
   const requiresAbono = mode === "instalacion"
   const requiresInstalado = mode !== "retiro"
   const requiresRetirado = mode !== "instalacion"
-  const requiresUbicacion = mode !== "retiro"
+  const requiresFechaInstalacion = mode !== "retiro"
   const canVerify = Boolean(
     selectedIdentity &&
     (!requiresInstalado || codInstalado.trim()) &&
     (!requiresRetirado || (mode === "retiro" ? codInstalado.trim() : codRetirado.trim())) &&
     (!requiresAbono || codAbono) &&
-    (!requiresUbicacion || ubicacion.trim())
+    (!requiresFechaInstalacion || fechaInstalacion)
   ) && !isLoading
 
   return (
@@ -341,7 +347,12 @@ export default function DispensersView() {
                   </select>
                 </label>
               ) : null}
-              {mode !== "retiro" ? <MonthField value={ubicacion} onChange={setUbicacion} /> : null}
+              {mode !== "retiro" ? (
+                <label className="movimientos-field">
+                  <span>Fecha de instalacion</span>
+                  <SpanishDateInput value={fechaInstalacion} onChange={setFechaInstalacion} ariaLabel="Fecha de instalacion" />
+                </label>
+              ) : null}
             </div>
 
             <div className="dispensers-actions">
@@ -416,15 +427,6 @@ function DispenserCodeField({
           }
         }}
       />
-    </label>
-  )
-}
-
-function MonthField({ value, onChange }: { value: string; onChange: (value: string) => void }) {
-  return (
-    <label className="movimientos-field">
-      <span>Ubicacion</span>
-      <input type="month" value={value} onChange={event => onChange(event.target.value)} />
     </label>
   )
 }

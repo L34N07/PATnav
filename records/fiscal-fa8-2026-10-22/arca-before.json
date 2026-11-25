@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "statusCode": 200,
+  "statusMessage": "OK",
+  "request": {
+    "endpoint": "https://arca.api.com.ar/api/wsfe/ultimo-comprobante",
+    "environment": "produccion",
+    "representada": "20220334857",
+    "ptoVta": 8,
+    "cbteTipo": 1
+  },
+  "response": {
+    "ptoVta": 8,
+    "cbteNro": 14520,
+    "cbteTipo": 1
+  },
+  "ultimoComprobante": 14520,
+  "proximoComprobante": 14521
+}

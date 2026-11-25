@@ -1,0 +1,7 @@
+SIMULACION INTERNA - SIN VALIDEZ FISCAL
+Periodo: abril 2026
+Condicion de venta: Contado
+CAE simulado: 123456789
+No se consulto ARCA ni se modifico NAVIERA.
+Comprobantes generados: 13
+Total simulado: $ 2.460.000,00

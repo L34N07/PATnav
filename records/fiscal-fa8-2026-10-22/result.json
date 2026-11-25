@@ -1,0 +1,306 @@
+{
+  "date": "2026-10-22",
+  "range": null,
+  "results": [
+    {
+      "ok": true,
+      "original": {
+        "tipo": "FA",
+        "prefijo": 8,
+        "numero": 14521
+      },
+      "authorized": {
+        "tipo": "FA",
+        "prefijo": 8,
+        "numero": 14521
+      },
+      "cae": "86439017554218",
+      "caeFchVto": "2026-11-01",
+      "fechaOriginal": "2026-10-19",
+      "fechaUsada": "2026-10-22",
+      "fechaCorregida": true,
+      "motivoCorreccionFecha": "fecha_anterior",
+      "observaciones": [],
+      "errores": [],
+      "saved": {
+        "status": "ok",
+        "original_tipo": "FA",
+        "original_prefijo": 8,
+        "original_numero": 14521,
+        "authorized_tipo": "FA",
+        "authorized_prefijo": 8,
+        "authorized_numero": 14521,
+        "ventas": 1,
+        "ventas_items": 1,
+        "cobros_aplicados": 1,
+        "cobros_aplicados_recibo": 0,
+        "cobros": 0,
+        "movfisicos": 0,
+        "movfisicos_items": 0,
+        "movfisicos_equipos": 0
+      }
+    },
+    {
+      "ok": true,
+      "original": {
+        "tipo": "FA",
+        "prefijo": 8,
+        "numero": 14522
+      },
+      "authorized": {
+        "tipo": "FA",
+        "prefijo": 8,
+        "numero": 14522
+      },
+      "cae": "86439017559284",
+      "caeFchVto": "2026-11-01",
+      "fechaOriginal": "2026-10-19",
+      "fechaUsada": "2026-10-22",
+      "fechaCorregida": true,
+      "motivoCorreccionFecha": "fecha_anterior",
+      "observaciones": [],
+      "errores": [],
+      "saved": {
+        "status": "ok",
+        "original_tipo": "FA",
+        "original_prefijo": 8,
+        "original_numero": 14522,
+        "authorized_tipo": "FA",
+        "authorized_prefijo": 8,
+        "authorized_numero": 14522,
+        "ventas": 1,
+        "ventas_items": 1,
+        "cobros_aplicados": 1,
+        "cobros_aplicados_recibo": 0,
+        "cobros": 0,
+        "movfisicos": 0,
+        "movfisicos_items": 0,
+        "movfisicos_equipos": 0
+      }
+    },
+    {
+      "ok": true,
+      "original": {
+        "tipo": "FA",
+        "prefijo": 8,
+        "numero": 14523
+      },
+      "authorized": {
+        "tipo": "FA",
+        "prefijo": 8,
+        "numero": 14523
+      },
+      "cae": "86439017564245",
+      "caeFchVto": "2026-11-01",
+      "fechaOriginal": "2026-10-19",
+      "fechaUsada": "2026-10-22",
+      "fechaCorregida": true,
+      "motivoCorreccionFecha": "fecha_anterior",
+      "observaciones": [],
+      "errores": [],
+      "saved": {
+        "status": "ok",
+        "original_tipo": "FA",
+        "original_prefijo": 8,
+        "original_numero": 14523,
+        "authorized_tipo": "FA",
+        "authorized_prefijo": 8,
+        "authorized_numero": 14523,
+        "ventas": 1,
+        "ventas_items": 1,
+        "cobros_aplicados": 1,
+        "cobros_aplicados_recibo": 0,
+        "cobros": 0,
+        "movfisicos": 0,
+        "movfisicos_items": 0,
+        "movfisicos_equipos": 0
+      }
+    },
+    {
+      "ok": true,
+      "original": {
+        "tipo": "FA",
+        "prefijo": 8,
+        "numero": 14524
+      },
+      "authorized": {
+        "tipo": "FA",
+        "prefijo": 8,
+        "numero": 14524
+      },
+      "cae": "86439017568383",
+      "caeFchVto": "2026-11-01",
+      "fechaOriginal": "2026-10-19",
+      "fechaUsada": "2026-10-22",
+      "fechaCorregida": true,
+      "motivoCorreccionFecha": "fecha_anterior",
+      "observaciones": [],
+      "errores": [],
+      "saved": {
+        "status": "ok",
+        "original_tipo": "FA",
+        "original_prefijo": 8,
+        "original_numero": 14524,
+        "authorized_tipo": "FA",
+        "authorized_prefijo": 8,
+        "authorized_numero": 14524,
+        "ventas": 1,
+        "ventas_items": 1,
+        "cobros_aplicados": 1,
+        "cobros_aplicados_recibo": 0,
+        "cobros": 0,
+        "movfisicos": 0,
+        "movfisicos_items": 0,
+        "movfisicos_equipos": 0
+      }
+    },
+    {
+      "ok": true,
+      "original": {
+        "tipo": "FA",
+        "prefijo": 8,
+        "numero": 14520
+      },
+      "authorized": {
+        "tipo": "FA",
+        "prefijo": 8,
+        "numero": 14525
+      },
+      "cae": "86439017572474",
+      "caeFchVto": "2026-11-01",
+      "fechaOriginal": "2026-10-21",
+      "fechaUsada": "2026-10-22",
+      "fechaCorregida": true,
+      "motivoCorreccionFecha": "fecha_anterior",
+      "observaciones": [],
+      "errores": [],
+      "saved": {
+        "status": "ok",
+        "original_tipo": "FA",
+        "original_prefijo": 8,
+        "original_numero": 14520,
+        "authorized_tipo": "FA",
+        "authorized_prefijo": 8,
+        "authorized_numero": 14525,
+        "ventas": 1,
+        "ventas_items": 1,
+        "cobros_aplicados": 1,
+        "cobros_aplicados_recibo": 1,
+        "cobros": 1,
+        "movfisicos": 0,
+        "movfisicos_items": 0,
+        "movfisicos_equipos": 0
+      }
+    }
+  ],
+  "talonario": [
+    {
+      "tipo": "FA",
+      "prefijo": 6,
+      "ult_numero": 1655,
+      "maximo_autorizado": 1655
+    },
+    {
+      "tipo": "FA",
+      "prefijo": 7,
+      "ult_numero": 40302,
+      "maximo_autorizado": 40302
+    },
+    {
+      "tipo": "FA",
+      "prefijo": 8,
+      "ult_numero": 14525,
+      "maximo_autorizado": 14525
+    },
+    {
+      "tipo": "FB",
+      "prefijo": 4,
+      "ult_numero": 82123,
+      "maximo_autorizado": 64718
+    },
+    {
+      "tipo": "FB",
+      "prefijo": 6,
+      "ult_numero": 2294,
+      "maximo_autorizado": 2294
+    },
+    {
+      "tipo": "FB",
+      "prefijo": 7,
+      "ult_numero": 49210,
+      "maximo_autorizado": 49210
+    },
+    {
+      "tipo": "FB",
+      "prefijo": 8,
+      "ult_numero": 4787,
+      "maximo_autorizado": 4787
+    },
+    {
+      "tipo": "NA",
+      "prefijo": 7,
+      "ult_numero": 85,
+      "maximo_autorizado": 85
+    },
+    {
+      "tipo": "NA",
+      "prefijo": 8,
+      "ult_numero": 3,
+      "maximo_autorizado": 3
+    },
+    {
+      "tipo": "NB",
+      "prefijo": 7,
+      "ult_numero": 7,
+      "maximo_autorizado": 7
+    },
+    {
+      "tipo": "NB",
+      "prefijo": 8,
+      "ult_numero": 5,
+      "maximo_autorizado": 5
+    }
+  ],
+  "summary": {
+    "pending": 5,
+    "authorized": 5,
+    "failed": 0,
+    "skipped": 0,
+    "fechasCorregidas": 5,
+    "renumeradas": 1,
+    "bySeries": [
+      {
+        "tipo": "FA",
+        "prefijo": 7,
+        "concepto": 2,
+        "authorized": 0,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "tipo": "FB",
+        "prefijo": 7,
+        "concepto": 2,
+        "authorized": 0,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "tipo": "FA",
+        "prefijo": 8,
+        "concepto": 1,
+        "authorized": 5,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "tipo": "FB",
+        "prefijo": 8,
+        "concepto": 1,
+        "authorized": 0,
+        "failed": 0,
+        "skipped": 0
+      }
+    ]
+  }
+}

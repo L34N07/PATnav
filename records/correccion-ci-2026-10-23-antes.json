@@ -1,0 +1,147 @@
+{
+  "MovFisicos": [
+    {
+      "tipo_comprobante": "CI",
+      "prefijo_remito": 0,
+      "numero_remito": 469928,
+      "fecha_remito": "2026-10-20T00:00:00",
+      "cod_cliente": 1539,
+      "nro_lugar_entrega": 2,
+      "saca_M": null
+    },
+    {
+      "tipo_comprobante": "CI",
+      "prefijo_remito": 0,
+      "numero_remito": 469942,
+      "fecha_remito": "2026-10-20T00:00:00",
+      "cod_cliente": 1237,
+      "nro_lugar_entrega": 2,
+      "saca_M": null
+    },
+    {
+      "tipo_comprobante": "CI",
+      "prefijo_remito": 0,
+      "numero_remito": 469945,
+      "fecha_remito": "2026-10-20T00:00:00",
+      "cod_cliente": 476,
+      "nro_lugar_entrega": 1,
+      "saca_M": null
+    },
+    {
+      "tipo_comprobante": "CI",
+      "prefijo_remito": 0,
+      "numero_remito": 469949,
+      "fecha_remito": "2026-10-20T00:00:00",
+      "cod_cliente": 1564,
+      "nro_lugar_entrega": 1,
+      "saca_M": null
+    }
+  ],
+  "MovFisicosItems": [
+    {
+      "tipo_comprobante": "CI",
+      "prefijo_remito": 0,
+      "numero_remito": 469928,
+      "nro_orden": 1,
+      "cod_item": 1,
+      "cantidad": 2,
+      "fecha_periodo_abono": "2026-09-28",
+      "saca_mi": null,
+      "INFOEXTRA": null,
+      "STOCK": null,
+      "ultimo_stock": null
+    },
+    {
+      "tipo_comprobante": "CI",
+      "prefijo_remito": 0,
+      "numero_remito": 469928,
+      "nro_orden": 2,
+      "cod_item": 5,
+      "cantidad": -2,
+      "fecha_periodo_abono": "2026-09-28",
+      "saca_mi": null,
+      "INFOEXTRA": null,
+      "STOCK": null,
+      "ultimo_stock": null
+    },
+    {
+      "tipo_comprobante": "CI",
+      "prefijo_remito": 0,
+      "numero_remito": 469942,
+      "nro_orden": 1,
+      "cod_item": 1,
+      "cantidad": 2,
+      "fecha_periodo_abono": "2026-09-19",
+      "saca_mi": null,
+      "INFOEXTRA": null,
+      "STOCK": null,
+      "ultimo_stock": null
+    },
+    {
+      "tipo_comprobante": "CI",
+      "prefijo_remito": 0,
+      "numero_remito": 469942,
+      "nro_orden": 2,
+      "cod_item": 5,
+      "cantidad": -2,
+      "fecha_periodo_abono": "2026-09-19",
+      "saca_mi": null,
+      "INFOEXTRA": null,
+      "STOCK": null,
+      "ultimo_stock": null
+    },
+    {
+      "tipo_comprobante": "CI",
+      "prefijo_remito": 0,
+      "numero_remito": 469945,
+      "nro_orden": 1,
+      "cod_item": 1,
+      "cantidad": 1,
+      "fecha_periodo_abono": "2026-09-05",
+      "saca_mi": null,
+      "INFOEXTRA": null,
+      "STOCK": null,
+      "ultimo_stock": null
+    },
+    {
+      "tipo_comprobante": "CI",
+      "prefijo_remito": 0,
+      "numero_remito": 469945,
+      "nro_orden": 2,
+      "cod_item": 5,
+      "cantidad": -1,
+      "fecha_periodo_abono": "2026-09-05",
+      "saca_mi": null,
+      "INFOEXTRA": null,
+      "STOCK": null,
+      "ultimo_stock": null
+    },
+    {
+      "tipo_comprobante": "CI",
+      "prefijo_remito": 0,
+      "numero_remito": 469949,
+      "nro_orden": 1,
+      "cod_item": 1,
+      "cantidad": 2,
+      "fecha_periodo_abono": "2026-08-19",
+      "saca_mi": null,
+      "INFOEXTRA": null,
+      "STOCK": null,
+      "ultimo_stock": null
+    },
+    {
+      "tipo_comprobante": "CI",
+      "prefijo_remito": 0,
+      "numero_remito": 469949,
+      "nro_orden": 2,
+      "cod_item": 5,
+      "cantidad": -2,
+      "fecha_periodo_abono": "2026-08-19",
+      "saca_mi": null,
+      "INFOEXTRA": null,
+      "STOCK": null,
+      "ultimo_stock": null
+    }
+  ],
+  "MovFisicosEquipos": []
+}

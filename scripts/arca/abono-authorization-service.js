@@ -104,6 +104,7 @@ function groupDispenserItems(dispensers) {
       precioBruto: Number(dispenser.precio),
       tasaIva: Number(dispenser.tasa_iva),
       litrosAbonadosPorUnidad: Number(dispenser.litros_abonados || 0),
+      tipoItem: dispenser.tipo_item,
       cantidad: 0,
       dispensers: []
     }
@@ -142,6 +143,62 @@ function groupDispenserItems(dispensers) {
   })
 }
 
+function itemQuantityMap(items) {
+  return items.reduce((quantities, item) => {
+    const key = String(item.codItem ?? item.cod_item)
+    quantities.set(key, round((quantities.get(key) || 0) + Number(item.cantidad || 0), 6))
+    return quantities
+  }, new Map())
+}
+
+function hasSameItemQuantities(left, right) {
+  const leftQuantities = itemQuantityMap(left)
+  const rightQuantities = itemQuantityMap(right)
+  if (leftQuantities.size !== rightQuantities.size) return false
+
+  return Array.from(leftQuantities.entries()).every(
+    ([key, quantity]) => Math.abs(quantity - Number(rightQuantities.get(key) || 0)) < 0.000001
+  )
+}
+
+function buildAdditionalItems(currentItems, billedItems) {
+  const billedQuantities = itemQuantityMap(billedItems)
+
+  return currentItems
+    .map(item => ({
+      ...item,
+      cantidad: round(Number(item.cantidad) - Number(billedQuantities.get(String(item.codItem)) || 0), 6)
+    }))
+    .filter(item => item.cantidad > 0)
+    .map((item, index) => {
+      const importeBruto = round(item.cantidad * item.precioBruto, 2)
+      const importeNeto = round(item.cantidad * item.precioUnitarioNeto, 6)
+      const iva = round(importeNeto * (item.tasaIva / 100), 6)
+      return {
+        ...item,
+        orden: index + 1,
+        importeBruto,
+        importeNeto,
+        iva,
+        totalReconstruido: round(importeNeto + iva, 2),
+        totalDelta: round(importeNeto + iva - importeBruto, 2),
+        litrosAbonoTotal: round(item.cantidad * item.litrosAbonadosPorUnidad, 0)
+      }
+    })
+}
+
+function buildExtensionIdempotencyKey({ baseKey, action, existingAbonos, items }) {
+  const existing = existingAbonos
+    .map(row => `${row.tipo_comprobante}/${row.prefijo}-${row.numero}`)
+    .sort()
+    .join('_')
+  const itemSignature = items
+    .map(item => `${item.codItem}x${item.cantidad}`)
+    .sort()
+    .join('_')
+  return `${baseKey}-${action}-${existing || 'SIN_PREVIA'}-${itemSignature}`
+}
+
 class AbonoAuthorizationService {
   constructor({ repository, provider = new ArcaApiProvider({ concepto: 2 }), arcaPostFactura = postFactura }) {
     this.repository = repository
@@ -171,7 +228,7 @@ class AbonoAuthorizationService {
     return batch.previews[0]
   }
 
-  buildBatchPreview({ desde, hasta, limit = 1, fechaHomologacion, selectedCandidates }) {
+  buildBatchPreview({ desde, hasta, limit = 1, fechaHomologacion, selectedCandidates, allowExtensions = false }) {
     const requestedLimit = Math.min(Math.max(Number.parseInt(String(limit || 1), 10), 1), 1000)
     const selected = Array.isArray(selectedCandidates) ? selectedCandidates : []
     const selectedKeys = new Set(
@@ -185,7 +242,13 @@ class AbonoAuthorizationService {
       })
     )
     const poolLimit = selectedKeys.size ? 1000 : requestedLimit
-    const pool = this.repository.findCandidatePool({ desde, hasta, limit: poolLimit })
+    const pool = allowExtensions && selectedKeys.size
+      ? (this.repository.getRangePreview({ desde, hasta, limit: poolLimit, periodoDate: desde }).candidatos || []).map(candidate => ({
+          cod_cliente: candidate.cod_cliente,
+          nro_lugar_entrega: candidate.nro_lugar_entrega,
+          razon_social: candidate.razon_social
+        }))
+      : this.repository.findCandidatePool({ desde, hasta, limit: poolLimit })
     const candidates = selectedKeys.size
       ? pool.filter(candidate => selectedKeys.has(`${candidate.cod_cliente}/${candidate.nro_lugar_entrega}`))
       : pool
@@ -200,7 +263,12 @@ class AbonoAuthorizationService {
 
     for (const candidate of candidates) {
       try {
-        const preview = this.buildPreviewForCandidate({ selected: candidate, desde, fechaHomologacion })
+        const preview = this.buildPreviewForCandidate({
+          selected: candidate,
+          desde,
+          fechaHomologacion,
+          allowExtensions
+        })
         if (preview.blocked) {
           discarded.push(this.buildDiscardRecord(preview, preview.blockers))
         } else {
@@ -346,8 +414,15 @@ class AbonoAuthorizationService {
     return null
   }
 
-  async processBatch({ desde, hasta, limit = 1, fechaHomologacion, selectedCandidates }) {
-    const batch = this.buildBatchPreview({ desde, hasta, limit, fechaHomologacion, selectedCandidates })
+  async processBatch({ desde, hasta, limit = 1, fechaHomologacion, selectedCandidates, allowExtensions = false }) {
+    const batch = this.buildBatchPreview({
+      desde,
+      hasta,
+      limit,
+      fechaHomologacion,
+      selectedCandidates,
+      allowExtensions
+    })
     const results = []
     const stoppedArcaSeries = new Set()
     const firstArcaPreview = batch.previews.find(
@@ -397,11 +472,13 @@ class AbonoAuthorizationService {
           arcaApproval = approval
           const insert = this.repository.insertAuthorizedAbono({
             abono: preview.abono,
-            arcaResult: approval
+            arcaResult: approval,
+            allowExistingPeriod: preview.billingAction === 'ampliar_f7'
           })
           results.push({
             ...base,
             ok: true,
+            accion: preview.billingAction,
             numero: approval.cbteNro,
             cae: approval.cae,
             caeFchVto: approval.caeFchVto,
@@ -411,10 +488,16 @@ class AbonoAuthorizationService {
             insert
           })
         } else if (preview.abono.fiscalClassification.destination === 'interno') {
-          const insert = this.repository.insertInternalAbono({ abono: preview.abono })
+          const insert = preview.billingAction === 'actualizar_f4'
+            ? this.repository.updateInternalAbono({
+                abono: preview.abono,
+                existingAbono: preview.existingAbonoToUpdate
+              })
+            : this.repository.insertInternalAbono({ abono: preview.abono })
           results.push({
             ...base,
             ok: true,
+            accion: preview.billingAction,
             numero: insert.numero,
             cae: null,
             caeFchVto: null,
@@ -600,7 +683,7 @@ class AbonoAuthorizationService {
     }
   }
 
-  buildPreviewForCandidate({ selected, desde, fechaHomologacion }) {
+  buildPreviewForCandidate({ selected, desde, fechaHomologacion, allowExtensions = false }) {
     const emissionDate = normalizeEmissionDate(fechaHomologacion)
     const period = periodFromDate(desde)
     const candidateRecord = this.repository.getAbonoCandidate({
@@ -613,10 +696,63 @@ class AbonoAuthorizationService {
     const fiscalClassification = classifyTipofactura(header.tipofactura)
     const tipoComprobante = fiscalClassification.tipoComprobante
     const fechaVencimiento = dateForDayInMonth(period.firstDate, header.dia_facturacion_abono)
-    const items = groupDispenserItems(candidateRecord.dispensers)
+    const currentItems = groupDispenserItems(candidateRecord.dispensers)
     if (!tipoComprobante) {
       throw new Error(`CategoriaIva.tipofactura=${header.tipofactura || '(vacio)'} no tiene clasificacion definida.`)
     }
+
+    const matchingSeriesAbonos = candidateRecord.existingAbonos.filter(
+      row =>
+        String(row.tipo_comprobante || '').trim().toUpperCase() === tipoComprobante &&
+        Number(row.prefijo) === Number(fiscalClassification.prefijo)
+    )
+    let items = currentItems
+    let billingAction = 'crear'
+    let existingAbonoToUpdate = null
+    let duplicateResolved = candidateRecord.existingAbonos.length === 0
+    let extensionBlocker = null
+
+    if (candidateRecord.existingAbonos.length > 0 && allowExtensions) {
+      if (fiscalClassification.destination === 'interno') {
+        existingAbonoToUpdate = matchingSeriesAbonos[0] || null
+        if (!existingAbonoToUpdate) {
+          extensionBlocker = 'Existe un abono del periodo, pero no es una FC/4 que pueda actualizarse automaticamente.'
+        } else {
+          const billedItems = this.repository.getExistingAbonoItems({
+            codCliente: header.cod_cliente,
+            nroLugarEntrega: header.nro_lugar_entrega,
+            fechaVencimiento,
+            tipoComprobante,
+            prefijo: fiscalClassification.prefijo,
+            numero: existingAbonoToUpdate.numero
+          })
+          if (hasSameItemQuantities(currentItems, billedItems)) {
+            extensionBlocker = 'La FC/4 existente ya incluye todos los dispensers activos.'
+          } else {
+            billingAction = 'actualizar_f4'
+            duplicateResolved = true
+          }
+        }
+      } else if (fiscalClassification.destination === 'arca') {
+        const billedItems = matchingSeriesAbonos.flatMap(existing => this.repository.getExistingAbonoItems({
+          codCliente: header.cod_cliente,
+          nroLugarEntrega: header.nro_lugar_entrega,
+          fechaVencimiento,
+          tipoComprobante,
+          prefijo: fiscalClassification.prefijo,
+          numero: existing.numero
+        }))
+        const additionalItems = buildAdditionalItems(currentItems, billedItems)
+        if (!additionalItems.length) {
+          extensionBlocker = 'Los abonos FA/FB-7 existentes ya incluyen todos los dispensers activos.'
+        } else {
+          items = additionalItems
+          billingAction = 'ampliar_f7'
+          duplicateResolved = true
+        }
+      }
+    }
+
     const invoiceRecord = {
       venta: {
         tipo_comprobante: tipoComprobante,
@@ -642,7 +778,9 @@ class AbonoAuthorizationService {
         tipofactura: header.tipofactura
       },
       lugarEntrega: {
-        email: header.email
+        email: header.email,
+        calle: header.calle,
+        numeropuerta: header.numeropuerta
       },
       items: items.map(item => ({
         orden: item.orden,
@@ -651,6 +789,7 @@ class AbonoAuthorizationService {
         precio: item.precioBruto,
         importe: item.importeBruto,
         tasa_iva: item.tasaIva,
+        tipo_item: item.tipoItem,
         litros_abonados: item.litrosAbonados,
         denominacion: item.descripcion
       }))
@@ -699,14 +838,16 @@ class AbonoAuthorizationService {
     const reconstructedGrossTotal = round(items.reduce((total, item) => total + item.totalReconstruido, 0), 2)
     const totalDelta = round(reconstructedGrossTotal - legacyGrossTotal, 2)
     const blocked =
-      candidateRecord.existingAbonos.length > 0 ||
+      !duplicateResolved ||
+      Boolean(extensionBlocker) ||
       legacyGrossTotal <= 0 ||
       Math.abs(totalDelta) > CENT_TOLERANCE
     const blockers = []
 
-    if (candidateRecord.existingAbonos.length > 0) {
+    if (candidateRecord.existingAbonos.length > 0 && !duplicateResolved) {
       blockers.push('Ya existe un abono para el mismo cliente/lugar/periodo.')
     }
+    if (extensionBlocker) blockers.push(extensionBlocker)
     if (legacyGrossTotal <= 0) {
       blockers.push('Total bruto <= 0.')
     }
@@ -723,12 +864,17 @@ class AbonoAuthorizationService {
       fechaVencimiento,
       fiscalClassification,
       periodoServicio: period,
-      idempotencyKey: buildIdempotencyKey({
-        environment: this.provider.environment,
-        period,
-        codCliente: header.cod_cliente,
-        nroLugarEntrega: header.nro_lugar_entrega,
-        tipoComprobante
+      idempotencyKey: buildExtensionIdempotencyKey({
+        baseKey: buildIdempotencyKey({
+          environment: this.provider.environment,
+          period,
+          codCliente: header.cod_cliente,
+          nroLugarEntrega: header.nro_lugar_entrega,
+          tipoComprobante
+        }),
+        action: billingAction,
+        existingAbonos: matchingSeriesAbonos,
+        items
       }),
       items
     }
@@ -751,6 +897,8 @@ class AbonoAuthorizationService {
         tipofactura: header.tipofactura,
         tipo_fact_ctacte: header.tipo_fact_ctacte
       },
+      billingAction,
+      existingAbonoToUpdate,
       legacyRules: {
         source: 'Stored procedures in local NAVIERA',
         candidateRule:
@@ -772,6 +920,7 @@ class AbonoAuthorizationService {
       header,
       dispensers: candidateRecord.dispensers,
       groupedItems: items,
+      currentGroupedItems: currentItems,
       duplicateCheck: {
         checkedBy: 'cod_cliente + nro_lugar_entrega + Ventas.fecha_vencimiento + VentasItems.litros_abonados > 0',
         existingAbonos: candidateRecord.existingAbonos

@@ -1,5 +1,6 @@
 const https = require('https')
 require('./dotenv-loader')
+const { saveEmailEvent } = require('./email-invoice-log')
 
 const BASE_URL = 'https://arca.api.com.ar'
 
@@ -186,12 +187,14 @@ async function postFactura({
   const statusCode = Number(response.statusCode)
   const ok = statusCode >= 200 && statusCode < 300
 
-  return {
+  const result = {
     ok,
     statusCode,
     statusMessage: response.statusMessage,
     response: response.body
   }
+  await saveAutomaticEmailEvent({ apiKey, payload, response: response.body, ok, statusCode })
+  return result
 }
 
 async function postCreditNote({
@@ -233,16 +236,103 @@ async function postCreditNote({
   const statusCode = Number(response.statusCode)
   const ok = statusCode >= 200 && statusCode < 300
 
-  return {
+  const result = {
     ok,
     statusCode,
     statusMessage: response.statusMessage,
     response: response.body
   }
+  await saveAutomaticEmailEvent({ apiKey, payload, response: response.body, ok, statusCode })
+  return result
+}
+
+async function saveAutomaticEmailEvent({ apiKey, payload, response, ok, statusCode }) {
+  if (!payload?.email || ![7, 8].includes(Number(payload.ptoVta))) return
+
+  let recordedResponse = response || {}
+  let status = ok ? recordedResponse?.email?.status : 'failed'
+  let error = ok ? null : `HTTP ${statusCode}`
+  const cbteNro = Number(recordedResponse?.cbteNro ?? recordedResponse?.cbte_nro ?? recordedResponse?.numero)
+
+  // ARCA usually acknowledges the dispatch as "pending" in the authorization
+  // response, even when the email has already been delivered.  Reconcile it
+  // once before writing the audit entry so the normal log reflects reality.
+  if (ok && Number.isInteger(cbteNro) && cbteNro > 0) {
+    try {
+      const result = await getInvoiceEmailStatus({
+        apiKey,
+        payload: { ...payload, cbteNro }
+      })
+      const email = result.response?.email || {}
+      if (result.ok && email.status) {
+        status = email.status
+        recordedResponse = {
+          ...recordedResponse,
+          ...result.response,
+          email: { ...(recordedResponse.email || {}), ...email }
+        }
+      }
+    } catch (_error) {
+      // Keep the authorization result (normally pending) if ARCA's follow-up
+      // status lookup is temporarily unavailable. Issuing the bill must not
+      // fail because the non-critical audit refresh failed.
+    }
+  }
+
+  saveEmailEvent({
+    operation: 'automatico',
+    payload,
+    response: recordedResponse,
+    status,
+    error
+  })
+}
+
+async function sendInvoiceEmail({ apiKey, payload } = {}) {
+  const environment = payload?.environment || 'produccion'
+  const resolvedApiKey = apiKey || (environment === 'produccion' ? process.env.ARCA_API_KEY_PROD : process.env.ARCA_API_KEY)
+  if (!resolvedApiKey) throw new Error('ARCA API key is not configured.')
+  if (!payload || !['homologacion', 'produccion'].includes(environment)) throw new Error('Invalid ARCA email environment.')
+
+  const response = await requestJson({ method: 'POST', path: '/api/wsfe/comprobante/enviar', apiKey: resolvedApiKey, body: payload })
+  const statusCode = Number(response.statusCode)
+  const ok = statusCode >= 200 && statusCode < 300
+  const result = { ok, statusCode, statusMessage: response.statusMessage, response: response.body }
+  saveEmailEvent({
+    operation: 'reenvio',
+    payload,
+    response: response.body,
+    status: response.body?.email?.status || (ok ? 'sent' : 'failed'),
+    error: ok ? null : response.body?.error || response.body?.details || `HTTP ${statusCode}`
+  })
+  return result
+}
+
+async function getInvoiceEmailStatus({ apiKey, payload } = {}) {
+  const environment = payload?.environment || 'produccion'
+  const resolvedApiKey = apiKey || (environment === 'produccion' ? process.env.ARCA_API_KEY_PROD : process.env.ARCA_API_KEY)
+  if (!resolvedApiKey) throw new Error('ARCA API key is not configured.')
+  if (!payload || !['homologacion', 'produccion'].includes(environment)) throw new Error('Invalid ARCA email environment.')
+  const response = await requestJson({ method: 'POST', path: '/api/wsfe/comprobante', apiKey: resolvedApiKey, body: payload })
+  return { ok: Number(response.statusCode) >= 200 && Number(response.statusCode) < 300, statusCode: response.statusCode, response: response.body }
+}
+
+async function getInvoicePdfUrl({ apiKey, payload } = {}) {
+  const environment = payload?.environment || 'produccion'
+  const resolvedApiKey = apiKey || (environment === 'produccion' ? process.env.ARCA_API_KEY_PROD : process.env.ARCA_API_KEY)
+  if (!resolvedApiKey) throw new Error('ARCA API key is not configured.')
+  if (!payload || !['homologacion', 'produccion'].includes(environment)) throw new Error('Invalid ARCA PDF environment.')
+  const response = await requestJson({ method: 'POST', path: '/api/wsfe/comprobante/pdf', apiKey: resolvedApiKey, body: payload })
+  const body = response.body || {}
+  const url = body.pdfUrl || body.pdf_url || body.url || null
+  return { ok: Number(response.statusCode) >= 200 && Number(response.statusCode) < 300 && Boolean(url), statusCode: response.statusCode, url, response: body }
 }
 
 module.exports = {
   getUltimoComprobante,
   postFactura,
-  postCreditNote
+  postCreditNote,
+  sendInvoiceEmail,
+  getInvoiceEmailStatus,
+  getInvoicePdfUrl
 }
