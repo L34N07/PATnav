@@ -1,6 +1,15 @@
 # PATnav
 Proyecto ambicion total Naviera
 
+## Criterios compartidos de desarrollo
+
+Antes de realizar cambios, consultar [AGENTS.md](AGENTS.md), los
+[criterios de desarrollo](docs/criterios-desarrollo.md) y el
+[plan global de optimización](docs/plan-optimizacion-global.md).
+Aplican a toda la app y a funcionalidades nuevas, tanto en Linux como en Windows.
+Mantener estos archivos junto con el código al sincronizar el repositorio;
+el plan distingue las propuestas de lo efectivamente implementado y verificado.
+
 ## Development
 
 Dev Mode: Install dependencies and start app
@@ -151,7 +160,8 @@ database:
 - dispensers with the same item are grouped into one `VentasItems` line;
 - `cantidad` is the grouped dispenser count;
 - `importe` is `cantidad * Item.precio`;
-- `litros_abonados` is `cantidad * Item.litros_abonados`;
+- `VentasItems.litros_abonados` stores `Item.litros_abonados` per unit;
+  legacy balance calculations apply `cantidad` separately;
 - `Ventas.fecha_vencimiento` is the abono period date:
   `YYYY-MM-dia_facturacion_abono`.
 

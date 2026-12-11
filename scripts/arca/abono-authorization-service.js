@@ -414,7 +414,7 @@ class AbonoAuthorizationService {
     return null
   }
 
-  async processBatch({ desde, hasta, limit = 1, fechaHomologacion, selectedCandidates, allowExtensions = false }) {
+  async processBatch({ desde, hasta, limit = 1, fechaHomologacion, selectedCandidates, allowExtensions = false, emailOutbox = null }) {
     const batch = this.buildBatchPreview({
       desde,
       hasta,
@@ -464,17 +464,32 @@ class AbonoAuthorizationService {
         this.assertProcessablePreview(preview)
 
         if (preview.abono.fiscalClassification.destination === 'arca') {
+          let emailJob = emailOutbox?.prepare(preview) || null
+          const payload = { ...preview.authorizationPreview.payload }
+          if (emailJob) delete payload.email
           const arcaResponse = await this.arcaPostFactura({
-            payload: preview.authorizationPreview.payload,
+            payload,
             idempotencyKey: preview.abono.idempotencyKey
           })
           const approval = this.buildApprovedArcaResult(arcaResponse)
           arcaApproval = approval
+          let emailWarning = null
+          try {
+            if (emailJob) emailJob = emailOutbox.authorized(emailJob, approval)
+          } catch (error) {
+            emailWarning = error.message
+          }
           const insert = this.repository.insertAuthorizedAbono({
             abono: preview.abono,
             arcaResult: approval,
             allowExistingPeriod: preview.billingAction === 'ampliar_f7'
           })
+          try {
+            if (emailJob) emailOutbox.committed(emailJob)
+          } catch (error) {
+            // awaiting_save is durable and can be reconciled on the next run.
+            emailWarning = error.message
+          }
           results.push({
             ...base,
             ok: true,
@@ -484,6 +499,8 @@ class AbonoAuthorizationService {
             caeFchVto: approval.caeFchVto,
             observaciones: approval.observaciones,
             errores: approval.errores,
+            email_queued: Boolean(emailJob),
+            email_warning: emailWarning,
             preflight,
             insert
           })

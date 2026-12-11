@@ -288,7 +288,7 @@ async function saveAutomaticEmailEvent({ apiKey, payload, response, ok, statusCo
   })
 }
 
-async function sendInvoiceEmail({ apiKey, payload } = {}) {
+async function sendInvoiceEmail({ apiKey, payload, operation = 'reenvio' } = {}) {
   const environment = payload?.environment || 'produccion'
   const resolvedApiKey = apiKey || (environment === 'produccion' ? process.env.ARCA_API_KEY_PROD : process.env.ARCA_API_KEY)
   if (!resolvedApiKey) throw new Error('ARCA API key is not configured.')
@@ -299,7 +299,7 @@ async function sendInvoiceEmail({ apiKey, payload } = {}) {
   const ok = statusCode >= 200 && statusCode < 300
   const result = { ok, statusCode, statusMessage: response.statusMessage, response: response.body }
   saveEmailEvent({
-    operation: 'reenvio',
+    operation,
     payload,
     response: response.body,
     status: response.body?.email?.status || (ok ? 'sent' : 'failed'),

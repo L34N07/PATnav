@@ -764,6 +764,7 @@ export interface AbonosPreviewResult {
 }
 
 export interface AbonosGenerateResult {
+  emails_pendientes?: number
   modo?: "CONFIRMADO_PRODUCCION"
   environment?: string
   resumen?: Record<string, unknown>
@@ -836,9 +837,12 @@ export interface CuentaCorrienteGenerateResult {
 
 export interface FacultadBillingPayload {
   environment: "produccion"
-  periodo: string
+  periodo?: string
+  periodoDesde?: string
+  periodoHasta?: string
   precio20?: number | string
   topeFactura?: number | string
+  minimoFactura?: number | string
 }
 
 export interface FacultadBillingSplit {
@@ -848,17 +852,21 @@ export interface FacultadBillingSplit {
   total: number
   periodoDetalle: string
   remitosFacturados: string
+  remitos: Array<{ prefijo: number; numero: number; fecha: string; contenidos20: number }>
 }
 
 export interface FacultadBillingCandidate {
   cliente: number
   punto: number
   razonSocial: string
+  domicilio: string
+  observacionesDomicilio: string
   tipo: "FB" | "REVISAR" | string
   prefijoPrevisto: number | null
   contenidos20: number
   contenidos10: number
   remitosCantidad: number
+  remitos: Array<{ prefijo: number; numero: number; fecha: string; contenidos20: number }>
   total: number
   estado: "listo" | "revisar" | "omitido" | string
   warnings: string[]
@@ -871,6 +879,8 @@ export interface FacultadBillingPreviewResult {
   escribe_db?: boolean
   llama_arca?: boolean
   periodo?: string
+  periodoDesde?: string
+  periodoHasta?: string
   precio20?: number
   topeFactura?: number
   minimoFactura?: number

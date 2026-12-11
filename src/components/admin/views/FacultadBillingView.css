@@ -1,0 +1,199 @@
+.content.facultad-billing-page {
+  display: block;
+  height: 100%;
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 20px;
+  background: #f8fafc;
+}
+
+.facultad-billing-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 1680px;
+  margin: 0 auto;
+  color: #1e293b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.facultad-billing-heading,
+.facultad-billing-form-footer,
+.facultad-billing-results-heading,
+.facultad-billing-invoice-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.facultad-billing-heading h1 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 25px;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+}
+
+.facultad-billing-main p { margin: 6px 0 0; color: #64748b; }
+.facultad-billing-main h2 { margin: 0; color: #0f172a; font-size: 16px; }
+
+.facultad-billing-preview-badge {
+  flex-shrink: 0;
+  padding: 5px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 20px;
+  background: #fff;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.facultad-billing-settings,
+.facultad-billing-results {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #dbe2ea;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.facultad-billing-section-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #eef2ff;
+  color: #4338ca;
+  font-size: 12px;
+}
+
+.facultad-billing-settings fieldset { min-width: 0; margin: 14px 0 0; padding: 0; border: 0; }
+.facultad-billing-fields { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
+.facultad-billing-fields label { display: flex; flex-direction: column; gap: 7px; color: #334155; font-size: 13px; font-weight: 600; }
+.facultad-billing-fields small { color: #64748b; font-size: 12px; font-weight: 400; }
+
+.facultad-billing-fields input,
+.facultad-billing-search {
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #fff;
+  color: #0f172a;
+  font: inherit;
+}
+
+.facultad-billing-money-input { position: relative; }
+.facultad-billing-money-input > span { position: absolute; top: 9px; left: 12px; color: #64748b; font-weight: 400; }
+.facultad-billing-money-input input { padding-left: 28px; }
+.facultad-billing-main input:focus-visible,
+.facultad-billing-main button:focus-visible { outline: 2px solid #6366f1; outline-offset: 3px; }
+.facultad-billing-form-footer { margin-top: 14px; padding-top: 14px; border-top: 1px solid #edf0f4; }
+.facultad-billing-form-footer p { max-width: 780px; margin: 0; font-size: 13px; }
+
+.facultad-billing-primary {
+  flex-shrink: 0;
+  min-height: 40px;
+  padding: 9px 20px;
+  border: 1px solid #111827;
+  border-radius: 6px;
+  background: #111827;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.facultad-billing-primary:hover { background: #334155; }
+.facultad-billing-settings fieldset:disabled { opacity: 0.65; }
+.facultad-billing-settings fieldset:disabled button { cursor: wait; }
+.facultad-billing-main .facultad-billing-error { margin-top: 16px; padding: 10px 14px; border: 1px solid #fecaca; border-radius: 6px; background: #fef2f2; color: #991b1b; }
+.facultad-billing-results-heading { flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.facultad-billing-main .facultad-billing-range { margin: 0; color: #475569; font-size: 13px; }
+
+.facultad-billing-totals { display: grid; grid-template-columns: 1.4fr 0.7fr 1fr; gap: 14px; }
+.facultad-billing-totals > div { display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 14px; border: 1px solid #e2e8f0; border-radius: 8px; }
+.facultad-billing-totals span { color: #475569; font-size: 13px; font-weight: 600; }
+.facultad-billing-totals strong { color: #0f172a; font-size: 25px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.facultad-billing-totals small { color: #64748b; font-size: 12px; }
+.facultad-billing-totals .facultad-billing-total-main { border-color: #a7d9c4; background: #f3fbf7; }
+.facultad-billing-total-main strong { color: #166534; }
+.facultad-billing-applied { margin-top: 14px; color: #64748b; font-size: 12px; }
+.facultad-billing-applied strong { color: #334155; }
+
+.facultad-billing-table-tools { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin: 18px 0 12px; }
+.facultad-billing-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.facultad-billing-filters button { display: flex; align-items: center; gap: 7px; min-height: 36px; padding: 6px 10px; border: 1px solid #dbe2ea; border-radius: 6px; background: #fff; color: #475569; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.facultad-billing-filters button > span { padding: 1px 6px; border-radius: 4px; background: #f1f5f9; font-variant-numeric: tabular-nums; }
+.facultad-billing-filters button:hover { background: #f8fafc; }
+.facultad-billing-filters button[aria-pressed="true"] { border-color: #475569; background: #f1f5f9; color: #0f172a; }
+.facultad-billing-filters button[aria-pressed="true"] > span { background: #fff; }
+.facultad-billing-search { width: 270px; height: 36px; font-size: 12px; }
+
+.facultad-billing-table-wrap { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 7px; }
+.facultad-billing-table { width: 100%; min-width: 1050px; border-collapse: collapse; font-size: 13px; }
+.facultad-billing-table th { padding: 12px 14px; background: #f8fafc; color: #64748b; text-align: left; font-size: 11px; font-weight: 700; }
+.facultad-billing-table td { padding: 16px 14px; border-top: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
+.facultad-billing-table td:first-child { width: 23%; }
+.facultad-billing-table td:nth-child(2) { width: 16%; }
+.facultad-billing-table td:nth-child(6) { max-width: 300px; min-width: 165px; }
+.facultad-billing-table td > strong { display: block; font-size: 13px; font-weight: 600; }
+.facultad-billing-table td > small { display: block; margin-top: 4px; color: #64748b; font-size: 12px; }
+.facultad-billing-amount { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.facultad-billing-status { display: inline-block; padding: 3px 8px; border-radius: 4px; background: #f1f5f9; color: #475569; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.facultad-billing-status--listo { background: #ecfdf5; color: #166534; }
+.facultad-billing-status--revisar { background: #fffbeb; color: #92400e; }
+.facultad-billing-warnings { margin: 8px 0 0; padding-left: 14px; color: #92400e; font-size: 12px; line-height: 1.5; }
+.facultad-billing-status--omitido + .facultad-billing-warnings { color: #64748b; }
+.facultad-billing-detail-button { display: inline-flex; align-items: center; gap: 10px; min-height: 32px; padding: 5px 9px; border: 1px solid #cbd5e1; border-radius: 5px; background: #fff; color: #334155; font: inherit; font-size: 12px; cursor: pointer; white-space: nowrap; }
+.facultad-billing-detail-button:hover { border-color: #64748b; background: #f8fafc; }
+.facultad-billing-table .facultad-billing-detail-row > td { padding: 20px; background: #f8fafc; }
+.facultad-billing-detail h3 { margin: 0; color: #0f172a; font-size: 14px; }
+.facultad-billing-detail > p { margin-bottom: 16px; font-size: 12px; }
+.facultad-billing-invoice { margin-top: 14px; overflow: hidden; border: 1px solid #dbe2ea; border-radius: 7px; background: #fff; }
+.facultad-billing-invoice-heading { padding: 14px 16px; }
+.facultad-billing-invoice h4 { margin: 0; color: #334155; font-size: 13px; }
+.facultad-billing-invoice-heading p { margin-top: 3px; font-size: 11px; }
+.facultad-billing-invoice-total { flex-shrink: 0; text-align: right; }
+.facultad-billing-invoice-total strong { display: block; color: #0f172a; font-size: 16px; }
+.facultad-billing-invoice-total small { color: #64748b; font-size: 12px; }
+.facultad-billing-remitos-wrap { overflow-x: auto; }
+.facultad-billing-remitos { width: 100%; border-collapse: collapse; font-size: 12px; }
+.facultad-billing-remitos th, .facultad-billing-remitos td { width: auto; padding: 8px 16px; text-align: left; }
+.facultad-billing-remitos th { font-size: 11px; }
+.facultad-billing-main .facultad-billing-footnote { margin-top: 12px; color: #64748b; font-size: 12px; }
+.facultad-billing-empty { padding: 44px 24px; text-align: center; }
+.facultad-billing-empty > strong { color: #334155; font-size: 15px; }
+.facultad-billing-empty p { max-width: 620px; margin: 8px auto 0; font-size: 13px; }
+.facultad-billing-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 1200px) {
+  .facultad-billing-fields { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .facultad-billing-fields label { grid-column: span 2; }
+  .facultad-billing-fields label:nth-child(-n+2) { grid-column: span 3; }
+}
+
+@media (max-width: 700px) {
+  .content.facultad-billing-page { padding: 14px; }
+  .facultad-billing-main { gap: 16px; }
+  .facultad-billing-heading { flex-wrap: wrap; gap: 10px; }
+  .facultad-billing-heading h1 { font-size: 22px; }
+  .facultad-billing-settings, .facultad-billing-results { padding: 16px; }
+  .facultad-billing-fields { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .facultad-billing-fields label, .facultad-billing-fields label:nth-child(-n+2) { grid-column: auto; }
+  .facultad-billing-fields label:last-child { grid-column: 1 / -1; }
+  .facultad-billing-form-footer { align-items: stretch; flex-direction: column; gap: 14px; }
+  .facultad-billing-totals { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .facultad-billing-totals .facultad-billing-total-main { grid-column: 1 / -1; }
+  .facultad-billing-totals > div { padding: 14px; }
+  .facultad-billing-totals strong { font-size: 24px; }
+  .facultad-billing-search { width: 100%; }
+}

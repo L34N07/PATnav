@@ -1,0 +1,134 @@
+{
+  "operation": "recover_existing_arca_authorization",
+  "date": "2026-11-29",
+  "invoice": {
+    "tipo": "FA",
+    "prefijo": 7,
+    "numero": 40542
+  },
+  "before": {
+    "ventas": null,
+    "items": null,
+    "talonario": [
+      {
+        "tipo_comprobante": "FA",
+        "prefijo": 7,
+        "ult_numero": 40541
+      }
+    ]
+  },
+  "arca": {
+    "ok": true,
+    "statusCode": 200,
+    "response": {
+      "found": true,
+      "ptoVta": 7,
+      "codAutorizacion": "86485136963646",
+      "emisionTipo": "CAE",
+      "fchVto": "20261209",
+      "fchProceso": "20261129164841",
+      "resultado": "A",
+      "concepto": 2,
+      "docTipo": 80,
+      "docNro": 20387445847,
+      "cbteDesde": 40542,
+      "cbteHasta": 40542,
+      "cbteFch": "20261129",
+      "impTotal": 38000,
+      "impTotConc": 0,
+      "impNeto": 31404.96,
+      "impOpEx": 0,
+      "impIVA": 6595.04,
+      "impTrib": 0,
+      "monId": "PES",
+      "monCotiz": 1,
+      "email": {
+        "to": "tuemendoza@gmail.com",
+        "status": "delivered",
+        "error": null
+      }
+    }
+  },
+  "abono": {
+    "tipoComprobante": "FA",
+    "codCliente": 2653,
+    "nroLugarEntrega": 1,
+    "tipoFacturacion": 2,
+    "fechaEmision": "2026-11-29",
+    "fechaVencimiento": "2026-12-02",
+    "fiscalClassification": {
+      "tipofactura": "A",
+      "tipoComprobante": "FA",
+      "prefijo": 7,
+      "destination": "arca",
+      "electronic": true
+    },
+    "periodoServicio": {
+      "yyyymm": "202612",
+      "firstDate": "2026-12-01",
+      "lastDate": "2026-12-31"
+    },
+    "idempotencyKey": "ABONO-PROD-202612-2653-1-FA-crear-SIN_PREVIA-13x1",
+    "items": [
+      {
+        "orden": 1,
+        "codItem": 13,
+        "descripcion": "A9500-4",
+        "precioBruto": 38000,
+        "tasaIva": 21,
+        "litrosAbonadosPorUnidad": 80,
+        "tipoItem": "A",
+        "cantidad": 1,
+        "dispensers": [
+          {
+            "cod_dispenser": 710,
+            "nro_serie": "10193760",
+            "marca": "LH",
+            "cod_abono_o_alquiler": 13
+          }
+        ],
+        "importeBruto": 38000,
+        "precioUnitarioNeto": 31404.958678,
+        "importeNeto": 31404.958678,
+        "iva": 6595.041322,
+        "totalReconstruido": 38000,
+        "totalDelta": 0,
+        "litrosAbonados": 80,
+        "litrosAbonoTotal": 80
+      }
+    ]
+  },
+  "payload": {
+    "environment": "produccion",
+    "representada": "20220334857",
+    "cbteTipo": 1,
+    "ptoVta": 7,
+    "docTipo": 80,
+    "docNro": "20387445847",
+    "concepto": 2,
+    "condicionIvaReceptorId": 1,
+    "cbteFch": "20261129",
+    "moneda": "PES",
+    "cotizacion": 1,
+    "items": [
+      {
+        "cantidad": 1,
+        "descripcion": "ABONO - DICIEMBRE 2026 - MENDOZA 620",
+        "precioUnitario": 31404.958678,
+        "alicuotaIva": 21
+      }
+    ],
+    "email": "tuemendoza@gmail.com",
+    "fchServDesde": "20261201",
+    "fchServHasta": "20261231",
+    "fchVtoPago": "20261129"
+  },
+  "totals": {
+    "legacyGrossTotal": 38000,
+    "reconstructedGrossTotal": 38000,
+    "totalDelta": 0,
+    "tolerance": 0.05
+  },
+  "blocked": false,
+  "blockers": []
+}

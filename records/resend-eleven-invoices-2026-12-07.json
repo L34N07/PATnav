@@ -1,0 +1,322 @@
+{
+  "requested_on": "2026-12-07",
+  "operation": "resend_to_current_customer_emails",
+  "status": "completed",
+  "result": {
+    "results": [
+      {
+        "invoice": "FA/7-40513",
+        "recipient": "info@samericanfoods.com",
+        "requestedAt": "2026-12-07T14:20:20.241Z",
+        "send": {
+          "ok": true,
+          "statusCode": 200,
+          "statusMessage": "OK",
+          "response": {
+            "enviado": true,
+            "email": {
+              "to": "info@samericanfoods.com",
+              "status": "sent"
+            }
+          }
+        },
+        "status": {
+          "ok": true,
+          "statusCode": 200,
+          "response": {
+            "found": true,
+            "ptoVta": 7,
+            "codAutorizacion": "86462838796084",
+            "emisionTipo": "CAE",
+            "fchVto": "20261125",
+            "fchProceso": "20261115123707",
+            "resultado": "A",
+            "concepto": 2,
+            "docTipo": 80,
+            "docNro": 30710918828,
+            "cbteDesde": 40513,
+            "cbteHasta": 40513,
+            "cbteFch": "20261115",
+            "impTotal": 38000,
+            "impTotConc": 0,
+            "impNeto": 31404.96,
+            "impOpEx": 0,
+            "impIVA": 6595.04,
+            "impTrib": 0,
+            "monId": "PES",
+            "monCotiz": 1,
+            "email": {
+              "to": "info@samericanfoods.com",
+              "status": "sent",
+              "error": null
+            }
+          }
+        }
+      },
+      {
+        "invoice": "FA/7-40513",
+        "recipient": "vciccarelli@samericanfoods.com",
+        "requestedAt": "2026-12-07T14:20:22.018Z",
+        "send": {
+          "ok": true,
+          "statusCode": 200,
+          "statusMessage": "OK",
+          "response": {
+            "enviado": true,
+            "email": {
+              "to": "vciccarelli@samericanfoods.com",
+              "status": "sent"
+            }
+          }
+        },
+        "status": {
+          "ok": true,
+          "statusCode": 200,
+          "response": {
+            "found": true,
+            "ptoVta": 7,
+            "codAutorizacion": "86462838796084",
+            "emisionTipo": "CAE",
+            "fchVto": "20261125",
+            "fchProceso": "20261115123707",
+            "resultado": "A",
+            "concepto": 2,
+            "docTipo": 80,
+            "docNro": 30710918828,
+            "cbteDesde": 40513,
+            "cbteHasta": 40513,
+            "cbteFch": "20261115",
+            "impTotal": 38000,
+            "impTotConc": 0,
+            "impNeto": 31404.96,
+            "impOpEx": 0,
+            "impIVA": 6595.04,
+            "impTrib": 0,
+            "monId": "PES",
+            "monCotiz": 1,
+            "email": {
+              "to": "vciccarelli@samericanfoods.com",
+              "status": "sent",
+              "error": null
+            }
+          }
+        }
+      },
+      {
+        "invoice": "FB/7-49254",
+        "recipient": "tucuman@uepcfi.org.ar",
+        "requestedAt": "2026-12-07T14:20:22.794Z",
+        "send": {
+          "ok": true,
+          "statusCode": 200,
+          "statusMessage": "OK",
+          "response": {
+            "enviado": true,
+            "email": {
+              "to": "tucuman@uepcfi.org.ar",
+              "status": "sent"
+            }
+          }
+        },
+        "status": {
+          "ok": true,
+          "statusCode": 200,
+          "response": {
+            "found": true,
+            "ptoVta": 7,
+            "codAutorizacion": "86462838668190",
+            "emisionTipo": "CAE",
+            "fchVto": "20261125",
+            "fchProceso": "20261115123604",
+            "resultado": "A",
+            "concepto": 2,
+            "docTipo": 80,
+            "docNro": 30546659670,
+            "cbteDesde": 49254,
+            "cbteHasta": 49254,
+            "cbteFch": "20261115",
+            "impTotal": 38000,
+            "impTotConc": 0,
+            "impNeto": 31404.96,
+            "impOpEx": 0,
+            "impIVA": 6595.04,
+            "impTrib": 0,
+            "monId": "PES",
+            "monCotiz": 1,
+            "email": {
+              "to": "tucuman@uepcfi.org.ar",
+              "status": "sent",
+              "error": null
+            }
+          }
+        }
+      }
+    ],
+    "omitted": [
+      {
+        "invoice": "FA/7-40500",
+        "reason": "sin correo cargado"
+      },
+      {
+        "invoice": "FA/7-40506",
+        "reason": "sin correo cargado"
+      },
+      {
+        "invoice": "FA/7-40509",
+        "reason": "sin correo cargado"
+      },
+      {
+        "invoice": "FA/7-40514",
+        "reason": "sin correo cargado"
+      },
+      {
+        "invoice": "FA/7-40520",
+        "reason": "sin correo cargado"
+      },
+      {
+        "invoice": "FB/7-49253",
+        "reason": "sin correo cargado"
+      },
+      {
+        "invoice": "FB/7-49256",
+        "reason": "sin correo cargado"
+      },
+      {
+        "invoice": "FB/7-49266",
+        "reason": "sin correo cargado"
+      },
+      {
+        "invoice": "FB/8-4799",
+        "reason": "sin correo cargado"
+      }
+    ]
+  },
+  "invoices": [
+    {
+      "tipo": "FA",
+      "prefijo": 7,
+      "numero": 40500,
+      "cod_cliente": 31,
+      "nro_lugar_entrega": 6,
+      "razon_social": "SIRI GRACIELA ALCIRA",
+      "email": "",
+      "cae": "86462838750277",
+      "recipients": []
+    },
+    {
+      "tipo": "FA",
+      "prefijo": 7,
+      "numero": 40506,
+      "cod_cliente": 1828,
+      "nro_lugar_entrega": 1,
+      "razon_social": "ESSILOR ARGENTINA SA",
+      "email": "",
+      "cae": "86462838764795",
+      "recipients": []
+    },
+    {
+      "tipo": "FA",
+      "prefijo": 7,
+      "numero": 40509,
+      "cod_cliente": 87,
+      "nro_lugar_entrega": 1,
+      "razon_social": "COCCIOLI GUIDO AGUSTO",
+      "email": "",
+      "cae": "86462838776606",
+      "recipients": []
+    },
+    {
+      "tipo": "FA",
+      "prefijo": 7,
+      "numero": 40513,
+      "cod_cliente": 1590,
+      "nro_lugar_entrega": 1,
+      "razon_social": "SOUTH  AMERICAN FOODS S.R.L",
+      "email": "info@samericanfoods.com;vciccarelli@samericanfoods.com",
+      "cae": "86462838796084",
+      "recipients": [
+        "info@samericanfoods.com",
+        "vciccarelli@samericanfoods.com"
+      ]
+    },
+    {
+      "tipo": "FA",
+      "prefijo": 7,
+      "numero": 40514,
+      "cod_cliente": 1768,
+      "nro_lugar_entrega": 1,
+      "razon_social": "CLAUDIO SAYAGO",
+      "email": null,
+      "cae": "86462838801144",
+      "recipients": []
+    },
+    {
+      "tipo": "FA",
+      "prefijo": 7,
+      "numero": 40520,
+      "cod_cliente": 2820,
+      "nro_lugar_entrega": 1,
+      "razon_social": "NORCAMP SA",
+      "email": "",
+      "cae": "86462838826954",
+      "recipients": []
+    },
+    {
+      "tipo": "FB",
+      "prefijo": 7,
+      "numero": 49253,
+      "cod_cliente": 580,
+      "nro_lugar_entrega": 1,
+      "razon_social": "INSTITUTO DEL NORTE ARGENTINO",
+      "email": null,
+      "cae": "86462838665464",
+      "recipients": []
+    },
+    {
+      "tipo": "FB",
+      "prefijo": 7,
+      "numero": 49254,
+      "cod_cliente": 777,
+      "nro_lugar_entrega": 1,
+      "razon_social": "CONCEJO FEDERAL DE INVERSIONES",
+      "email": "tucuman@uepcfi.org.ar",
+      "cae": "86462838668190",
+      "recipients": [
+        "tucuman@uepcfi.org.ar"
+      ]
+    },
+    {
+      "tipo": "FB",
+      "prefijo": 7,
+      "numero": 49256,
+      "cod_cliente": 1813,
+      "nro_lugar_entrega": 1,
+      "razon_social": "RECEPCION",
+      "email": null,
+      "cae": "86462838674034",
+      "recipients": []
+    },
+    {
+      "tipo": "FB",
+      "prefijo": 7,
+      "numero": 49266,
+      "cod_cliente": 2215,
+      "nro_lugar_entrega": 1,
+      "razon_social": "CONS. DE  PROP. DEL EDIF. DE CALLE BOLIV",
+      "email": "",
+      "cae": "86462838805119",
+      "recipients": []
+    },
+    {
+      "tipo": "FB",
+      "prefijo": 8,
+      "numero": 4799,
+      "cod_cliente": 3034,
+      "nro_lugar_entrega": 1,
+      "razon_social": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "email": "",
+      "cae": "86462392664349",
+      "recipients": []
+    }
+  ]
+}

@@ -6,14 +6,13 @@ const https = require('https')
 const path = require('path')
 const { pathToFileURL } = require('url')
 const { LocalSqlServer, PythonOdbcSqlServer } = require('./scripts/arca/local-sql-server')
-const { AbonoRepository } = require('./scripts/arca/abono-repository')
 const { ArcaApiProvider } = require('./scripts/arca/arca-api-provider')
-const { AbonoAuthorizationService } = require('./scripts/arca/abono-authorization-service')
 const { CuentaCorrienteRepository, CuentaCorrienteAuthorizationService } = require('./scripts/arca/cc-billing-service')
 const { FacultadBillingService } = require('./scripts/arca/facultad-billing-service')
 const { FacultadPdfService } = require('./scripts/arca/facultad-pdf-service')
 const { MovimientosRepository, MovimientosService } = require('./scripts/arca/movimientos-repository')
 const { runMovementDeletion } = require('./scripts/arca/run-movement-deletion')
+const { createAbonoRunner } = require('./scripts/arca/run-abono-worker')
 const { DispensersRepository, DispensersService } = require('./scripts/arca/dispensers-repository')
 const { ClientOnboardingRepository } = require('./scripts/arca/client-onboarding-repository')
 const { FiscalBacklogAuthorizationService } = require('./scripts/arca/fiscal-backlog-authorization-service')
@@ -1056,27 +1055,8 @@ const normalizeCuentaCorrientePeriod = value => {
   return raw
 }
 
-const buildAbonosRuntime = payload => {
-  const runtime = getArcaRuntimeConfig(payload?.environment || 'produccion')
-  const sql = runtime.sqlMode === 'python-odbc'
-    ? new PythonOdbcSqlServer({ database: runtime.sql.database })
-    : new LocalSqlServer()
-
-  assertRuntimeDatabase({ runtime, sqlSummary: sql.getConnectionSummary() })
-
-  const repository = new AbonoRepository(sql)
-  const provider = new ArcaApiProvider({
-    environment: runtime.environment,
-    representada: payload?.representada || process.env.ARCA_REPRESENTADA_CUIT || '20220334857',
-    ptoVta: runtime.ptoVtaElectronico,
-    concepto: 2,
-    fechaHomologacion: payload?.fechaEmision,
-    legacyPriceMode: 'gross'
-  })
-  const service = new AbonoAuthorizationService({ repository, provider })
-
-  return { runtime, sql, service }
-}
+const abonoRunner = createAbonoRunner()
+let quitAfterAbonos = false
 
 const buildAbonosPayload = payload => ({
   desde: normalizeAbonosDate(payload?.desde, 'Desde'),
@@ -1321,9 +1301,11 @@ const buildFacultadBillingRuntime = payload => {
 }
 
 const buildFacultadBillingPayload = payload => ({
-  periodo: normalizeCuentaCorrientePeriod(payload?.periodo),
+  periodoDesde: normalizeCuentaCorrientePeriod(payload?.periodoDesde ?? payload?.periodo),
+  periodoHasta: normalizeCuentaCorrientePeriod(payload?.periodoHasta ?? payload?.periodoDesde ?? payload?.periodo),
   precio20: payload?.precio20,
-  topeFactura: payload?.topeFactura
+  topeFactura: payload?.topeFactura,
+  minimoFactura: payload?.minimoFactura
 })
 
 const buildMovimientosRuntime = payload => {
@@ -1474,108 +1456,7 @@ dispensersHandler('dispensers:save', 'saveOperation')
 
 ipcMain.handle('abonos:preview', async (_event, payload) => {
   try {
-    const { runtime, sql, service } = buildAbonosRuntime(payload)
-    const request = buildAbonosPayload(payload)
-    const preflight = service.buildPendingFiscalPreflight().buildPreview({
-      targetDate: request.fechaHomologacion || request.desde
-    })
-
-    if (request.allowExtensions) {
-      const batch = service.buildBatchPreview(request)
-      const candidatos = [
-        ...batch.previews.map(preview => {
-          const action = preview.billingAction
-          const existing = preview.existingAbonoToUpdate
-          const motivo = action === 'actualizar_f4'
-            ? `Se actualizara FC/4-${existing.numero} con los dispensers activos.`
-            : action === 'ampliar_f7'
-              ? `Se creara un abono F/7 adicional solo por ${preview.abono.items.reduce((sum, item) => sum + Number(item.cantidad || 0), 0)} dispenser(es) nuevo(s).`
-              : null
-          return {
-            cliente: preview.selectedCandidate.cod_cliente,
-            punto: preview.selectedCandidate.nro_lugar_entrega,
-            razon_social: preview.selectedCandidate.razon_social,
-            tipo: preview.abono.tipoComprobante,
-            prefijo: preview.abono.fiscalClassification.prefijo,
-            destino: preview.abono.fiscalClassification.destination,
-            total: preview.totals.legacyGrossTotal,
-            dispensers: preview.abono.items.reduce((sum, item) => sum + Number(item.cantidad || 0), 0),
-            items: preview.abono.items.length,
-            periodo: preview.abono.periodoServicio.yyyymm,
-            fecha_vencimiento: preview.abono.fechaVencimiento,
-            estado: 'listo',
-            motivo,
-            warnings: motivo ? [motivo] : []
-          }
-        }),
-        ...batch.discarded.map(discard => ({
-          cliente: discard.cod_cliente,
-          punto: discard.nro_lugar_entrega,
-          razon_social: discard.razon_social,
-          tipo: 'REVISAR',
-          prefijo: 0,
-          destino: 'revisar',
-          total: 0,
-          dispensers: discard.valid_dispenser_count || 0,
-          items: 0,
-          periodo: request.desde.slice(0, 7).replace('-', ''),
-          estado: 'descartado',
-          motivo: (discard.reasons || []).join('; ') || 'No se pudo preparar el abono.',
-          warnings: discard.reasons || []
-        }))
-      ]
-
-      return {
-        modo: 'PREVIEW',
-        environment: runtime.environment,
-        escribe_db: false,
-        llama_arca: false,
-        confirmacion_requerida_para_generar:
-          runtime.environment === 'produccion' ? ABONOS_PRODUCTION_CONFIRMATION : 'CONFIRMAR_ABONOS_HOMOLOGACION',
-        db: sql.getConnectionSummary(),
-        preflight,
-        resumen: service.buildPreviewSummary(batch),
-        candidatos,
-        descartes: batch.discarded
-      }
-    }
-
-    const rangePreview = service.repository.getRangePreview({
-      desde: request.desde,
-      hasta: request.hasta,
-      limit: request.limit,
-      periodoDate: request.desde
-    })
-    const evaluatedCandidates = rangePreview.candidatos || []
-
-    return {
-      modo: 'PREVIEW',
-      environment: runtime.environment,
-      escribe_db: false,
-      llama_arca: false,
-      confirmacion_requerida_para_generar:
-        runtime.environment === 'produccion' ? ABONOS_PRODUCTION_CONFIRMATION : 'CONFIRMAR_ABONOS_HOMOLOGACION',
-      db: sql.getConnectionSummary(),
-      preflight,
-      resumen: service.buildPreviewSummaryFromRange(rangePreview.resumen || {}),
-      candidatos: evaluatedCandidates.map(candidate => ({
-        cliente: candidate.cod_cliente,
-        punto: candidate.nro_lugar_entrega,
-        razon_social: candidate.razon_social,
-        tipo: candidate.tipo_comprobante,
-        prefijo: candidate.prefijo_destino,
-        destino: candidate.destino_facturacion,
-        total: candidate.total_bruto,
-        dispensers: candidate.dispensers,
-        items: candidate.items,
-        periodo: candidate.periodo,
-        fecha_vencimiento: candidate.fecha_vencimiento,
-        estado: candidate.estado_preview,
-        motivo: candidate.motivo_preview,
-        warnings: candidate.motivo_preview ? [candidate.motivo_preview] : []
-      })),
-      descartes: []
-    }
+    return await abonoRunner.run('preview', payload, buildAbonosPayload(payload))
   } catch (error) {
     console.error('Failed to preview abonos:', error)
     return {
@@ -1594,15 +1475,10 @@ ipcMain.handle('abonos:generate', async (_event, payload) => {
       return { error: 'confirmation_required', details: 'Confirmacion explicita invalida.' }
     }
 
-    const { runtime, service } = buildAbonosRuntime(payload)
-    const request = buildAbonosPayload(payload)
-    const result = await service.processBatch(request)
-
-    return {
-      modo: 'CONFIRMADO_PRODUCCION',
-      environment: runtime.environment,
-      resumen: result.summary,
-      resultados: result.results
+    try {
+      return await abonoRunner.run('generate', payload, buildAbonosPayload(payload))
+    } finally {
+      if (quitAfterAbonos) app.quit()
     }
   } catch (error) {
     console.error('Failed to generate abonos:', error)
@@ -1945,6 +1821,12 @@ const createWindow = async () => {
 
   win.removeMenu()
   win.center()
+  win.on('close', event => {
+    if (abonoRunner.isGenerating()) {
+      quitAfterAbonos = true
+      event.preventDefault()
+    }
+  })
 
   let targetUrl = DEFAULT_URL
 
@@ -2841,6 +2723,7 @@ app.whenReady().then(async () => {
   }
 
   await createWindow()
+  abonoRunner.startEmails()
 })
 
 app.on('window-all-closed', () => {
@@ -2862,6 +2745,11 @@ app.on('activate', () => {
   }
 })
 
-app.on('before-quit', () => {
+app.on('before-quit', event => {
+  if (abonoRunner.isGenerating()) {
+    quitAfterAbonos = true
+    event.preventDefault()
+    return
+  }
   pythonBridge?.dispose()
 })

@@ -1,0 +1,99 @@
+{
+  "status": "verified",
+  "plan": {
+    "cliente": 104,
+    "punto": 1,
+    "tipo": "FB",
+    "prefijo": 7,
+    "numero_esperado": 49368,
+    "fecha": "2026-12-02",
+    "periodo": "2026-11-01",
+    "cantidad_x20": 110,
+    "precio_x20": 7000,
+    "total": 770000,
+    "cantidad_registrada": 93,
+    "alquileres_sin_cargo": 12,
+    "remitos_facturados": "REMITOS: Prefijo: 1 Numeros: 32501,32513,32515,32530,32548,32559,32566,32567,32584,32585,32587,32600  //  Prefijo: 2 Numeros: 31648,31717,31721,31753,31785  //  Prefijo: 3 Numeros: 26211,26213,26229,26249,26252,26269,26290,26293",
+    "remitos_adicionales_solo_texto": [
+      [
+        1,
+        32600
+      ],
+      [
+        2,
+        31785
+      ],
+      [
+        3,
+        26293
+      ]
+    ],
+    "idempotencyKey": "PROD-CC-104-202611-RR110",
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30675428081",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261202",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 12,
+          "descripcion": "ALQUILER - NOVIEMBRE 2026 - CATAMARCA 440",
+          "precioUnitario": 0,
+          "alicuotaIva": 21
+        },
+        {
+          "cantidad": 110,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 5785.123967,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "totals": {
+      "legacyGrossTotal": 770000,
+      "arcaEstimatedNetTotal": 636363.63637,
+      "arcaEstimatedVatTotal": 133636.363638,
+      "arcaEstimatedGrossTotal": 770000,
+      "grossTotalDelta": 0
+    }
+  },
+  "response": {
+    "ok": true,
+    "statusCode": 200,
+    "statusMessage": "OK",
+    "response": {
+      "resultado": "A",
+      "cae": "86485667255095",
+      "caeFchVto": "20261212",
+      "cbteNro": 49368,
+      "ptoVta": 7,
+      "cbteTipo": 6,
+      "observaciones": [],
+      "errores": [],
+      "pdfUrl": null
+    }
+  },
+  "approval": {
+    "resultado": "A",
+    "numero": 49368,
+    "cae": "86485667255095",
+    "vence": "20261212",
+    "punto": 7,
+    "tipo": 6,
+    "observaciones": [],
+    "errores": []
+  },
+  "saved": {
+    "status": "ok",
+    "numero": 49368,
+    "cae": "86485667255095",
+    "fecha_vencimiento_cae": "2026-12-12"
+  }
+}

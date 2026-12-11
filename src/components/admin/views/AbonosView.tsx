@@ -191,7 +191,9 @@ export default function AbonosView() {
         throw new Error(result.details || result.error)
       }
       setGeneration(result)
-      setStatusMessage("Generacion finalizada.")
+      setStatusMessage(result.emails_pendientes
+        ? `Generacion finalizada. ${result.emails_pendientes} emails se enviaran en segundo plano; consulte su estado en Emails.`
+        : "Generacion finalizada.")
     } catch (error) {
       console.error("No se pudo generar abonos:", error)
       setGeneration(null)
@@ -420,6 +422,14 @@ export default function AbonosView() {
             {isGenerating ? "Generando..." : "Generar abonos"}
           </button>
         </div>
+
+        {isGenerating || Boolean(generation?.emails_pendientes) ? (
+          <div className="abonos-side-summary" aria-live="polite">
+            <span>Envio de emails</span>
+            <strong>{isGenerating ? "Al finalizar el lote" : `${generation?.emails_pendientes} programados en segundo plano`}</strong>
+            {!isGenerating ? <button type="button" className="fetch-button" onClick={() => setSection("emails")}>Ver estado de emails</button> : null}
+          </div>
+        ) : null}
 
         <div className="abonos-side-summary">
           <span>Ambiente</span>

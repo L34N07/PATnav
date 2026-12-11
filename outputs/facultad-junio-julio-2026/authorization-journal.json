@@ -1,0 +1,3251 @@
+{
+  "batch": "FACULTAD-202606-202607-SIN-MINIMO",
+  "planHash": "8c037d37159365952b2a2bf4d471b57681c1e20784089be59b87a8bd857dfa69",
+  "entries": [
+    {
+      "sequence": 1,
+      "status": "SAVED",
+      "expectedNumber": 49267,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P1-PARTE1-4ccc324e1ecf2812",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 37,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:20:33.962Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075479823",
+          "caeFchVto": "20261209",
+          "cbteNro": 49267,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49267,
+        "cae": "86485075479823",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:20:35.776Z"
+    },
+    {
+      "sequence": 2,
+      "status": "SAVED",
+      "expectedNumber": 49268,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P1-PARTE2-00a5f1034b11a4ec",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 37,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:20:36.802Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075480851",
+          "caeFchVto": "20261209",
+          "cbteNro": 49268,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49268,
+        "cae": "86485075480851",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:20:38.668Z"
+    },
+    {
+      "sequence": 3,
+      "status": "SAVED",
+      "expectedNumber": 49269,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P1-PARTE3-ff257b445efb20ed",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 1,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:20:39.565Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075481912",
+          "caeFchVto": "20261209",
+          "cbteNro": 49269,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49269,
+        "cae": "86485075481912",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:20:41.158Z"
+    },
+    {
+      "sequence": 4,
+      "status": "SAVED",
+      "expectedNumber": 49270,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P2-PARTE1-bd86f24df96f94b4",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 9,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:20:42.044Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075482840",
+          "caeFchVto": "20261209",
+          "cbteNro": 49270,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49270,
+        "cae": "86485075482840",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:20:43.881Z"
+    },
+    {
+      "sequence": 5,
+      "status": "SAVED",
+      "expectedNumber": 49271,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P3-PARTE1-0a9728aaf0c56113",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 37,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:20:44.876Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075483927",
+          "caeFchVto": "20261209",
+          "cbteNro": 49271,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49271,
+        "cae": "86485075483927",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:20:46.618Z"
+    },
+    {
+      "sequence": 6,
+      "status": "SAVED",
+      "expectedNumber": 49272,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P3-PARTE2-d41d5cc3f514cf7b",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 28,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:20:47.539Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075484884",
+          "caeFchVto": "20261209",
+          "cbteNro": 49272,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49272,
+        "cae": "86485075484884",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:20:49.122Z"
+    },
+    {
+      "sequence": 7,
+      "status": "SAVED",
+      "expectedNumber": 49273,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P5-PARTE1-d136634b83921d8e",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 13,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:20:50.091Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075485801",
+          "caeFchVto": "20261209",
+          "cbteNro": 49273,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49273,
+        "cae": "86485075485801",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:20:51.984Z"
+    },
+    {
+      "sequence": 8,
+      "status": "SAVED",
+      "expectedNumber": 49274,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P6-PARTE1-8a3d76882164196c",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 8,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:20:53.001Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075486815",
+          "caeFchVto": "20261209",
+          "cbteNro": 49274,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49274,
+        "cae": "86485075486815",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:20:54.715Z"
+    },
+    {
+      "sequence": 9,
+      "status": "SAVED",
+      "expectedNumber": 49275,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P10-PARTE1-ce04acea743afef1",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 22,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:20:55.560Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075487785",
+          "caeFchVto": "20261209",
+          "cbteNro": 49275,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49275,
+        "cae": "86485075487785",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:20:57.127Z"
+    },
+    {
+      "sequence": 10,
+      "status": "SAVED",
+      "expectedNumber": 49276,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P12-PARTE1-d19e5313e64451a1",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 2,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:20:58.064Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075488668",
+          "caeFchVto": "20261209",
+          "cbteNro": 49276,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49276,
+        "cae": "86485075488668",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:20:59.800Z"
+    },
+    {
+      "sequence": 11,
+      "status": "SAVED",
+      "expectedNumber": 49277,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P14-PARTE1-d541a602379bb260",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 3,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:21:00.676Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075489583",
+          "caeFchVto": "20261209",
+          "cbteNro": 49277,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49277,
+        "cae": "86485075489583",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:21:02.480Z"
+    },
+    {
+      "sequence": 12,
+      "status": "SAVED",
+      "expectedNumber": 49278,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P15-PARTE1-186a512865466318",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 37,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:21:03.400Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075490731",
+          "caeFchVto": "20261209",
+          "cbteNro": 49278,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49278,
+        "cae": "86485075490731",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:21:05.063Z"
+    },
+    {
+      "sequence": 13,
+      "status": "SAVED",
+      "expectedNumber": 49279,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P15-PARTE2-65405568ca60143f",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 37,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:21:06.260Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075491761",
+          "caeFchVto": "20261209",
+          "cbteNro": 49279,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49279,
+        "cae": "86485075491761",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:21:07.851Z"
+    },
+    {
+      "sequence": 14,
+      "status": "SAVED",
+      "expectedNumber": 49280,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P15-PARTE3-7812db6876b0b669",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 18,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:21:08.741Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075492453",
+          "caeFchVto": "20261209",
+          "cbteNro": 49280,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49280,
+        "cae": "86485075492453",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:21:10.318Z"
+    },
+    {
+      "sequence": 15,
+      "status": "SAVED",
+      "expectedNumber": 49281,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P16-PARTE1-af6a8e8131450857",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 18,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:21:11.213Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075493585",
+          "caeFchVto": "20261209",
+          "cbteNro": 49281,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49281,
+        "cae": "86485075493585",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:21:12.822Z"
+    },
+    {
+      "sequence": 16,
+      "status": "SAVED",
+      "expectedNumber": 49282,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P17-PARTE1-ad3c9a6af2a29e1a",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 2,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:21:13.692Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075494599",
+          "caeFchVto": "20261209",
+          "cbteNro": 49282,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49282,
+        "cae": "86485075494599",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:21:15.311Z"
+    },
+    {
+      "sequence": 17,
+      "status": "SAVED",
+      "expectedNumber": 49283,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P18-PARTE1-492f541aeb175e5d",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 5,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:21:16.216Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075495587",
+          "caeFchVto": "20261209",
+          "cbteNro": 49283,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49283,
+        "cae": "86485075495587",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:21:17.963Z"
+    },
+    {
+      "sequence": 18,
+      "status": "SAVED",
+      "expectedNumber": 49284,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P19-PARTE1-9a88dcd5a567959f",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 12,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:21:18.837Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075496711",
+          "caeFchVto": "20261209",
+          "cbteNro": 49284,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49284,
+        "cae": "86485075496711",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:21:20.564Z"
+    },
+    {
+      "sequence": 19,
+      "status": "SAVED",
+      "expectedNumber": 49285,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P21-PARTE1-66b5b465783cf833",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 8,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:21:21.436Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075497652",
+          "caeFchVto": "20261209",
+          "cbteNro": 49285,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49285,
+        "cae": "86485075497652",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:21:23.198Z"
+    },
+    {
+      "sequence": 20,
+      "status": "SAVED",
+      "expectedNumber": 49286,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P22-PARTE1-49849520258f1db4",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 15,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:21:24.101Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075498551",
+          "caeFchVto": "20261209",
+          "cbteNro": 49286,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49286,
+        "cae": "86485075498551",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:21:25.776Z"
+    },
+    {
+      "sequence": 21,
+      "status": "SAVED",
+      "expectedNumber": 49287,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P23-PARTE1-b233d24841aab674",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 19,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:21:26.685Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075499303",
+          "caeFchVto": "20261209",
+          "cbteNro": 49287,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49287,
+        "cae": "86485075499303",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:21:28.387Z"
+    },
+    {
+      "sequence": 22,
+      "status": "SAVED",
+      "expectedNumber": 49288,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P24-PARTE1-96ff1a271fdd6e97",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 8,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:21:29.315Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075500074",
+          "caeFchVto": "20261209",
+          "cbteNro": 49288,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49288,
+        "cae": "86485075500074",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:21:30.900Z"
+    },
+    {
+      "sequence": 23,
+      "status": "SAVED",
+      "expectedNumber": 49289,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P25-PARTE1-ba2d09d839238d61",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 11,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:21:31.792Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075500972",
+          "caeFchVto": "20261209",
+          "cbteNro": 49289,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49289,
+        "cae": "86485075500972",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:21:33.569Z"
+    },
+    {
+      "sequence": 24,
+      "status": "SAVED",
+      "expectedNumber": 49290,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P27-PARTE1-3f1667a3fcb7b3b0",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 17,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:21:34.465Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075501973",
+          "caeFchVto": "20261209",
+          "cbteNro": 49290,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49290,
+        "cae": "86485075501973",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:21:36.130Z"
+    },
+    {
+      "sequence": 25,
+      "status": "SAVED",
+      "expectedNumber": 49291,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P28-PARTE1-cef852a1086d8576",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 4,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:21:38.119Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075503182",
+          "caeFchVto": "20261209",
+          "cbteNro": 49291,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49291,
+        "cae": "86485075503182",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:21:40.284Z"
+    },
+    {
+      "sequence": 26,
+      "status": "SAVED",
+      "expectedNumber": 49292,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P29-PARTE1-d2beab5c3764fb96",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 14,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:21:41.187Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075504329",
+          "caeFchVto": "20261209",
+          "cbteNro": 49292,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49292,
+        "cae": "86485075504329",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:21:42.941Z"
+    },
+    {
+      "sequence": 27,
+      "status": "SAVED",
+      "expectedNumber": 49293,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P30-PARTE1-4e7c53b138ce5cd4",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 4,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:21:43.816Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075505244",
+          "caeFchVto": "20261209",
+          "cbteNro": 49293,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49293,
+        "cae": "86485075505244",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:21:45.351Z"
+    },
+    {
+      "sequence": 28,
+      "status": "SAVED",
+      "expectedNumber": 49294,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P31-PARTE1-29eda57beaa6fb7a",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 6,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:21:46.333Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075506290",
+          "caeFchVto": "20261209",
+          "cbteNro": 49294,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49294,
+        "cae": "86485075506290",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:21:47.895Z"
+    },
+    {
+      "sequence": 29,
+      "status": "SAVED",
+      "expectedNumber": 49295,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P32-PARTE1-84a739feb91f7e05",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 5,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:21:48.881Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075507204",
+          "caeFchVto": "20261209",
+          "cbteNro": 49295,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49295,
+        "cae": "86485075507204",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:21:50.434Z"
+    },
+    {
+      "sequence": 30,
+      "status": "SAVED",
+      "expectedNumber": 49296,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P33-PARTE1-6432679f485e5f3e",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 13,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:21:51.315Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075508145",
+          "caeFchVto": "20261209",
+          "cbteNro": 49296,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49296,
+        "cae": "86485075508145",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:21:53.097Z"
+    },
+    {
+      "sequence": 31,
+      "status": "SAVED",
+      "expectedNumber": 49297,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P34-PARTE1-d802dac8bf9763c1",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 3,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:21:53.987Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075509146",
+          "caeFchVto": "20261209",
+          "cbteNro": 49297,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49297,
+        "cae": "86485075509146",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:21:55.597Z"
+    },
+    {
+      "sequence": 32,
+      "status": "SAVED",
+      "expectedNumber": 49298,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P35-PARTE1-39a683e3e2a8694a",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 16,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:21:56.492Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075509997",
+          "caeFchVto": "20261209",
+          "cbteNro": 49298,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49298,
+        "cae": "86485075509997",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:21:58.065Z"
+    },
+    {
+      "sequence": 33,
+      "status": "SAVED",
+      "expectedNumber": 49299,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P36-PARTE1-5f521c15a78f8e0e",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 3,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:21:58.932Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075510776",
+          "caeFchVto": "20261209",
+          "cbteNro": 49299,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49299,
+        "cae": "86485075510776",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:22:00.639Z"
+    },
+    {
+      "sequence": 34,
+      "status": "SAVED",
+      "expectedNumber": 49300,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P39-PARTE1-ae0fd0534c539540",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 21,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:22:01.630Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075511675",
+          "caeFchVto": "20261209",
+          "cbteNro": 49300,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49300,
+        "cae": "86485075511675",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:22:03.223Z"
+    },
+    {
+      "sequence": 35,
+      "status": "SAVED",
+      "expectedNumber": 49301,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P40-PARTE1-0e8298650315ccb1",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 4,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:22:04.072Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075512663",
+          "caeFchVto": "20261209",
+          "cbteNro": 49301,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49301,
+        "cae": "86485075512663",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:22:05.650Z"
+    },
+    {
+      "sequence": 36,
+      "status": "SAVED",
+      "expectedNumber": 49302,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P42-PARTE1-348ae252e5981bba",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 2,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:22:06.515Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075513693",
+          "caeFchVto": "20261209",
+          "cbteNro": 49302,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49302,
+        "cae": "86485075513693",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:22:08.359Z"
+    },
+    {
+      "sequence": 37,
+      "status": "SAVED",
+      "expectedNumber": 49303,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P45-PARTE1-f0a6ea59d1de7b6f",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 12,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:22:09.258Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075514754",
+          "caeFchVto": "20261209",
+          "cbteNro": 49303,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49303,
+        "cae": "86485075514754",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:22:10.839Z"
+    },
+    {
+      "sequence": 38,
+      "status": "SAVED",
+      "expectedNumber": 49304,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P46-PARTE1-75bcd91789c0d1fe",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 15,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:22:11.731Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075515742",
+          "caeFchVto": "20261209",
+          "cbteNro": 49304,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49304,
+        "cae": "86485075515742",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:22:13.332Z"
+    },
+    {
+      "sequence": 39,
+      "status": "SAVED",
+      "expectedNumber": 49305,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P47-PARTE1-54b7b2e0a9d96cac",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 9,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:22:14.230Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075516523",
+          "caeFchVto": "20261209",
+          "cbteNro": 49305,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49305,
+        "cae": "86485075516523",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:22:15.789Z"
+    },
+    {
+      "sequence": 40,
+      "status": "SAVED",
+      "expectedNumber": 49306,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P49-PARTE1-e7796403c9724078",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 3,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:22:16.697Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075517493",
+          "caeFchVto": "20261209",
+          "cbteNro": 49306,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49306,
+        "cae": "86485075517493",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:22:18.369Z"
+    },
+    {
+      "sequence": 41,
+      "status": "SAVED",
+      "expectedNumber": 49307,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P51-PARTE1-fad649b8f53c8c36",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 37,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:22:19.214Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075518541",
+          "caeFchVto": "20261209",
+          "cbteNro": 49307,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49307,
+        "cae": "86485075518541",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:22:21.018Z"
+    },
+    {
+      "sequence": 42,
+      "status": "SAVED",
+      "expectedNumber": 49308,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P51-PARTE2-13ab77548f646027",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 37,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:22:22.092Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075519660",
+          "caeFchVto": "20261209",
+          "cbteNro": 49308,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49308,
+        "cae": "86485075519660",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:22:23.620Z"
+    },
+    {
+      "sequence": 43,
+      "status": "SAVED",
+      "expectedNumber": 49309,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P51-PARTE3-76e1e6f62aed03e7",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 24,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:22:24.611Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075520478",
+          "caeFchVto": "20261209",
+          "cbteNro": 49309,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49309,
+        "cae": "86485075520478",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:22:26.403Z"
+    },
+    {
+      "sequence": 44,
+      "status": "SAVED",
+      "expectedNumber": 49310,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P52-PARTE1-61d70b40d8a1b674",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 9,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:22:27.287Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075521322",
+          "caeFchVto": "20261209",
+          "cbteNro": 49310,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49310,
+        "cae": "86485075521322",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:22:29.179Z"
+    },
+    {
+      "sequence": 45,
+      "status": "SAVED",
+      "expectedNumber": 49311,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P53-PARTE1-2b27e630fc0f9132",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 12,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:22:30.153Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075522263",
+          "caeFchVto": "20261209",
+          "cbteNro": 49311,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49311,
+        "cae": "86485075522263",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:22:31.709Z"
+    },
+    {
+      "sequence": 46,
+      "status": "SAVED",
+      "expectedNumber": 49312,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P55-PARTE1-583b87ada9c965fa",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 37,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:22:32.603Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075523222",
+          "caeFchVto": "20261209",
+          "cbteNro": 49312,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49312,
+        "cae": "86485075523222",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:22:34.482Z"
+    },
+    {
+      "sequence": 47,
+      "status": "SAVED",
+      "expectedNumber": 49313,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P55-PARTE2-ebc1f398367174a9",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 4,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:22:35.467Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075524236",
+          "caeFchVto": "20261209",
+          "cbteNro": 49313,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49313,
+        "cae": "86485075524236",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:22:37.147Z"
+    },
+    {
+      "sequence": 48,
+      "status": "SAVED",
+      "expectedNumber": 49314,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P59-PARTE1-d08c638a3b945f41",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 12,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:22:38.135Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075525431",
+          "caeFchVto": "20261209",
+          "cbteNro": 49314,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49314,
+        "cae": "86485075525431",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:22:39.787Z"
+    },
+    {
+      "sequence": 49,
+      "status": "SAVED",
+      "expectedNumber": 49315,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P60-PARTE1-b29ea58b5db1c7b3",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 12,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:22:40.673Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075526181",
+          "caeFchVto": "20261209",
+          "cbteNro": 49315,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49315,
+        "cae": "86485075526181",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:22:42.348Z"
+    },
+    {
+      "sequence": 50,
+      "status": "SAVED",
+      "expectedNumber": 49316,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P61-PARTE1-91cd69717d0ef030",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 16,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:22:43.303Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075527179",
+          "caeFchVto": "20261209",
+          "cbteNro": 49316,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49316,
+        "cae": "86485075527179",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:22:45.088Z"
+    },
+    {
+      "sequence": 51,
+      "status": "SAVED",
+      "expectedNumber": 49317,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P64-PARTE1-541f5931a75f883b",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 29,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:22:45.990Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075528112",
+          "caeFchVto": "20261209",
+          "cbteNro": 49317,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49317,
+        "cae": "86485075528112",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:22:47.691Z"
+    },
+    {
+      "sequence": 52,
+      "status": "SAVED",
+      "expectedNumber": 49318,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P66-PARTE1-a60bb6ea5f3a0d7f",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 5,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:22:48.558Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075529079",
+          "caeFchVto": "20261209",
+          "cbteNro": 49318,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49318,
+        "cae": "86485075529079",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:22:50.234Z"
+    },
+    {
+      "sequence": 53,
+      "status": "SAVED",
+      "expectedNumber": 49319,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P69-PARTE1-b5da39f9ee64d305",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 33,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:22:51.114Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075530010",
+          "caeFchVto": "20261209",
+          "cbteNro": 49319,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49319,
+        "cae": "86485075530010",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:22:52.729Z"
+    },
+    {
+      "sequence": 54,
+      "status": "SAVED",
+      "expectedNumber": 49320,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P72-PARTE1-54946a907ac1c20d",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 4,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:22:53.633Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075531079",
+          "caeFchVto": "20261209",
+          "cbteNro": 49320,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49320,
+        "cae": "86485075531079",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:22:55.309Z"
+    },
+    {
+      "sequence": 55,
+      "status": "SAVED",
+      "expectedNumber": 49321,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P73-PARTE1-244c9b1de8042c64",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 3,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:22:56.274Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075531993",
+          "caeFchVto": "20261209",
+          "cbteNro": 49321,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49321,
+        "cae": "86485075531993",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:22:57.933Z"
+    },
+    {
+      "sequence": 56,
+      "status": "SAVED",
+      "expectedNumber": 49322,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P74-PARTE1-84ed32f1842f0590",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 4,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:22:58.846Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075532863",
+          "caeFchVto": "20261209",
+          "cbteNro": 49322,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49322,
+        "cae": "86485075532863",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:23:00.424Z"
+    },
+    {
+      "sequence": 57,
+      "status": "SAVED",
+      "expectedNumber": 49323,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P75-PARTE1-d33f319f7fcd43c0",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 30,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:23:01.336Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075533704",
+          "caeFchVto": "20261209",
+          "cbteNro": 49323,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49323,
+        "cae": "86485075533704",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:23:02.969Z"
+    },
+    {
+      "sequence": 58,
+      "status": "SAVED",
+      "expectedNumber": 49324,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P76-PARTE1-3f0fa9ada97551df",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 7,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:23:03.833Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075534556",
+          "caeFchVto": "20261209",
+          "cbteNro": 49324,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49324,
+        "cae": "86485075534556",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:23:05.566Z"
+    },
+    {
+      "sequence": 59,
+      "status": "SAVED",
+      "expectedNumber": 49325,
+      "idempotencyKey": "PROD-FACULTAD-202606-202607-SIN-MINIMO-C1130-P77-PARTE1-a5e6eec887cd5da9",
+      "payload": {
+        "environment": "produccion",
+        "representada": "20220334857",
+        "cbteTipo": 6,
+        "ptoVta": 7,
+        "docTipo": 80,
+        "docNro": "30546670240",
+        "concepto": 1,
+        "condicionIvaReceptorId": 4,
+        "cbteFch": "20261129",
+        "moneda": "PES",
+        "cotizacion": 1,
+        "items": [
+          {
+            "cantidad": 8,
+            "descripcion": "BIDON 20L",
+            "precioUnitario": 7024.793388,
+            "alicuotaIva": 21
+          }
+        ]
+      },
+      "requestedAt": "2026-11-29T05:23:06.462Z",
+      "response": {
+        "ok": true,
+        "statusCode": 200,
+        "statusMessage": "OK",
+        "response": {
+          "resultado": "A",
+          "cae": "86485075535617",
+          "caeFchVto": "20261209",
+          "cbteNro": 49325,
+          "ptoVta": 7,
+          "cbteTipo": 6,
+          "observaciones": [],
+          "errores": [],
+          "pdfUrl": null
+        }
+      },
+      "approval": {
+        "resultado": "A",
+        "numero": 49325,
+        "cae": "86485075535617",
+        "vence": "2026-12-09",
+        "punto": 7,
+        "tipo": 6,
+        "observaciones": [],
+        "errores": []
+      },
+      "savedAt": "2026-11-29T05:23:08.163Z"
+    }
+  ]
+}

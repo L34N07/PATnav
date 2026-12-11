@@ -1,0 +1,7330 @@
+{
+  "batch": "FACULTAD-202606-202607-SIN-MINIMO",
+  "preparedAt": "2026-11-29T05:19:11.644Z",
+  "fiscalDate": "2026-11-29",
+  "coverageEnd": "2026-07-01",
+  "settings": {
+    "periodoDesde": "2026-06",
+    "periodoHasta": "2026-07",
+    "precio20": 8500,
+    "minimoFactura": 0,
+    "topeFactura": 320000
+  },
+  "header": {
+    "razon_social": "UNIVERSIDAD NACIONAL DE TUCUMAN                             ",
+    "cuit": "30546670240",
+    "cod_categoria": "E",
+    "dom_fiscal1": "AYACUCHO 491                  ",
+    "categoria": "Exento         ",
+    "tipofactura": "B"
+  },
+  "points": [
+    {
+      "cliente": 1130,
+      "punto": 1,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "LAMADRID 887",
+      "observacionesDomicilio": "2° RECTORADO",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30925,
+          "fecha": "2026-06-02",
+          "contenidos20": 14
+        },
+        {
+          "prefijo": 2,
+          "numero": 30949,
+          "fecha": "2026-06-09",
+          "contenidos20": 12
+        },
+        {
+          "prefijo": 2,
+          "numero": 30983,
+          "fecha": "2026-06-16",
+          "contenidos20": 12
+        },
+        {
+          "prefijo": 2,
+          "numero": 31059,
+          "fecha": "2026-06-30",
+          "contenidos20": 13
+        },
+        {
+          "prefijo": 2,
+          "numero": 31091,
+          "fecha": "2026-07-07",
+          "contenidos20": 12
+        },
+        {
+          "prefijo": 2,
+          "numero": 31138,
+          "fecha": "2026-07-28",
+          "contenidos20": 12
+        }
+      ],
+      "contenidos20": 75,
+      "contenidos10": 0,
+      "total": 637500,
+      "remitosCantidad": 6,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 37,
+          "total": 314500,
+          "remitos": [
+            {
+              "prefijo": 2,
+              "numero": 30925,
+              "fecha": "2026-06-02",
+              "contenidos20": 14
+            },
+            {
+              "prefijo": 2,
+              "numero": 30949,
+              "fecha": "2026-06-09",
+              "contenidos20": 12
+            },
+            {
+              "prefijo": 2,
+              "numero": 30983,
+              "fecha": "2026-06-16",
+              "contenidos20": 11
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 3,
+          "periodoDetalle": "ALQUILER - PARTE 1 DE 3 - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30925,30949,30983"
+        },
+        {
+          "cantidad": 37,
+          "total": 314500,
+          "remitos": [
+            {
+              "prefijo": 2,
+              "numero": 30983,
+              "fecha": "2026-06-16",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 31059,
+              "fecha": "2026-06-30",
+              "contenidos20": 13
+            },
+            {
+              "prefijo": 2,
+              "numero": 31091,
+              "fecha": "2026-07-07",
+              "contenidos20": 12
+            },
+            {
+              "prefijo": 2,
+              "numero": 31138,
+              "fecha": "2026-07-28",
+              "contenidos20": 11
+            }
+          ],
+          "orden": 2,
+          "totalDocumentos": 3,
+          "periodoDetalle": "ALQUILER - PARTE 2 DE 3 - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30983,31059,31091,31138"
+        },
+        {
+          "cantidad": 1,
+          "total": 8500,
+          "remitos": [
+            {
+              "prefijo": 2,
+              "numero": 31138,
+              "fecha": "2026-07-28",
+              "contenidos20": 1
+            }
+          ],
+          "orden": 3,
+          "totalDocumentos": 3,
+          "periodoDetalle": "ALQUILER - PARTE 3 DE 3 - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 31138"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 2,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "AYACUCHO 491",
+      "observacionesDomicilio": "PB DIR DESPACHO",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30919,
+          "fecha": "2026-06-02",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 2,
+          "numero": 31001,
+          "fecha": "2026-06-16",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31036,
+          "fecha": "2026-06-23",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31145,
+          "fecha": "2026-07-28",
+          "contenidos20": 3
+        }
+      ],
+      "contenidos20": 9,
+      "contenidos10": 0,
+      "total": 76500,
+      "remitosCantidad": 4,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 9,
+          "total": 76500,
+          "remitos": [
+            {
+              "prefijo": 2,
+              "numero": 30919,
+              "fecha": "2026-06-02",
+              "contenidos20": 3
+            },
+            {
+              "prefijo": 2,
+              "numero": 31001,
+              "fecha": "2026-06-16",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 31036,
+              "fecha": "2026-06-23",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 31145,
+              "fecha": "2026-07-28",
+              "contenidos20": 3
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30919,31001,31036,31145"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 3,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "AV ROCA 1900",
+      "observacionesDomicilio": "SEC DE PROYECTOS Y OBRAS",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 3,
+          "numero": 25777,
+          "fecha": "2026-06-05",
+          "contenidos20": 11
+        },
+        {
+          "prefijo": 3,
+          "numero": 25800,
+          "fecha": "2026-06-11",
+          "contenidos20": 12
+        },
+        {
+          "prefijo": 3,
+          "numero": 25819,
+          "fecha": "2026-06-18",
+          "contenidos20": 9
+        },
+        {
+          "prefijo": 3,
+          "numero": 25843,
+          "fecha": "2026-06-26",
+          "contenidos20": 15
+        },
+        {
+          "prefijo": 3,
+          "numero": 25867,
+          "fecha": "2026-07-03",
+          "contenidos20": 10
+        },
+        {
+          "prefijo": 3,
+          "numero": 25881,
+          "fecha": "2026-07-08",
+          "contenidos20": 8
+        }
+      ],
+      "contenidos20": 65,
+      "contenidos10": 0,
+      "total": 552500,
+      "remitosCantidad": 6,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 37,
+          "total": 314500,
+          "remitos": [
+            {
+              "prefijo": 3,
+              "numero": 25777,
+              "fecha": "2026-06-05",
+              "contenidos20": 11
+            },
+            {
+              "prefijo": 3,
+              "numero": 25800,
+              "fecha": "2026-06-11",
+              "contenidos20": 12
+            },
+            {
+              "prefijo": 3,
+              "numero": 25819,
+              "fecha": "2026-06-18",
+              "contenidos20": 9
+            },
+            {
+              "prefijo": 3,
+              "numero": 25843,
+              "fecha": "2026-06-26",
+              "contenidos20": 5
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 2,
+          "periodoDetalle": "ALQUILER - PARTE 1 DE 2 - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 3 Numeros: 25777,25800,25819,25843"
+        },
+        {
+          "cantidad": 28,
+          "total": 238000,
+          "remitos": [
+            {
+              "prefijo": 3,
+              "numero": 25843,
+              "fecha": "2026-06-26",
+              "contenidos20": 10
+            },
+            {
+              "prefijo": 3,
+              "numero": 25867,
+              "fecha": "2026-07-03",
+              "contenidos20": 10
+            },
+            {
+              "prefijo": 3,
+              "numero": 25881,
+              "fecha": "2026-07-08",
+              "contenidos20": 8
+            }
+          ],
+          "orden": 2,
+          "totalDocumentos": 2,
+          "periodoDetalle": "ALQUILER - PARTE 2 DE 2 - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 3 Numeros: 25843,25867,25881"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 5,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "AYACUCHO 491",
+      "observacionesDomicilio": "AREA DE COMUNICACIONES",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30914,
+          "fecha": "2026-06-02",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 30962,
+          "fecha": "2026-06-09",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 30993,
+          "fecha": "2026-06-16",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31026,
+          "fecha": "2026-06-23",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31050,
+          "fecha": "2026-06-30",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 2,
+          "numero": 31131,
+          "fecha": "2026-07-28",
+          "contenidos20": 2
+        }
+      ],
+      "contenidos20": 13,
+      "contenidos10": 0,
+      "total": 110500,
+      "remitosCantidad": 6,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 13,
+          "total": 110500,
+          "remitos": [
+            {
+              "prefijo": 2,
+              "numero": 30914,
+              "fecha": "2026-06-02",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 30962,
+              "fecha": "2026-06-09",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 30993,
+              "fecha": "2026-06-16",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 31026,
+              "fecha": "2026-06-23",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 31050,
+              "fecha": "2026-06-30",
+              "contenidos20": 3
+            },
+            {
+              "prefijo": 2,
+              "numero": 31131,
+              "fecha": "2026-07-28",
+              "contenidos20": 2
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30914,30962,30993,31026,31050,31131"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 6,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "AYACUCHO 491",
+      "observacionesDomicilio": "PB DIR DE PRESUPUESTO",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30910,
+          "fecha": "2026-06-02",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 30955,
+          "fecha": "2026-06-09",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 30986,
+          "fecha": "2026-06-16",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31022,
+          "fecha": "2026-06-23",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31056,
+          "fecha": "2026-06-30",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31128,
+          "fecha": "2026-07-28",
+          "contenidos20": 2
+        }
+      ],
+      "contenidos20": 8,
+      "contenidos10": 0,
+      "total": 68000,
+      "remitosCantidad": 6,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 8,
+          "total": 68000,
+          "remitos": [
+            {
+              "prefijo": 2,
+              "numero": 30910,
+              "fecha": "2026-06-02",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 30955,
+              "fecha": "2026-06-09",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 30986,
+              "fecha": "2026-06-16",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 31022,
+              "fecha": "2026-06-23",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 31056,
+              "fecha": "2026-06-30",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 31128,
+              "fecha": "2026-07-28",
+              "contenidos20": 2
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30910,30955,30986,31022,31056,31128"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 10,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "AYACUCHO 491",
+      "observacionesDomicilio": "1° DIR GRAL DE INFORMATICA",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30913,
+          "fecha": "2026-06-02",
+          "contenidos20": 4
+        },
+        {
+          "prefijo": 2,
+          "numero": 30959,
+          "fecha": "2026-06-09",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 2,
+          "numero": 30992,
+          "fecha": "2026-06-16",
+          "contenidos20": 4
+        },
+        {
+          "prefijo": 2,
+          "numero": 31024,
+          "fecha": "2026-06-23",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 2,
+          "numero": 31047,
+          "fecha": "2026-06-30",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 2,
+          "numero": 31129,
+          "fecha": "2026-07-28",
+          "contenidos20": 5
+        }
+      ],
+      "contenidos20": 22,
+      "contenidos10": 0,
+      "total": 187000,
+      "remitosCantidad": 6,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 22,
+          "total": 187000,
+          "remitos": [
+            {
+              "prefijo": 2,
+              "numero": 30913,
+              "fecha": "2026-06-02",
+              "contenidos20": 4
+            },
+            {
+              "prefijo": 2,
+              "numero": 30959,
+              "fecha": "2026-06-09",
+              "contenidos20": 3
+            },
+            {
+              "prefijo": 2,
+              "numero": 30992,
+              "fecha": "2026-06-16",
+              "contenidos20": 4
+            },
+            {
+              "prefijo": 2,
+              "numero": 31024,
+              "fecha": "2026-06-23",
+              "contenidos20": 3
+            },
+            {
+              "prefijo": 2,
+              "numero": 31047,
+              "fecha": "2026-06-30",
+              "contenidos20": 3
+            },
+            {
+              "prefijo": 2,
+              "numero": 31129,
+              "fecha": "2026-07-28",
+              "contenidos20": 5
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30913,30959,30992,31024,31047,31129"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 12,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "AYACUCHO 491",
+      "observacionesDomicilio": "ASOM",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30997,
+          "fecha": "2026-06-16",
+          "contenidos20": 2
+        }
+      ],
+      "contenidos20": 2,
+      "contenidos10": 0,
+      "total": 17000,
+      "remitosCantidad": 1,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 2,
+          "total": 17000,
+          "remitos": [
+            {
+              "prefijo": 2,
+              "numero": 30997,
+              "fecha": "2026-06-16",
+              "contenidos20": 2
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30997"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 14,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "AYACUCHO 491",
+      "observacionesDomicilio": "SEC.ECONOMICA-ADMINIS.",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30965,
+          "fecha": "2026-06-09",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31071,
+          "fecha": "2026-06-30",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31135,
+          "fecha": "2026-07-28",
+          "contenidos20": 1
+        }
+      ],
+      "contenidos20": 3,
+      "contenidos10": 0,
+      "total": 25500,
+      "remitosCantidad": 3,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 3,
+          "total": 25500,
+          "remitos": [
+            {
+              "prefijo": 2,
+              "numero": 30965,
+              "fecha": "2026-06-09",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 31071,
+              "fecha": "2026-06-30",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 31135,
+              "fecha": "2026-07-28",
+              "contenidos20": 1
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30965,31071,31135"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 15,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "AYACUCHO 491",
+      "observacionesDomicilio": "PB INTENDENCIA",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30923,
+          "fecha": "2026-06-02",
+          "contenidos20": 13
+        },
+        {
+          "prefijo": 2,
+          "numero": 30966,
+          "fecha": "2026-06-09",
+          "contenidos20": 13
+        },
+        {
+          "prefijo": 2,
+          "numero": 30996,
+          "fecha": "2026-06-16",
+          "contenidos20": 10
+        },
+        {
+          "prefijo": 2,
+          "numero": 31017,
+          "fecha": "2026-06-23",
+          "contenidos20": 12
+        },
+        {
+          "prefijo": 2,
+          "numero": 31034,
+          "fecha": "2026-06-23",
+          "contenidos20": 10
+        },
+        {
+          "prefijo": 2,
+          "numero": 31066,
+          "fecha": "2026-06-30",
+          "contenidos20": 12
+        },
+        {
+          "prefijo": 2,
+          "numero": 31095,
+          "fecha": "2026-07-07",
+          "contenidos20": 12
+        },
+        {
+          "prefijo": 2,
+          "numero": 31146,
+          "fecha": "2026-07-28",
+          "contenidos20": 10
+        }
+      ],
+      "contenidos20": 92,
+      "contenidos10": 0,
+      "total": 782000,
+      "remitosCantidad": 8,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 37,
+          "total": 314500,
+          "remitos": [
+            {
+              "prefijo": 2,
+              "numero": 30923,
+              "fecha": "2026-06-02",
+              "contenidos20": 13
+            },
+            {
+              "prefijo": 2,
+              "numero": 30966,
+              "fecha": "2026-06-09",
+              "contenidos20": 13
+            },
+            {
+              "prefijo": 2,
+              "numero": 30996,
+              "fecha": "2026-06-16",
+              "contenidos20": 10
+            },
+            {
+              "prefijo": 2,
+              "numero": 31017,
+              "fecha": "2026-06-23",
+              "contenidos20": 1
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 3,
+          "periodoDetalle": "ALQUILER - PARTE 1 DE 3 - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30923,30966,30996,31017"
+        },
+        {
+          "cantidad": 37,
+          "total": 314500,
+          "remitos": [
+            {
+              "prefijo": 2,
+              "numero": 31017,
+              "fecha": "2026-06-23",
+              "contenidos20": 11
+            },
+            {
+              "prefijo": 2,
+              "numero": 31034,
+              "fecha": "2026-06-23",
+              "contenidos20": 10
+            },
+            {
+              "prefijo": 2,
+              "numero": 31066,
+              "fecha": "2026-06-30",
+              "contenidos20": 12
+            },
+            {
+              "prefijo": 2,
+              "numero": 31095,
+              "fecha": "2026-07-07",
+              "contenidos20": 4
+            }
+          ],
+          "orden": 2,
+          "totalDocumentos": 3,
+          "periodoDetalle": "ALQUILER - PARTE 2 DE 3 - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 31017,31034,31066,31095"
+        },
+        {
+          "cantidad": 18,
+          "total": 153000,
+          "remitos": [
+            {
+              "prefijo": 2,
+              "numero": 31095,
+              "fecha": "2026-07-07",
+              "contenidos20": 8
+            },
+            {
+              "prefijo": 2,
+              "numero": 31146,
+              "fecha": "2026-07-28",
+              "contenidos20": 10
+            }
+          ],
+          "orden": 3,
+          "totalDocumentos": 3,
+          "periodoDetalle": "ALQUILER - PARTE 3 DE 3 - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 31095,31146"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 16,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "AYACUCHO 491",
+      "observacionesDomicilio": "1° DIR DE PERSONAL",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30931,
+          "fecha": "2026-06-02",
+          "contenidos20": 4
+        },
+        {
+          "prefijo": 2,
+          "numero": 30958,
+          "fecha": "2026-06-09",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 30991,
+          "fecha": "2026-06-16",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 2,
+          "numero": 31063,
+          "fecha": "2026-06-30",
+          "contenidos20": 5
+        },
+        {
+          "prefijo": 2,
+          "numero": 31144,
+          "fecha": "2026-07-28",
+          "contenidos20": 5
+        }
+      ],
+      "contenidos20": 18,
+      "contenidos10": 0,
+      "total": 153000,
+      "remitosCantidad": 5,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 18,
+          "total": 153000,
+          "remitos": [
+            {
+              "prefijo": 2,
+              "numero": 30931,
+              "fecha": "2026-06-02",
+              "contenidos20": 4
+            },
+            {
+              "prefijo": 2,
+              "numero": 30958,
+              "fecha": "2026-06-09",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 30991,
+              "fecha": "2026-06-16",
+              "contenidos20": 3
+            },
+            {
+              "prefijo": 2,
+              "numero": 31063,
+              "fecha": "2026-06-30",
+              "contenidos20": 5
+            },
+            {
+              "prefijo": 2,
+              "numero": 31144,
+              "fecha": "2026-07-28",
+              "contenidos20": 5
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30931,30958,30991,31063,31144"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 17,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "AYACUCHO 491",
+      "observacionesDomicilio": "1° SEC DE COMISIONES",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30960,
+          "fecha": "2026-06-09",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31048,
+          "fecha": "2026-06-30",
+          "contenidos20": 1
+        }
+      ],
+      "contenidos20": 2,
+      "contenidos10": 0,
+      "total": 17000,
+      "remitosCantidad": 2,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 2,
+          "total": 17000,
+          "remitos": [
+            {
+              "prefijo": 2,
+              "numero": 30960,
+              "fecha": "2026-06-09",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 31048,
+              "fecha": "2026-06-30",
+              "contenidos20": 1
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30960,31048"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 18,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "AYACUCHO 491",
+      "observacionesDomicilio": "1° DIR GENERAL ACADEMICA",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30961,
+          "fecha": "2026-06-09",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 30995,
+          "fecha": "2026-06-16",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31025,
+          "fecha": "2026-06-23",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31049,
+          "fecha": "2026-06-30",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31130,
+          "fecha": "2026-07-28",
+          "contenidos20": 1
+        }
+      ],
+      "contenidos20": 5,
+      "contenidos10": 0,
+      "total": 42500,
+      "remitosCantidad": 5,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 5,
+          "total": 42500,
+          "remitos": [
+            {
+              "prefijo": 2,
+              "numero": 30961,
+              "fecha": "2026-06-09",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 30995,
+              "fecha": "2026-06-16",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 31025,
+              "fecha": "2026-06-23",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 31049,
+              "fecha": "2026-06-30",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 31130,
+              "fecha": "2026-07-28",
+              "contenidos20": 1
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30961,30995,31025,31049,31130"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 19,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "AYACUCHO 491",
+      "observacionesDomicilio": "PB MESA DE ENTRADA",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30915,
+          "fecha": "2026-06-02",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 30964,
+          "fecha": "2026-06-09",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 30994,
+          "fecha": "2026-06-16",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31027,
+          "fecha": "2026-06-23",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31051,
+          "fecha": "2026-06-30",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31089,
+          "fecha": "2026-07-07",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31132,
+          "fecha": "2026-07-28",
+          "contenidos20": 2
+        }
+      ],
+      "contenidos20": 12,
+      "contenidos10": 0,
+      "total": 102000,
+      "remitosCantidad": 7,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 12,
+          "total": 102000,
+          "remitos": [
+            {
+              "prefijo": 2,
+              "numero": 30915,
+              "fecha": "2026-06-02",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 30964,
+              "fecha": "2026-06-09",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 30994,
+              "fecha": "2026-06-16",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 31027,
+              "fecha": "2026-06-23",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 31051,
+              "fecha": "2026-06-30",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 31089,
+              "fecha": "2026-07-07",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 31132,
+              "fecha": "2026-07-28",
+              "contenidos20": 2
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30915,30964,30994,31027,31051,31089,31132"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 21,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "JUJUY 361",
+      "observacionesDomicilio": "SEC DE POSTGRADO",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 1,
+          "numero": 31899,
+          "fecha": "2026-06-05",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 1,
+          "numero": 31929,
+          "fecha": "2026-06-11",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 1,
+          "numero": 31958,
+          "fecha": "2026-06-18",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 1,
+          "numero": 31987,
+          "fecha": "2026-06-25",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 1,
+          "numero": 32022,
+          "fecha": "2026-07-02",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 1,
+          "numero": 32101,
+          "fecha": "2026-07-30",
+          "contenidos20": 3
+        }
+      ],
+      "contenidos20": 8,
+      "contenidos10": 0,
+      "total": 68000,
+      "remitosCantidad": 6,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 8,
+          "total": 68000,
+          "remitos": [
+            {
+              "prefijo": 1,
+              "numero": 31899,
+              "fecha": "2026-06-05",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 1,
+              "numero": 31929,
+              "fecha": "2026-06-11",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 1,
+              "numero": 31958,
+              "fecha": "2026-06-18",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 1,
+              "numero": 31987,
+              "fecha": "2026-06-25",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 1,
+              "numero": 32022,
+              "fecha": "2026-07-02",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 1,
+              "numero": 32101,
+              "fecha": "2026-07-30",
+              "contenidos20": 3
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 1 Numeros: 31899,31929,31958,31987,32022,32101"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 22,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "AYACUCHO 491",
+      "observacionesDomicilio": "1° DIR HABERES",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30911,
+          "fecha": "2026-06-02",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 2,
+          "numero": 30956,
+          "fecha": "2026-06-09",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 30985,
+          "fecha": "2026-06-16",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31021,
+          "fecha": "2026-06-23",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31046,
+          "fecha": "2026-06-30",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 2,
+          "numero": 31127,
+          "fecha": "2026-07-28",
+          "contenidos20": 4
+        }
+      ],
+      "contenidos20": 15,
+      "contenidos10": 0,
+      "total": 127500,
+      "remitosCantidad": 6,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 15,
+          "total": 127500,
+          "remitos": [
+            {
+              "prefijo": 2,
+              "numero": 30911,
+              "fecha": "2026-06-02",
+              "contenidos20": 3
+            },
+            {
+              "prefijo": 2,
+              "numero": 30956,
+              "fecha": "2026-06-09",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 30985,
+              "fecha": "2026-06-16",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 31021,
+              "fecha": "2026-06-23",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 31046,
+              "fecha": "2026-06-30",
+              "contenidos20": 3
+            },
+            {
+              "prefijo": 2,
+              "numero": 31127,
+              "fecha": "2026-07-28",
+              "contenidos20": 4
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30911,30956,30985,31021,31046,31127"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 23,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "12 DE OCTUBRE 150",
+      "observacionesDomicilio": "AUTOMOTORES",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30908,
+          "fecha": "2026-06-02",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 2,
+          "numero": 30944,
+          "fecha": "2026-06-09",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31013,
+          "fecha": "2026-06-23",
+          "contenidos20": 4
+        },
+        {
+          "prefijo": 2,
+          "numero": 31057,
+          "fecha": "2026-06-30",
+          "contenidos20": 4
+        },
+        {
+          "prefijo": 2,
+          "numero": 31086,
+          "fecha": "2026-07-07",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31122,
+          "fecha": "2026-07-28",
+          "contenidos20": 4
+        }
+      ],
+      "contenidos20": 19,
+      "contenidos10": 0,
+      "total": 161500,
+      "remitosCantidad": 6,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 19,
+          "total": 161500,
+          "remitos": [
+            {
+              "prefijo": 2,
+              "numero": 30908,
+              "fecha": "2026-06-02",
+              "contenidos20": 3
+            },
+            {
+              "prefijo": 2,
+              "numero": 30944,
+              "fecha": "2026-06-09",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 31013,
+              "fecha": "2026-06-23",
+              "contenidos20": 4
+            },
+            {
+              "prefijo": 2,
+              "numero": 31057,
+              "fecha": "2026-06-30",
+              "contenidos20": 4
+            },
+            {
+              "prefijo": 2,
+              "numero": 31086,
+              "fecha": "2026-07-07",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 31122,
+              "fecha": "2026-07-28",
+              "contenidos20": 4
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30908,30944,31013,31057,31086,31122"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 24,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "GENERAL PAZ 826",
+      "observacionesDomicilio": "CASA DEL ESTUDIANTE",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 1,
+          "numero": 31933,
+          "fecha": "2026-06-11",
+          "contenidos20": 4
+        },
+        {
+          "prefijo": 1,
+          "numero": 31991,
+          "fecha": "2026-06-25",
+          "contenidos20": 4
+        }
+      ],
+      "contenidos20": 8,
+      "contenidos10": 0,
+      "total": 68000,
+      "remitosCantidad": 2,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 8,
+          "total": 68000,
+          "remitos": [
+            {
+              "prefijo": 1,
+              "numero": 31933,
+              "fecha": "2026-06-11",
+              "contenidos20": 4
+            },
+            {
+              "prefijo": 1,
+              "numero": 31991,
+              "fecha": "2026-06-25",
+              "contenidos20": 4
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 1 Numeros: 31933,31991"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 25,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "JUJUY 457",
+      "observacionesDomicilio": "DIR UNIVERSITARIA DE SALUD",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 1,
+          "numero": 31901,
+          "fecha": "2026-06-05",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 1,
+          "numero": 31940,
+          "fecha": "2026-06-12",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 1,
+          "numero": 31969,
+          "fecha": "2026-06-19",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 1,
+          "numero": 31996,
+          "fecha": "2026-06-26",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 1,
+          "numero": 32029,
+          "fecha": "2026-07-03",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 1,
+          "numero": 32108,
+          "fecha": "2026-07-31",
+          "contenidos20": 3
+        }
+      ],
+      "contenidos20": 11,
+      "contenidos10": 0,
+      "total": 93500,
+      "remitosCantidad": 6,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 11,
+          "total": 93500,
+          "remitos": [
+            {
+              "prefijo": 1,
+              "numero": 31901,
+              "fecha": "2026-06-05",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 1,
+              "numero": 31940,
+              "fecha": "2026-06-12",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 1,
+              "numero": 31969,
+              "fecha": "2026-06-19",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 1,
+              "numero": 31996,
+              "fecha": "2026-06-26",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 1,
+              "numero": 32029,
+              "fecha": "2026-07-03",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 1,
+              "numero": 32108,
+              "fecha": "2026-07-31",
+              "contenidos20": 3
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 1 Numeros: 31901,31940,31969,31996,32029,32108"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 27,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "AYACUCHO 291",
+      "observacionesDomicilio": "PUNA",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 1,
+          "numero": 31898,
+          "fecha": "2026-06-05",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 1,
+          "numero": 31927,
+          "fecha": "2026-06-11",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 1,
+          "numero": 31960,
+          "fecha": "2026-06-18",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 1,
+          "numero": 31985,
+          "fecha": "2026-06-25",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 1,
+          "numero": 32020,
+          "fecha": "2026-07-02",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 1,
+          "numero": 32098,
+          "fecha": "2026-07-30",
+          "contenidos20": 6
+        }
+      ],
+      "contenidos20": 17,
+      "contenidos10": 0,
+      "total": 144500,
+      "remitosCantidad": 6,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 17,
+          "total": 144500,
+          "remitos": [
+            {
+              "prefijo": 1,
+              "numero": 31898,
+              "fecha": "2026-06-05",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 1,
+              "numero": 31927,
+              "fecha": "2026-06-11",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 1,
+              "numero": 31960,
+              "fecha": "2026-06-18",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 1,
+              "numero": 31985,
+              "fecha": "2026-06-25",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 1,
+              "numero": 32020,
+              "fecha": "2026-07-02",
+              "contenidos20": 3
+            },
+            {
+              "prefijo": 1,
+              "numero": 32098,
+              "fecha": "2026-07-30",
+              "contenidos20": 6
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 1 Numeros: 31898,31927,31960,31985,32020,32098"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 28,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "JUJUY 457",
+      "observacionesDomicilio": "HIGIENE Y SEGURIDAD",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 1,
+          "numero": 31938,
+          "fecha": "2026-06-12",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 1,
+          "numero": 31967,
+          "fecha": "2026-06-19",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 1,
+          "numero": 32027,
+          "fecha": "2026-07-03",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 1,
+          "numero": 32106,
+          "fecha": "2026-07-31",
+          "contenidos20": 1
+        }
+      ],
+      "contenidos20": 4,
+      "contenidos10": 0,
+      "total": 34000,
+      "remitosCantidad": 4,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 4,
+          "total": 34000,
+          "remitos": [
+            {
+              "prefijo": 1,
+              "numero": 31938,
+              "fecha": "2026-06-12",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 1,
+              "numero": 31967,
+              "fecha": "2026-06-19",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 1,
+              "numero": 32027,
+              "fecha": "2026-07-03",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 1,
+              "numero": 32106,
+              "fecha": "2026-07-31",
+              "contenidos20": 1
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 1 Numeros: 31938,31967,32027,32106"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 29,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "LAS PIEDRAS 860",
+      "observacionesDomicilio": "DIR DE ASUNTOS JURIDICOS",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 1,
+          "numero": 31893,
+          "fecha": "2026-06-04",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 1,
+          "numero": 31928,
+          "fecha": "2026-06-11",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 1,
+          "numero": 31961,
+          "fecha": "2026-06-18",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 1,
+          "numero": 31986,
+          "fecha": "2026-06-25",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 1,
+          "numero": 32021,
+          "fecha": "2026-07-02",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 1,
+          "numero": 32099,
+          "fecha": "2026-07-30",
+          "contenidos20": 4
+        }
+      ],
+      "contenidos20": 14,
+      "contenidos10": 0,
+      "total": 119000,
+      "remitosCantidad": 6,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 14,
+          "total": 119000,
+          "remitos": [
+            {
+              "prefijo": 1,
+              "numero": 31893,
+              "fecha": "2026-06-04",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 1,
+              "numero": 31928,
+              "fecha": "2026-06-11",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 1,
+              "numero": 31961,
+              "fecha": "2026-06-18",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 1,
+              "numero": 31986,
+              "fecha": "2026-06-25",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 1,
+              "numero": 32021,
+              "fecha": "2026-07-02",
+              "contenidos20": 3
+            },
+            {
+              "prefijo": 1,
+              "numero": 32099,
+              "fecha": "2026-07-30",
+              "contenidos20": 4
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 1 Numeros: 31893,31928,31961,31986,32021,32099"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 30,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "LAMADRID 887",
+      "observacionesDomicilio": "1° CEREMONIAL Y PROTOCOLO",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30948,
+          "fecha": "2026-06-09",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31061,
+          "fecha": "2026-06-30",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31139,
+          "fecha": "2026-07-28",
+          "contenidos20": 2
+        }
+      ],
+      "contenidos20": 4,
+      "contenidos10": 0,
+      "total": 34000,
+      "remitosCantidad": 3,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 4,
+          "total": 34000,
+          "remitos": [
+            {
+              "prefijo": 2,
+              "numero": 30948,
+              "fecha": "2026-06-09",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 31061,
+              "fecha": "2026-06-30",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 31139,
+              "fecha": "2026-07-28",
+              "contenidos20": 2
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30948,31061,31139"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 31,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "LAMADRID 887",
+      "observacionesDomicilio": "PB ANEXO 1 DE RECTORADO",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30952,
+          "fecha": "2026-06-09",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 30981,
+          "fecha": "2026-06-16",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31018,
+          "fecha": "2026-06-23",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31054,
+          "fecha": "2026-06-30",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31088,
+          "fecha": "2026-07-07",
+          "contenidos20": 1
+        }
+      ],
+      "contenidos20": 6,
+      "contenidos10": 0,
+      "total": 51000,
+      "remitosCantidad": 5,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 6,
+          "total": 51000,
+          "remitos": [
+            {
+              "prefijo": 2,
+              "numero": 30952,
+              "fecha": "2026-06-09",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 30981,
+              "fecha": "2026-06-16",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 31018,
+              "fecha": "2026-06-23",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 31054,
+              "fecha": "2026-06-30",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 31088,
+              "fecha": "2026-07-07",
+              "contenidos20": 1
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30952,30981,31018,31054,31088"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 32,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "LAMADRID 887",
+      "observacionesDomicilio": "1° CAJA COMPLEMENTARIA",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30930,
+          "fecha": "2026-06-02",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 30988,
+          "fecha": "2026-06-16",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31030,
+          "fecha": "2026-06-23",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31093,
+          "fecha": "2026-07-07",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31141,
+          "fecha": "2026-07-28",
+          "contenidos20": 1
+        }
+      ],
+      "contenidos20": 5,
+      "contenidos10": 0,
+      "total": 42500,
+      "remitosCantidad": 5,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 5,
+          "total": 42500,
+          "remitos": [
+            {
+              "prefijo": 2,
+              "numero": 30930,
+              "fecha": "2026-06-02",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 30988,
+              "fecha": "2026-06-16",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 31030,
+              "fecha": "2026-06-23",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 31093,
+              "fecha": "2026-07-07",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 31141,
+              "fecha": "2026-07-28",
+              "contenidos20": 1
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30930,30988,31030,31093,31141"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 33,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "LAMADRID 887",
+      "observacionesDomicilio": "PB DIR DE PATRIMONIO",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30927,
+          "fecha": "2026-06-02",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 30953,
+          "fecha": "2026-06-09",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 30982,
+          "fecha": "2026-06-16",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31020,
+          "fecha": "2026-06-23",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31053,
+          "fecha": "2026-06-30",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31125,
+          "fecha": "2026-07-28",
+          "contenidos20": 3
+        }
+      ],
+      "contenidos20": 13,
+      "contenidos10": 0,
+      "total": 110500,
+      "remitosCantidad": 6,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 13,
+          "total": 110500,
+          "remitos": [
+            {
+              "prefijo": 2,
+              "numero": 30927,
+              "fecha": "2026-06-02",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 30953,
+              "fecha": "2026-06-09",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 30982,
+              "fecha": "2026-06-16",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 31020,
+              "fecha": "2026-06-23",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 31053,
+              "fecha": "2026-06-30",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 31125,
+              "fecha": "2026-07-28",
+              "contenidos20": 3
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30927,30953,30982,31020,31053,31125"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 34,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "GENERAL PAZ 826",
+      "observacionesDomicilio": "DIR GRAL BECAS",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 1,
+          "numero": 31932,
+          "fecha": "2026-06-11",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 1,
+          "numero": 31990,
+          "fecha": "2026-06-25",
+          "contenidos20": 1
+        }
+      ],
+      "contenidos20": 3,
+      "contenidos10": 0,
+      "total": 25500,
+      "remitosCantidad": 2,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 3,
+          "total": 25500,
+          "remitos": [
+            {
+              "prefijo": 1,
+              "numero": 31932,
+              "fecha": "2026-06-11",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 1,
+              "numero": 31990,
+              "fecha": "2026-06-25",
+              "contenidos20": 1
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 1 Numeros: 31932,31990"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 35,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "AV ROCA 2200",
+      "observacionesDomicilio": "IMPRENTA",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 3,
+          "numero": 25776,
+          "fecha": "2026-06-05",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 3,
+          "numero": 25801,
+          "fecha": "2026-06-11",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 3,
+          "numero": 25820,
+          "fecha": "2026-06-18",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 3,
+          "numero": 25844,
+          "fecha": "2026-06-26",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 3,
+          "numero": 25866,
+          "fecha": "2026-07-03",
+          "contenidos20": 4
+        },
+        {
+          "prefijo": 3,
+          "numero": 25880,
+          "fecha": "2026-07-08",
+          "contenidos20": 2
+        }
+      ],
+      "contenidos20": 16,
+      "contenidos10": 0,
+      "total": 136000,
+      "remitosCantidad": 6,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 16,
+          "total": 136000,
+          "remitos": [
+            {
+              "prefijo": 3,
+              "numero": 25776,
+              "fecha": "2026-06-05",
+              "contenidos20": 3
+            },
+            {
+              "prefijo": 3,
+              "numero": 25801,
+              "fecha": "2026-06-11",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 3,
+              "numero": 25820,
+              "fecha": "2026-06-18",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 3,
+              "numero": 25844,
+              "fecha": "2026-06-26",
+              "contenidos20": 3
+            },
+            {
+              "prefijo": 3,
+              "numero": 25866,
+              "fecha": "2026-07-03",
+              "contenidos20": 4
+            },
+            {
+              "prefijo": 3,
+              "numero": 25880,
+              "fecha": "2026-07-08",
+              "contenidos20": 2
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 3 Numeros: 25776,25801,25820,25844,25866,25880"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 36,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "SAN LORENZO 777",
+      "observacionesDomicilio": "CENTRO DE CAPACITACION",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 1,
+          "numero": 31926,
+          "fecha": "2026-06-11",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 1,
+          "numero": 32019,
+          "fecha": "2026-07-02",
+          "contenidos20": 2
+        }
+      ],
+      "contenidos20": 3,
+      "contenidos10": 0,
+      "total": 25500,
+      "remitosCantidad": 2,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 3,
+          "total": 25500,
+          "remitos": [
+            {
+              "prefijo": 1,
+              "numero": 31926,
+              "fecha": "2026-06-11",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 1,
+              "numero": 32019,
+              "fecha": "2026-07-02",
+              "contenidos20": 2
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 1 Numeros: 31926,32019"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 39,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "SAN MARTIN 1545",
+      "observacionesDomicilio": "MUSEO",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30909,
+          "fecha": "2026-06-02",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 30945,
+          "fecha": "2026-06-09",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 2,
+          "numero": 31002,
+          "fecha": "2026-06-16",
+          "contenidos20": 4
+        },
+        {
+          "prefijo": 2,
+          "numero": 31014,
+          "fecha": "2026-06-23",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31045,
+          "fecha": "2026-06-30",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 2,
+          "numero": 31087,
+          "fecha": "2026-07-07",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31123,
+          "fecha": "2026-07-28",
+          "contenidos20": 5
+        }
+      ],
+      "contenidos20": 21,
+      "contenidos10": 0,
+      "total": 178500,
+      "remitosCantidad": 7,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 21,
+          "total": 178500,
+          "remitos": [
+            {
+              "prefijo": 2,
+              "numero": 30909,
+              "fecha": "2026-06-02",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 30945,
+              "fecha": "2026-06-09",
+              "contenidos20": 3
+            },
+            {
+              "prefijo": 2,
+              "numero": 31002,
+              "fecha": "2026-06-16",
+              "contenidos20": 4
+            },
+            {
+              "prefijo": 2,
+              "numero": 31014,
+              "fecha": "2026-06-23",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 31045,
+              "fecha": "2026-06-30",
+              "contenidos20": 3
+            },
+            {
+              "prefijo": 2,
+              "numero": 31087,
+              "fecha": "2026-07-07",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 31123,
+              "fecha": "2026-07-28",
+              "contenidos20": 5
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30909,30945,31002,31014,31045,31087,31123"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 40,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "AYACUCHO 476",
+      "observacionesDomicilio": "PB-DIR PROTEC.UNIVERSITARIA",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30928,
+          "fecha": "2026-06-02",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 30987,
+          "fecha": "2026-06-16",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31029,
+          "fecha": "2026-06-23",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31140,
+          "fecha": "2026-07-28",
+          "contenidos20": 1
+        }
+      ],
+      "contenidos20": 4,
+      "contenidos10": 0,
+      "total": 34000,
+      "remitosCantidad": 4,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 4,
+          "total": 34000,
+          "remitos": [
+            {
+              "prefijo": 2,
+              "numero": 30928,
+              "fecha": "2026-06-02",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 30987,
+              "fecha": "2026-06-16",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 31029,
+              "fecha": "2026-06-23",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 31140,
+              "fecha": "2026-07-28",
+              "contenidos20": 1
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30928,30987,31029,31140"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 42,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "AYACUCHO 491",
+      "observacionesDomicilio": "ANEXO DE DESPACHO",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30917,
+          "fecha": "2026-06-02",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31068,
+          "fecha": "2026-06-30",
+          "contenidos20": 1
+        }
+      ],
+      "contenidos20": 2,
+      "contenidos10": 0,
+      "total": 17000,
+      "remitosCantidad": 2,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 2,
+          "total": 17000,
+          "remitos": [
+            {
+              "prefijo": 2,
+              "numero": 30917,
+              "fecha": "2026-06-02",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 31068,
+              "fecha": "2026-06-30",
+              "contenidos20": 1
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30917,31068"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 45,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "AYACUCHO 491",
+      "observacionesDomicilio": "DIR.CAMPUS VIRTUAL",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30921,
+          "fecha": "2026-06-02",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 30968,
+          "fecha": "2026-06-09",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31028,
+          "fecha": "2026-06-23",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31072,
+          "fecha": "2026-06-30",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 2,
+          "numero": 31148,
+          "fecha": "2026-07-28",
+          "contenidos20": 4
+        }
+      ],
+      "contenidos20": 12,
+      "contenidos10": 0,
+      "total": 102000,
+      "remitosCantidad": 5,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 12,
+          "total": 102000,
+          "remitos": [
+            {
+              "prefijo": 2,
+              "numero": 30921,
+              "fecha": "2026-06-02",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 30968,
+              "fecha": "2026-06-09",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 31028,
+              "fecha": "2026-06-23",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 31072,
+              "fecha": "2026-06-30",
+              "contenidos20": 3
+            },
+            {
+              "prefijo": 2,
+              "numero": 31148,
+              "fecha": "2026-07-28",
+              "contenidos20": 4
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30921,30968,31028,31072,31148"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 46,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "LAMADRID 815",
+      "observacionesDomicilio": "BIBLIOTECA CENTRAL",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30916,
+          "fecha": "2026-06-02",
+          "contenidos20": 4
+        },
+        {
+          "prefijo": 2,
+          "numero": 31000,
+          "fecha": "2026-06-16",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31035,
+          "fecha": "2026-06-23",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31067,
+          "fecha": "2026-06-30",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 2,
+          "numero": 31094,
+          "fecha": "2026-07-07",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31134,
+          "fecha": "2026-07-28",
+          "contenidos20": 2
+        }
+      ],
+      "contenidos20": 15,
+      "contenidos10": 0,
+      "total": 127500,
+      "remitosCantidad": 6,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 15,
+          "total": 127500,
+          "remitos": [
+            {
+              "prefijo": 2,
+              "numero": 30916,
+              "fecha": "2026-06-02",
+              "contenidos20": 4
+            },
+            {
+              "prefijo": 2,
+              "numero": 31000,
+              "fecha": "2026-06-16",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 31035,
+              "fecha": "2026-06-23",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 31067,
+              "fecha": "2026-06-30",
+              "contenidos20": 3
+            },
+            {
+              "prefijo": 2,
+              "numero": 31094,
+              "fecha": "2026-07-07",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 31134,
+              "fecha": "2026-07-28",
+              "contenidos20": 2
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30916,31000,31035,31067,31094,31134"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 47,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "JUJUY 351",
+      "observacionesDomicilio": "JUNTA ELECTORAL",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 1,
+          "numero": 31900,
+          "fecha": "2026-06-05",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 1,
+          "numero": 31930,
+          "fecha": "2026-06-11",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 1,
+          "numero": 31959,
+          "fecha": "2026-06-18",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 1,
+          "numero": 31988,
+          "fecha": "2026-06-25",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 1,
+          "numero": 32023,
+          "fecha": "2026-07-02",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 1,
+          "numero": 32100,
+          "fecha": "2026-07-30",
+          "contenidos20": 2
+        }
+      ],
+      "contenidos20": 9,
+      "contenidos10": 0,
+      "total": 76500,
+      "remitosCantidad": 6,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 9,
+          "total": 76500,
+          "remitos": [
+            {
+              "prefijo": 1,
+              "numero": 31900,
+              "fecha": "2026-06-05",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 1,
+              "numero": 31930,
+              "fecha": "2026-06-11",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 1,
+              "numero": 31959,
+              "fecha": "2026-06-18",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 1,
+              "numero": 31988,
+              "fecha": "2026-06-25",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 1,
+              "numero": 32023,
+              "fecha": "2026-07-02",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 1,
+              "numero": 32100,
+              "fecha": "2026-07-30",
+              "contenidos20": 2
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 1 Numeros: 31900,31930,31959,31988,32023,32100"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 49,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "AV INDEPENDENCIA 1800",
+      "observacionesDomicilio": "CENTRAL TELEFONICA",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 3,
+          "numero": 25840,
+          "fecha": "2026-06-25",
+          "contenidos20": 3
+        }
+      ],
+      "contenidos20": 3,
+      "contenidos10": 0,
+      "total": 25500,
+      "remitosCantidad": 1,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 3,
+          "total": 25500,
+          "remitos": [
+            {
+              "prefijo": 3,
+              "numero": 25840,
+              "fecha": "2026-06-25",
+              "contenidos20": 3
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 3 Numeros: 25840"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 51,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "HORCO MOLLE",
+      "observacionesDomicilio": "ESCUELA DE AGRICULTURA",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30935,
+          "fecha": "2026-06-03",
+          "contenidos20": 18
+        },
+        {
+          "prefijo": 2,
+          "numero": 30943,
+          "fecha": "2026-06-08",
+          "contenidos20": 9
+        },
+        {
+          "prefijo": 2,
+          "numero": 30974,
+          "fecha": "2026-06-10",
+          "contenidos20": 16
+        },
+        {
+          "prefijo": 2,
+          "numero": 31004,
+          "fecha": "2026-06-17",
+          "contenidos20": 17
+        },
+        {
+          "prefijo": 2,
+          "numero": 31039,
+          "fecha": "2026-06-24",
+          "contenidos20": 17
+        },
+        {
+          "prefijo": 2,
+          "numero": 31044,
+          "fecha": "2026-06-29",
+          "contenidos20": 9
+        },
+        {
+          "prefijo": 2,
+          "numero": 31085,
+          "fecha": "2026-07-06",
+          "contenidos20": 9
+        },
+        {
+          "prefijo": 2,
+          "numero": 31120,
+          "fecha": "2026-07-27",
+          "contenidos20": 3
+        }
+      ],
+      "contenidos20": 98,
+      "contenidos10": 0,
+      "total": 833000,
+      "remitosCantidad": 8,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 37,
+          "total": 314500,
+          "remitos": [
+            {
+              "prefijo": 2,
+              "numero": 30935,
+              "fecha": "2026-06-03",
+              "contenidos20": 18
+            },
+            {
+              "prefijo": 2,
+              "numero": 30943,
+              "fecha": "2026-06-08",
+              "contenidos20": 9
+            },
+            {
+              "prefijo": 2,
+              "numero": 30974,
+              "fecha": "2026-06-10",
+              "contenidos20": 10
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 3,
+          "periodoDetalle": "ALQUILER - PARTE 1 DE 3 - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30935,30943,30974"
+        },
+        {
+          "cantidad": 37,
+          "total": 314500,
+          "remitos": [
+            {
+              "prefijo": 2,
+              "numero": 30974,
+              "fecha": "2026-06-10",
+              "contenidos20": 6
+            },
+            {
+              "prefijo": 2,
+              "numero": 31004,
+              "fecha": "2026-06-17",
+              "contenidos20": 17
+            },
+            {
+              "prefijo": 2,
+              "numero": 31039,
+              "fecha": "2026-06-24",
+              "contenidos20": 14
+            }
+          ],
+          "orden": 2,
+          "totalDocumentos": 3,
+          "periodoDetalle": "ALQUILER - PARTE 2 DE 3 - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30974,31004,31039"
+        },
+        {
+          "cantidad": 24,
+          "total": 204000,
+          "remitos": [
+            {
+              "prefijo": 2,
+              "numero": 31039,
+              "fecha": "2026-06-24",
+              "contenidos20": 3
+            },
+            {
+              "prefijo": 2,
+              "numero": 31044,
+              "fecha": "2026-06-29",
+              "contenidos20": 9
+            },
+            {
+              "prefijo": 2,
+              "numero": 31085,
+              "fecha": "2026-07-06",
+              "contenidos20": 9
+            },
+            {
+              "prefijo": 2,
+              "numero": 31120,
+              "fecha": "2026-07-27",
+              "contenidos20": 3
+            }
+          ],
+          "orden": 3,
+          "totalDocumentos": 3,
+          "periodoDetalle": "ALQUILER - PARTE 3 DE 3 - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 31039,31044,31085,31120"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 52,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "LAMADRID 887",
+      "observacionesDomicilio": "CONSEJO DE ESCUELA EXPERIMENTAL PB",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30926,
+          "fecha": "2026-06-02",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 30951,
+          "fecha": "2026-06-09",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 30980,
+          "fecha": "2026-06-16",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31019,
+          "fecha": "2026-06-23",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31052,
+          "fecha": "2026-06-30",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31124,
+          "fecha": "2026-07-28",
+          "contenidos20": 2
+        }
+      ],
+      "contenidos20": 9,
+      "contenidos10": 0,
+      "total": 76500,
+      "remitosCantidad": 6,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 9,
+          "total": 76500,
+          "remitos": [
+            {
+              "prefijo": 2,
+              "numero": 30926,
+              "fecha": "2026-06-02",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 30951,
+              "fecha": "2026-06-09",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 30980,
+              "fecha": "2026-06-16",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 31019,
+              "fecha": "2026-06-23",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 31052,
+              "fecha": "2026-06-30",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 31124,
+              "fecha": "2026-07-28",
+              "contenidos20": 2
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30926,30951,30980,31019,31052,31124"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 53,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "LAMADRID 887",
+      "observacionesDomicilio": "3°AUDIT.INTERNA",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30922,
+          "fecha": "2026-06-02",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 30946,
+          "fecha": "2026-06-09",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 30979,
+          "fecha": "2026-06-16",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31015,
+          "fecha": "2026-06-23",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31058,
+          "fecha": "2026-06-30",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 2,
+          "numero": 31136,
+          "fecha": "2026-07-28",
+          "contenidos20": 3
+        }
+      ],
+      "contenidos20": 12,
+      "contenidos10": 0,
+      "total": 102000,
+      "remitosCantidad": 6,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 12,
+          "total": 102000,
+          "remitos": [
+            {
+              "prefijo": 2,
+              "numero": 30922,
+              "fecha": "2026-06-02",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 30946,
+              "fecha": "2026-06-09",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 30979,
+              "fecha": "2026-06-16",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 31015,
+              "fecha": "2026-06-23",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 31058,
+              "fecha": "2026-06-30",
+              "contenidos20": 3
+            },
+            {
+              "prefijo": 2,
+              "numero": 31136,
+              "fecha": "2026-07-28",
+              "contenidos20": 3
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30922,30946,30979,31015,31058,31136"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 55,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "AYACUCHO 476",
+      "observacionesDomicilio": "2° - BIENESTAR UNIVERSITARIO",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30932,
+          "fecha": "2026-06-02",
+          "contenidos20": 6
+        },
+        {
+          "prefijo": 2,
+          "numero": 30957,
+          "fecha": "2026-06-09",
+          "contenidos20": 6
+        },
+        {
+          "prefijo": 2,
+          "numero": 30990,
+          "fecha": "2026-06-16",
+          "contenidos20": 6
+        },
+        {
+          "prefijo": 2,
+          "numero": 31032,
+          "fecha": "2026-06-23",
+          "contenidos20": 6
+        },
+        {
+          "prefijo": 2,
+          "numero": 31064,
+          "fecha": "2026-06-30",
+          "contenidos20": 7
+        },
+        {
+          "prefijo": 2,
+          "numero": 31092,
+          "fecha": "2026-07-07",
+          "contenidos20": 5
+        },
+        {
+          "prefijo": 2,
+          "numero": 31143,
+          "fecha": "2026-07-28",
+          "contenidos20": 5
+        }
+      ],
+      "contenidos20": 41,
+      "contenidos10": 0,
+      "total": 348500,
+      "remitosCantidad": 7,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 37,
+          "total": 314500,
+          "remitos": [
+            {
+              "prefijo": 2,
+              "numero": 30932,
+              "fecha": "2026-06-02",
+              "contenidos20": 6
+            },
+            {
+              "prefijo": 2,
+              "numero": 30957,
+              "fecha": "2026-06-09",
+              "contenidos20": 6
+            },
+            {
+              "prefijo": 2,
+              "numero": 30990,
+              "fecha": "2026-06-16",
+              "contenidos20": 6
+            },
+            {
+              "prefijo": 2,
+              "numero": 31032,
+              "fecha": "2026-06-23",
+              "contenidos20": 6
+            },
+            {
+              "prefijo": 2,
+              "numero": 31064,
+              "fecha": "2026-06-30",
+              "contenidos20": 7
+            },
+            {
+              "prefijo": 2,
+              "numero": 31092,
+              "fecha": "2026-07-07",
+              "contenidos20": 5
+            },
+            {
+              "prefijo": 2,
+              "numero": 31143,
+              "fecha": "2026-07-28",
+              "contenidos20": 1
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 2,
+          "periodoDetalle": "ALQUILER - PARTE 1 DE 2 - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30932,30957,30990,31032,31064,31092,31143"
+        },
+        {
+          "cantidad": 4,
+          "total": 34000,
+          "remitos": [
+            {
+              "prefijo": 2,
+              "numero": 31143,
+              "fecha": "2026-07-28",
+              "contenidos20": 4
+            }
+          ],
+          "orden": 2,
+          "totalDocumentos": 2,
+          "periodoDetalle": "ALQUILER - PARTE 2 DE 2 - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 31143"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 59,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "AYACUCHO 491",
+      "observacionesDomicilio": "DIR DE MEDIOS INSTITUCIONALES",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30918,
+          "fecha": "2026-06-02",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 30967,
+          "fecha": "2026-06-09",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 30998,
+          "fecha": "2026-06-16",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31037,
+          "fecha": "2026-06-23",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31070,
+          "fecha": "2026-06-30",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 2,
+          "numero": 31147,
+          "fecha": "2026-07-28",
+          "contenidos20": 2
+        }
+      ],
+      "contenidos20": 12,
+      "contenidos10": 0,
+      "total": 102000,
+      "remitosCantidad": 6,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 12,
+          "total": 102000,
+          "remitos": [
+            {
+              "prefijo": 2,
+              "numero": 30918,
+              "fecha": "2026-06-02",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 30967,
+              "fecha": "2026-06-09",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 30998,
+              "fecha": "2026-06-16",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 31037,
+              "fecha": "2026-06-23",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 31070,
+              "fecha": "2026-06-30",
+              "contenidos20": 3
+            },
+            {
+              "prefijo": 2,
+              "numero": 31147,
+              "fecha": "2026-07-28",
+              "contenidos20": 2
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30918,30967,30998,31037,31070,31147"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 60,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "AYACUCHO 444",
+      "observacionesDomicilio": "TITULOS",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30912,
+          "fecha": "2026-06-02",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 30954,
+          "fecha": "2026-06-09",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 30984,
+          "fecha": "2026-06-16",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31023,
+          "fecha": "2026-06-23",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 2,
+          "numero": 31055,
+          "fecha": "2026-06-30",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31126,
+          "fecha": "2026-07-28",
+          "contenidos20": 3
+        }
+      ],
+      "contenidos20": 12,
+      "contenidos10": 0,
+      "total": 102000,
+      "remitosCantidad": 6,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 12,
+          "total": 102000,
+          "remitos": [
+            {
+              "prefijo": 2,
+              "numero": 30912,
+              "fecha": "2026-06-02",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 30954,
+              "fecha": "2026-06-09",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 30984,
+              "fecha": "2026-06-16",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 31023,
+              "fecha": "2026-06-23",
+              "contenidos20": 3
+            },
+            {
+              "prefijo": 2,
+              "numero": 31055,
+              "fecha": "2026-06-30",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 31126,
+              "fecha": "2026-07-28",
+              "contenidos20": 3
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30912,30954,30984,31023,31055,31126"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 61,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "AV ACONQUIJA 729",
+      "observacionesDomicilio": "DIR. DE SERVICIOS AUDIOVISUALES",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30940,
+          "fecha": "2026-06-05",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 2,
+          "numero": 30976,
+          "fecha": "2026-06-12",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31007,
+          "fecha": "2026-06-19",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31042,
+          "fecha": "2026-06-26",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 2,
+          "numero": 31081,
+          "fecha": "2026-07-03",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31153,
+          "fecha": "2026-07-31",
+          "contenidos20": 4
+        }
+      ],
+      "contenidos20": 16,
+      "contenidos10": 0,
+      "total": 136000,
+      "remitosCantidad": 6,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 16,
+          "total": 136000,
+          "remitos": [
+            {
+              "prefijo": 2,
+              "numero": 30940,
+              "fecha": "2026-06-05",
+              "contenidos20": 3
+            },
+            {
+              "prefijo": 2,
+              "numero": 30976,
+              "fecha": "2026-06-12",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 31007,
+              "fecha": "2026-06-19",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 31042,
+              "fecha": "2026-06-26",
+              "contenidos20": 3
+            },
+            {
+              "prefijo": 2,
+              "numero": 31081,
+              "fecha": "2026-07-03",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 31153,
+              "fecha": "2026-07-31",
+              "contenidos20": 4
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30940,30976,31007,31042,31081,31153"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 64,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "JUJUY 457",
+      "observacionesDomicilio": "ASPE",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 1,
+          "numero": 31902,
+          "fecha": "2026-06-05",
+          "contenidos20": 4
+        },
+        {
+          "prefijo": 1,
+          "numero": 31939,
+          "fecha": "2026-06-12",
+          "contenidos20": 4
+        },
+        {
+          "prefijo": 1,
+          "numero": 31968,
+          "fecha": "2026-06-19",
+          "contenidos20": 4
+        },
+        {
+          "prefijo": 1,
+          "numero": 31995,
+          "fecha": "2026-06-26",
+          "contenidos20": 5
+        },
+        {
+          "prefijo": 1,
+          "numero": 32028,
+          "fecha": "2026-07-03",
+          "contenidos20": 4
+        },
+        {
+          "prefijo": 1,
+          "numero": 32107,
+          "fecha": "2026-07-31",
+          "contenidos20": 8
+        }
+      ],
+      "contenidos20": 29,
+      "contenidos10": 0,
+      "total": 246500,
+      "remitosCantidad": 6,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 29,
+          "total": 246500,
+          "remitos": [
+            {
+              "prefijo": 1,
+              "numero": 31902,
+              "fecha": "2026-06-05",
+              "contenidos20": 4
+            },
+            {
+              "prefijo": 1,
+              "numero": 31939,
+              "fecha": "2026-06-12",
+              "contenidos20": 4
+            },
+            {
+              "prefijo": 1,
+              "numero": 31968,
+              "fecha": "2026-06-19",
+              "contenidos20": 4
+            },
+            {
+              "prefijo": 1,
+              "numero": 31995,
+              "fecha": "2026-06-26",
+              "contenidos20": 5
+            },
+            {
+              "prefijo": 1,
+              "numero": 32028,
+              "fecha": "2026-07-03",
+              "contenidos20": 4
+            },
+            {
+              "prefijo": 1,
+              "numero": 32107,
+              "fecha": "2026-07-31",
+              "contenidos20": 8
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 1 Numeros: 31902,31939,31968,31995,32028,32107"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 66,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "AYACUCHO 491",
+      "observacionesDomicilio": "SECRETARIA GENERAL 1°",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30920,
+          "fecha": "2026-06-02",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 30999,
+          "fecha": "2026-06-16",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31069,
+          "fecha": "2026-06-30",
+          "contenidos20": 2
+        }
+      ],
+      "contenidos20": 5,
+      "contenidos10": 0,
+      "total": 42500,
+      "remitosCantidad": 3,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 5,
+          "total": 42500,
+          "remitos": [
+            {
+              "prefijo": 2,
+              "numero": 30920,
+              "fecha": "2026-06-02",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 30999,
+              "fecha": "2026-06-16",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 31069,
+              "fecha": "2026-06-30",
+              "contenidos20": 2
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30920,30999,31069"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 69,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "AV INDEPENDENCIA 1800",
+      "observacionesDomicilio": "CENTRO MONITOREO",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 3,
+          "numero": 25778,
+          "fecha": "2026-06-05",
+          "contenidos20": 4
+        },
+        {
+          "prefijo": 3,
+          "numero": 25799,
+          "fecha": "2026-06-11",
+          "contenidos20": 5
+        },
+        {
+          "prefijo": 3,
+          "numero": 25818,
+          "fecha": "2026-06-18",
+          "contenidos20": 4
+        },
+        {
+          "prefijo": 3,
+          "numero": 25841,
+          "fecha": "2026-06-25",
+          "contenidos20": 4
+        },
+        {
+          "prefijo": 3,
+          "numero": 25863,
+          "fecha": "2026-07-02",
+          "contenidos20": 6
+        },
+        {
+          "prefijo": 3,
+          "numero": 25893,
+          "fecha": "2026-07-13",
+          "contenidos20": 6
+        },
+        {
+          "prefijo": 3,
+          "numero": 25909,
+          "fecha": "2026-07-16",
+          "contenidos20": 4
+        }
+      ],
+      "contenidos20": 33,
+      "contenidos10": 0,
+      "total": 280500,
+      "remitosCantidad": 7,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 33,
+          "total": 280500,
+          "remitos": [
+            {
+              "prefijo": 3,
+              "numero": 25778,
+              "fecha": "2026-06-05",
+              "contenidos20": 4
+            },
+            {
+              "prefijo": 3,
+              "numero": 25799,
+              "fecha": "2026-06-11",
+              "contenidos20": 5
+            },
+            {
+              "prefijo": 3,
+              "numero": 25818,
+              "fecha": "2026-06-18",
+              "contenidos20": 4
+            },
+            {
+              "prefijo": 3,
+              "numero": 25841,
+              "fecha": "2026-06-25",
+              "contenidos20": 4
+            },
+            {
+              "prefijo": 3,
+              "numero": 25863,
+              "fecha": "2026-07-02",
+              "contenidos20": 6
+            },
+            {
+              "prefijo": 3,
+              "numero": 25893,
+              "fecha": "2026-07-13",
+              "contenidos20": 6
+            },
+            {
+              "prefijo": 3,
+              "numero": 25909,
+              "fecha": "2026-07-16",
+              "contenidos20": 4
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 3 Numeros: 25778,25799,25818,25841,25863,25893,25909"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 72,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "AYACUCHO 491",
+      "observacionesDomicilio": "SEC. GENERO DIVERSIDAD Y DER.HUMANOS",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 1,
+          "numero": 31931,
+          "fecha": "2026-06-11",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 1,
+          "numero": 31989,
+          "fecha": "2026-06-25",
+          "contenidos20": 2
+        }
+      ],
+      "contenidos20": 4,
+      "contenidos10": 0,
+      "total": 34000,
+      "remitosCantidad": 2,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 4,
+          "total": 34000,
+          "remitos": [
+            {
+              "prefijo": 1,
+              "numero": 31931,
+              "fecha": "2026-06-11",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 1,
+              "numero": 31989,
+              "fecha": "2026-06-25",
+              "contenidos20": 2
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 1 Numeros: 31931,31989"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 73,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "AYACUCHO 491",
+      "observacionesDomicilio": "RELACIONES INSTITUCIONALES",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30963,
+          "fecha": "2026-06-09",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31065,
+          "fecha": "2026-06-30",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31133,
+          "fecha": "2026-07-28",
+          "contenidos20": 1
+        }
+      ],
+      "contenidos20": 3,
+      "contenidos10": 0,
+      "total": 25500,
+      "remitosCantidad": 3,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 3,
+          "total": 25500,
+          "remitos": [
+            {
+              "prefijo": 2,
+              "numero": 30963,
+              "fecha": "2026-06-09",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 31065,
+              "fecha": "2026-06-30",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 31133,
+              "fecha": "2026-07-28",
+              "contenidos20": 1
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30963,31065,31133"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 74,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "JUJUY 457",
+      "observacionesDomicilio": "DIR.ADMINISTRATIVA-1° PISO",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 1,
+          "numero": 31937,
+          "fecha": "2026-06-12",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 1,
+          "numero": 31994,
+          "fecha": "2026-06-26",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 1,
+          "numero": 32026,
+          "fecha": "2026-07-03",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 1,
+          "numero": 32105,
+          "fecha": "2026-07-31",
+          "contenidos20": 1
+        }
+      ],
+      "contenidos20": 4,
+      "contenidos10": 0,
+      "total": 34000,
+      "remitosCantidad": 4,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 4,
+          "total": 34000,
+          "remitos": [
+            {
+              "prefijo": 1,
+              "numero": 31937,
+              "fecha": "2026-06-12",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 1,
+              "numero": 31994,
+              "fecha": "2026-06-26",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 1,
+              "numero": 32026,
+              "fecha": "2026-07-03",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 1,
+              "numero": 32105,
+              "fecha": "2026-07-31",
+              "contenidos20": 1
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 1 Numeros: 31937,31994,32026,32105"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 75,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "AV ROCA 1800",
+      "observacionesDomicilio": "GUARDIA",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 3,
+          "numero": 25775,
+          "fecha": "2026-06-05",
+          "contenidos20": 5
+        },
+        {
+          "prefijo": 3,
+          "numero": 25802,
+          "fecha": "2026-06-11",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 3,
+          "numero": 25821,
+          "fecha": "2026-06-18",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 3,
+          "numero": 25845,
+          "fecha": "2026-06-26",
+          "contenidos20": 4
+        },
+        {
+          "prefijo": 3,
+          "numero": 25864,
+          "fecha": "2026-07-02",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 3,
+          "numero": 25892,
+          "fecha": "2026-07-13",
+          "contenidos20": 4
+        },
+        {
+          "prefijo": 3,
+          "numero": 25908,
+          "fecha": "2026-07-16",
+          "contenidos20": 6
+        },
+        {
+          "prefijo": 3,
+          "numero": 25925,
+          "fecha": "2026-07-30",
+          "contenidos20": 2
+        }
+      ],
+      "contenidos20": 30,
+      "contenidos10": 0,
+      "total": 255000,
+      "remitosCantidad": 8,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 30,
+          "total": 255000,
+          "remitos": [
+            {
+              "prefijo": 3,
+              "numero": 25775,
+              "fecha": "2026-06-05",
+              "contenidos20": 5
+            },
+            {
+              "prefijo": 3,
+              "numero": 25802,
+              "fecha": "2026-06-11",
+              "contenidos20": 3
+            },
+            {
+              "prefijo": 3,
+              "numero": 25821,
+              "fecha": "2026-06-18",
+              "contenidos20": 3
+            },
+            {
+              "prefijo": 3,
+              "numero": 25845,
+              "fecha": "2026-06-26",
+              "contenidos20": 4
+            },
+            {
+              "prefijo": 3,
+              "numero": 25864,
+              "fecha": "2026-07-02",
+              "contenidos20": 3
+            },
+            {
+              "prefijo": 3,
+              "numero": 25892,
+              "fecha": "2026-07-13",
+              "contenidos20": 4
+            },
+            {
+              "prefijo": 3,
+              "numero": 25908,
+              "fecha": "2026-07-16",
+              "contenidos20": 6
+            },
+            {
+              "prefijo": 3,
+              "numero": 25925,
+              "fecha": "2026-07-30",
+              "contenidos20": 2
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 3 Numeros: 25775,25802,25821,25845,25864,25892,25908,25925"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 76,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "LAMADRID 887",
+      "observacionesDomicilio": "RELACIONES INTERNACIONALES",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30924,
+          "fecha": "2026-06-02",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 30947,
+          "fecha": "2026-06-09",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31016,
+          "fecha": "2026-06-23",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31060,
+          "fecha": "2026-06-30",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31137,
+          "fecha": "2026-07-28",
+          "contenidos20": 2
+        }
+      ],
+      "contenidos20": 7,
+      "contenidos10": 0,
+      "total": 59500,
+      "remitosCantidad": 5,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 7,
+          "total": 59500,
+          "remitos": [
+            {
+              "prefijo": 2,
+              "numero": 30924,
+              "fecha": "2026-06-02",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 30947,
+              "fecha": "2026-06-09",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 31016,
+              "fecha": "2026-06-23",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 31060,
+              "fecha": "2026-06-30",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 31137,
+              "fecha": "2026-07-28",
+              "contenidos20": 2
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30924,30947,31016,31060,31137"
+        }
+      ]
+    },
+    {
+      "cliente": 1130,
+      "punto": 77,
+      "razonSocial": "UNIVERSIDAD NACIONAL DE TUCUMAN",
+      "domicilio": "AYACUCHO 476",
+      "observacionesDomicilio": "DISUNT",
+      "tipoFactura": "B",
+      "facturasExistentes": 0,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30929,
+          "fecha": "2026-06-02",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 30950,
+          "fecha": "2026-06-09",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 30989,
+          "fecha": "2026-06-16",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31031,
+          "fecha": "2026-06-23",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31062,
+          "fecha": "2026-06-30",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31142,
+          "fecha": "2026-07-28",
+          "contenidos20": 1
+        }
+      ],
+      "contenidos20": 8,
+      "contenidos10": 0,
+      "total": 68000,
+      "remitosCantidad": 6,
+      "superaMinimo": true,
+      "tipo": "FB",
+      "prefijoPrevisto": 7,
+      "estado": "listo",
+      "warnings": [],
+      "divisiones": [
+        {
+          "cantidad": 8,
+          "total": 68000,
+          "remitos": [
+            {
+              "prefijo": 2,
+              "numero": 30929,
+              "fecha": "2026-06-02",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 30950,
+              "fecha": "2026-06-09",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 30989,
+              "fecha": "2026-06-16",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 31031,
+              "fecha": "2026-06-23",
+              "contenidos20": 1
+            },
+            {
+              "prefijo": 2,
+              "numero": 31062,
+              "fecha": "2026-06-30",
+              "contenidos20": 2
+            },
+            {
+              "prefijo": 2,
+              "numero": 31142,
+              "fecha": "2026-07-28",
+              "contenidos20": 1
+            }
+          ],
+          "orden": 1,
+          "totalDocumentos": 1,
+          "periodoDetalle": "ALQUILER - JUNIO DE 2026 A JULIO DE 2026",
+          "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30929,30950,30989,31031,31062,31142"
+        }
+      ]
+    }
+  ],
+  "invoices": [
+    {
+      "sequence": 1,
+      "cliente": 1130,
+      "punto": 1,
+      "domicilio": "LAMADRID 887",
+      "observacionesDomicilio": "2° RECTORADO",
+      "orden": 1,
+      "totalDocumentos": 3,
+      "cantidad": 37,
+      "total": 314500,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30925,
+          "fecha": "2026-06-02",
+          "contenidos20": 14
+        },
+        {
+          "prefijo": 2,
+          "numero": 30949,
+          "fecha": "2026-06-09",
+          "contenidos20": 12
+        },
+        {
+          "prefijo": 2,
+          "numero": 30983,
+          "fecha": "2026-06-16",
+          "contenidos20": 11
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30925,30949,30983",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026 - PARTE 1 DE 3"
+    },
+    {
+      "sequence": 2,
+      "cliente": 1130,
+      "punto": 1,
+      "domicilio": "LAMADRID 887",
+      "observacionesDomicilio": "2° RECTORADO",
+      "orden": 2,
+      "totalDocumentos": 3,
+      "cantidad": 37,
+      "total": 314500,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30983,
+          "fecha": "2026-06-16",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31059,
+          "fecha": "2026-06-30",
+          "contenidos20": 13
+        },
+        {
+          "prefijo": 2,
+          "numero": 31091,
+          "fecha": "2026-07-07",
+          "contenidos20": 12
+        },
+        {
+          "prefijo": 2,
+          "numero": 31138,
+          "fecha": "2026-07-28",
+          "contenidos20": 11
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30983,31059,31091,31138",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026 - PARTE 2 DE 3"
+    },
+    {
+      "sequence": 3,
+      "cliente": 1130,
+      "punto": 1,
+      "domicilio": "LAMADRID 887",
+      "observacionesDomicilio": "2° RECTORADO",
+      "orden": 3,
+      "totalDocumentos": 3,
+      "cantidad": 1,
+      "total": 8500,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 31138,
+          "fecha": "2026-07-28",
+          "contenidos20": 1
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 31138",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026 - PARTE 3 DE 3"
+    },
+    {
+      "sequence": 4,
+      "cliente": 1130,
+      "punto": 2,
+      "domicilio": "AYACUCHO 491",
+      "observacionesDomicilio": "PB DIR DESPACHO",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 9,
+      "total": 76500,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30919,
+          "fecha": "2026-06-02",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 2,
+          "numero": 31001,
+          "fecha": "2026-06-16",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31036,
+          "fecha": "2026-06-23",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31145,
+          "fecha": "2026-07-28",
+          "contenidos20": 3
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30919,31001,31036,31145",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 5,
+      "cliente": 1130,
+      "punto": 3,
+      "domicilio": "AV ROCA 1900",
+      "observacionesDomicilio": "SEC DE PROYECTOS Y OBRAS",
+      "orden": 1,
+      "totalDocumentos": 2,
+      "cantidad": 37,
+      "total": 314500,
+      "remitos": [
+        {
+          "prefijo": 3,
+          "numero": 25777,
+          "fecha": "2026-06-05",
+          "contenidos20": 11
+        },
+        {
+          "prefijo": 3,
+          "numero": 25800,
+          "fecha": "2026-06-11",
+          "contenidos20": 12
+        },
+        {
+          "prefijo": 3,
+          "numero": 25819,
+          "fecha": "2026-06-18",
+          "contenidos20": 9
+        },
+        {
+          "prefijo": 3,
+          "numero": 25843,
+          "fecha": "2026-06-26",
+          "contenidos20": 5
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 3 Numeros: 25777,25800,25819,25843",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026 - PARTE 1 DE 2"
+    },
+    {
+      "sequence": 6,
+      "cliente": 1130,
+      "punto": 3,
+      "domicilio": "AV ROCA 1900",
+      "observacionesDomicilio": "SEC DE PROYECTOS Y OBRAS",
+      "orden": 2,
+      "totalDocumentos": 2,
+      "cantidad": 28,
+      "total": 238000,
+      "remitos": [
+        {
+          "prefijo": 3,
+          "numero": 25843,
+          "fecha": "2026-06-26",
+          "contenidos20": 10
+        },
+        {
+          "prefijo": 3,
+          "numero": 25867,
+          "fecha": "2026-07-03",
+          "contenidos20": 10
+        },
+        {
+          "prefijo": 3,
+          "numero": 25881,
+          "fecha": "2026-07-08",
+          "contenidos20": 8
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 3 Numeros: 25843,25867,25881",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026 - PARTE 2 DE 2"
+    },
+    {
+      "sequence": 7,
+      "cliente": 1130,
+      "punto": 5,
+      "domicilio": "AYACUCHO 491",
+      "observacionesDomicilio": "AREA DE COMUNICACIONES",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 13,
+      "total": 110500,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30914,
+          "fecha": "2026-06-02",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 30962,
+          "fecha": "2026-06-09",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 30993,
+          "fecha": "2026-06-16",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31026,
+          "fecha": "2026-06-23",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31050,
+          "fecha": "2026-06-30",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 2,
+          "numero": 31131,
+          "fecha": "2026-07-28",
+          "contenidos20": 2
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30914,30962,30993,31026,31050,31131",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 8,
+      "cliente": 1130,
+      "punto": 6,
+      "domicilio": "AYACUCHO 491",
+      "observacionesDomicilio": "PB DIR DE PRESUPUESTO",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 8,
+      "total": 68000,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30910,
+          "fecha": "2026-06-02",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 30955,
+          "fecha": "2026-06-09",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 30986,
+          "fecha": "2026-06-16",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31022,
+          "fecha": "2026-06-23",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31056,
+          "fecha": "2026-06-30",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31128,
+          "fecha": "2026-07-28",
+          "contenidos20": 2
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30910,30955,30986,31022,31056,31128",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 9,
+      "cliente": 1130,
+      "punto": 10,
+      "domicilio": "AYACUCHO 491",
+      "observacionesDomicilio": "1° DIR GRAL DE INFORMATICA",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 22,
+      "total": 187000,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30913,
+          "fecha": "2026-06-02",
+          "contenidos20": 4
+        },
+        {
+          "prefijo": 2,
+          "numero": 30959,
+          "fecha": "2026-06-09",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 2,
+          "numero": 30992,
+          "fecha": "2026-06-16",
+          "contenidos20": 4
+        },
+        {
+          "prefijo": 2,
+          "numero": 31024,
+          "fecha": "2026-06-23",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 2,
+          "numero": 31047,
+          "fecha": "2026-06-30",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 2,
+          "numero": 31129,
+          "fecha": "2026-07-28",
+          "contenidos20": 5
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30913,30959,30992,31024,31047,31129",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 10,
+      "cliente": 1130,
+      "punto": 12,
+      "domicilio": "AYACUCHO 491",
+      "observacionesDomicilio": "ASOM",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 2,
+      "total": 17000,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30997,
+          "fecha": "2026-06-16",
+          "contenidos20": 2
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30997",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 11,
+      "cliente": 1130,
+      "punto": 14,
+      "domicilio": "AYACUCHO 491",
+      "observacionesDomicilio": "SEC.ECONOMICA-ADMINIS.",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 3,
+      "total": 25500,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30965,
+          "fecha": "2026-06-09",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31071,
+          "fecha": "2026-06-30",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31135,
+          "fecha": "2026-07-28",
+          "contenidos20": 1
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30965,31071,31135",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 12,
+      "cliente": 1130,
+      "punto": 15,
+      "domicilio": "AYACUCHO 491",
+      "observacionesDomicilio": "PB INTENDENCIA",
+      "orden": 1,
+      "totalDocumentos": 3,
+      "cantidad": 37,
+      "total": 314500,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30923,
+          "fecha": "2026-06-02",
+          "contenidos20": 13
+        },
+        {
+          "prefijo": 2,
+          "numero": 30966,
+          "fecha": "2026-06-09",
+          "contenidos20": 13
+        },
+        {
+          "prefijo": 2,
+          "numero": 30996,
+          "fecha": "2026-06-16",
+          "contenidos20": 10
+        },
+        {
+          "prefijo": 2,
+          "numero": 31017,
+          "fecha": "2026-06-23",
+          "contenidos20": 1
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30923,30966,30996,31017",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026 - PARTE 1 DE 3"
+    },
+    {
+      "sequence": 13,
+      "cliente": 1130,
+      "punto": 15,
+      "domicilio": "AYACUCHO 491",
+      "observacionesDomicilio": "PB INTENDENCIA",
+      "orden": 2,
+      "totalDocumentos": 3,
+      "cantidad": 37,
+      "total": 314500,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 31017,
+          "fecha": "2026-06-23",
+          "contenidos20": 11
+        },
+        {
+          "prefijo": 2,
+          "numero": 31034,
+          "fecha": "2026-06-23",
+          "contenidos20": 10
+        },
+        {
+          "prefijo": 2,
+          "numero": 31066,
+          "fecha": "2026-06-30",
+          "contenidos20": 12
+        },
+        {
+          "prefijo": 2,
+          "numero": 31095,
+          "fecha": "2026-07-07",
+          "contenidos20": 4
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 31017,31034,31066,31095",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026 - PARTE 2 DE 3"
+    },
+    {
+      "sequence": 14,
+      "cliente": 1130,
+      "punto": 15,
+      "domicilio": "AYACUCHO 491",
+      "observacionesDomicilio": "PB INTENDENCIA",
+      "orden": 3,
+      "totalDocumentos": 3,
+      "cantidad": 18,
+      "total": 153000,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 31095,
+          "fecha": "2026-07-07",
+          "contenidos20": 8
+        },
+        {
+          "prefijo": 2,
+          "numero": 31146,
+          "fecha": "2026-07-28",
+          "contenidos20": 10
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 31095,31146",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026 - PARTE 3 DE 3"
+    },
+    {
+      "sequence": 15,
+      "cliente": 1130,
+      "punto": 16,
+      "domicilio": "AYACUCHO 491",
+      "observacionesDomicilio": "1° DIR DE PERSONAL",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 18,
+      "total": 153000,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30931,
+          "fecha": "2026-06-02",
+          "contenidos20": 4
+        },
+        {
+          "prefijo": 2,
+          "numero": 30958,
+          "fecha": "2026-06-09",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 30991,
+          "fecha": "2026-06-16",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 2,
+          "numero": 31063,
+          "fecha": "2026-06-30",
+          "contenidos20": 5
+        },
+        {
+          "prefijo": 2,
+          "numero": 31144,
+          "fecha": "2026-07-28",
+          "contenidos20": 5
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30931,30958,30991,31063,31144",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 16,
+      "cliente": 1130,
+      "punto": 17,
+      "domicilio": "AYACUCHO 491",
+      "observacionesDomicilio": "1° SEC DE COMISIONES",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 2,
+      "total": 17000,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30960,
+          "fecha": "2026-06-09",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31048,
+          "fecha": "2026-06-30",
+          "contenidos20": 1
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30960,31048",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 17,
+      "cliente": 1130,
+      "punto": 18,
+      "domicilio": "AYACUCHO 491",
+      "observacionesDomicilio": "1° DIR GENERAL ACADEMICA",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 5,
+      "total": 42500,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30961,
+          "fecha": "2026-06-09",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 30995,
+          "fecha": "2026-06-16",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31025,
+          "fecha": "2026-06-23",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31049,
+          "fecha": "2026-06-30",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31130,
+          "fecha": "2026-07-28",
+          "contenidos20": 1
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30961,30995,31025,31049,31130",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 18,
+      "cliente": 1130,
+      "punto": 19,
+      "domicilio": "AYACUCHO 491",
+      "observacionesDomicilio": "PB MESA DE ENTRADA",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 12,
+      "total": 102000,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30915,
+          "fecha": "2026-06-02",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 30964,
+          "fecha": "2026-06-09",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 30994,
+          "fecha": "2026-06-16",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31027,
+          "fecha": "2026-06-23",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31051,
+          "fecha": "2026-06-30",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31089,
+          "fecha": "2026-07-07",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31132,
+          "fecha": "2026-07-28",
+          "contenidos20": 2
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30915,30964,30994,31027,31051,31089,31132",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 19,
+      "cliente": 1130,
+      "punto": 21,
+      "domicilio": "JUJUY 361",
+      "observacionesDomicilio": "SEC DE POSTGRADO",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 8,
+      "total": 68000,
+      "remitos": [
+        {
+          "prefijo": 1,
+          "numero": 31899,
+          "fecha": "2026-06-05",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 1,
+          "numero": 31929,
+          "fecha": "2026-06-11",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 1,
+          "numero": 31958,
+          "fecha": "2026-06-18",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 1,
+          "numero": 31987,
+          "fecha": "2026-06-25",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 1,
+          "numero": 32022,
+          "fecha": "2026-07-02",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 1,
+          "numero": 32101,
+          "fecha": "2026-07-30",
+          "contenidos20": 3
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 1 Numeros: 31899,31929,31958,31987,32022,32101",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 20,
+      "cliente": 1130,
+      "punto": 22,
+      "domicilio": "AYACUCHO 491",
+      "observacionesDomicilio": "1° DIR HABERES",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 15,
+      "total": 127500,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30911,
+          "fecha": "2026-06-02",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 2,
+          "numero": 30956,
+          "fecha": "2026-06-09",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 30985,
+          "fecha": "2026-06-16",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31021,
+          "fecha": "2026-06-23",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31046,
+          "fecha": "2026-06-30",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 2,
+          "numero": 31127,
+          "fecha": "2026-07-28",
+          "contenidos20": 4
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30911,30956,30985,31021,31046,31127",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 21,
+      "cliente": 1130,
+      "punto": 23,
+      "domicilio": "12 DE OCTUBRE 150",
+      "observacionesDomicilio": "AUTOMOTORES",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 19,
+      "total": 161500,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30908,
+          "fecha": "2026-06-02",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 2,
+          "numero": 30944,
+          "fecha": "2026-06-09",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31013,
+          "fecha": "2026-06-23",
+          "contenidos20": 4
+        },
+        {
+          "prefijo": 2,
+          "numero": 31057,
+          "fecha": "2026-06-30",
+          "contenidos20": 4
+        },
+        {
+          "prefijo": 2,
+          "numero": 31086,
+          "fecha": "2026-07-07",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31122,
+          "fecha": "2026-07-28",
+          "contenidos20": 4
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30908,30944,31013,31057,31086,31122",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 22,
+      "cliente": 1130,
+      "punto": 24,
+      "domicilio": "GENERAL PAZ 826",
+      "observacionesDomicilio": "CASA DEL ESTUDIANTE",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 8,
+      "total": 68000,
+      "remitos": [
+        {
+          "prefijo": 1,
+          "numero": 31933,
+          "fecha": "2026-06-11",
+          "contenidos20": 4
+        },
+        {
+          "prefijo": 1,
+          "numero": 31991,
+          "fecha": "2026-06-25",
+          "contenidos20": 4
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 1 Numeros: 31933,31991",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 23,
+      "cliente": 1130,
+      "punto": 25,
+      "domicilio": "JUJUY 457",
+      "observacionesDomicilio": "DIR UNIVERSITARIA DE SALUD",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 11,
+      "total": 93500,
+      "remitos": [
+        {
+          "prefijo": 1,
+          "numero": 31901,
+          "fecha": "2026-06-05",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 1,
+          "numero": 31940,
+          "fecha": "2026-06-12",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 1,
+          "numero": 31969,
+          "fecha": "2026-06-19",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 1,
+          "numero": 31996,
+          "fecha": "2026-06-26",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 1,
+          "numero": 32029,
+          "fecha": "2026-07-03",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 1,
+          "numero": 32108,
+          "fecha": "2026-07-31",
+          "contenidos20": 3
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 1 Numeros: 31901,31940,31969,31996,32029,32108",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 24,
+      "cliente": 1130,
+      "punto": 27,
+      "domicilio": "AYACUCHO 291",
+      "observacionesDomicilio": "PUNA",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 17,
+      "total": 144500,
+      "remitos": [
+        {
+          "prefijo": 1,
+          "numero": 31898,
+          "fecha": "2026-06-05",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 1,
+          "numero": 31927,
+          "fecha": "2026-06-11",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 1,
+          "numero": 31960,
+          "fecha": "2026-06-18",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 1,
+          "numero": 31985,
+          "fecha": "2026-06-25",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 1,
+          "numero": 32020,
+          "fecha": "2026-07-02",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 1,
+          "numero": 32098,
+          "fecha": "2026-07-30",
+          "contenidos20": 6
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 1 Numeros: 31898,31927,31960,31985,32020,32098",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 25,
+      "cliente": 1130,
+      "punto": 28,
+      "domicilio": "JUJUY 457",
+      "observacionesDomicilio": "HIGIENE Y SEGURIDAD",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 4,
+      "total": 34000,
+      "remitos": [
+        {
+          "prefijo": 1,
+          "numero": 31938,
+          "fecha": "2026-06-12",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 1,
+          "numero": 31967,
+          "fecha": "2026-06-19",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 1,
+          "numero": 32027,
+          "fecha": "2026-07-03",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 1,
+          "numero": 32106,
+          "fecha": "2026-07-31",
+          "contenidos20": 1
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 1 Numeros: 31938,31967,32027,32106",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 26,
+      "cliente": 1130,
+      "punto": 29,
+      "domicilio": "LAS PIEDRAS 860",
+      "observacionesDomicilio": "DIR DE ASUNTOS JURIDICOS",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 14,
+      "total": 119000,
+      "remitos": [
+        {
+          "prefijo": 1,
+          "numero": 31893,
+          "fecha": "2026-06-04",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 1,
+          "numero": 31928,
+          "fecha": "2026-06-11",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 1,
+          "numero": 31961,
+          "fecha": "2026-06-18",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 1,
+          "numero": 31986,
+          "fecha": "2026-06-25",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 1,
+          "numero": 32021,
+          "fecha": "2026-07-02",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 1,
+          "numero": 32099,
+          "fecha": "2026-07-30",
+          "contenidos20": 4
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 1 Numeros: 31893,31928,31961,31986,32021,32099",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 27,
+      "cliente": 1130,
+      "punto": 30,
+      "domicilio": "LAMADRID 887",
+      "observacionesDomicilio": "1° CEREMONIAL Y PROTOCOLO",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 4,
+      "total": 34000,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30948,
+          "fecha": "2026-06-09",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31061,
+          "fecha": "2026-06-30",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31139,
+          "fecha": "2026-07-28",
+          "contenidos20": 2
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30948,31061,31139",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 28,
+      "cliente": 1130,
+      "punto": 31,
+      "domicilio": "LAMADRID 887",
+      "observacionesDomicilio": "PB ANEXO 1 DE RECTORADO",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 6,
+      "total": 51000,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30952,
+          "fecha": "2026-06-09",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 30981,
+          "fecha": "2026-06-16",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31018,
+          "fecha": "2026-06-23",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31054,
+          "fecha": "2026-06-30",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31088,
+          "fecha": "2026-07-07",
+          "contenidos20": 1
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30952,30981,31018,31054,31088",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 29,
+      "cliente": 1130,
+      "punto": 32,
+      "domicilio": "LAMADRID 887",
+      "observacionesDomicilio": "1° CAJA COMPLEMENTARIA",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 5,
+      "total": 42500,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30930,
+          "fecha": "2026-06-02",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 30988,
+          "fecha": "2026-06-16",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31030,
+          "fecha": "2026-06-23",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31093,
+          "fecha": "2026-07-07",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31141,
+          "fecha": "2026-07-28",
+          "contenidos20": 1
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30930,30988,31030,31093,31141",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 30,
+      "cliente": 1130,
+      "punto": 33,
+      "domicilio": "LAMADRID 887",
+      "observacionesDomicilio": "PB DIR DE PATRIMONIO",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 13,
+      "total": 110500,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30927,
+          "fecha": "2026-06-02",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 30953,
+          "fecha": "2026-06-09",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 30982,
+          "fecha": "2026-06-16",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31020,
+          "fecha": "2026-06-23",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31053,
+          "fecha": "2026-06-30",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31125,
+          "fecha": "2026-07-28",
+          "contenidos20": 3
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30927,30953,30982,31020,31053,31125",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 31,
+      "cliente": 1130,
+      "punto": 34,
+      "domicilio": "GENERAL PAZ 826",
+      "observacionesDomicilio": "DIR GRAL BECAS",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 3,
+      "total": 25500,
+      "remitos": [
+        {
+          "prefijo": 1,
+          "numero": 31932,
+          "fecha": "2026-06-11",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 1,
+          "numero": 31990,
+          "fecha": "2026-06-25",
+          "contenidos20": 1
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 1 Numeros: 31932,31990",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 32,
+      "cliente": 1130,
+      "punto": 35,
+      "domicilio": "AV ROCA 2200",
+      "observacionesDomicilio": "IMPRENTA",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 16,
+      "total": 136000,
+      "remitos": [
+        {
+          "prefijo": 3,
+          "numero": 25776,
+          "fecha": "2026-06-05",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 3,
+          "numero": 25801,
+          "fecha": "2026-06-11",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 3,
+          "numero": 25820,
+          "fecha": "2026-06-18",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 3,
+          "numero": 25844,
+          "fecha": "2026-06-26",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 3,
+          "numero": 25866,
+          "fecha": "2026-07-03",
+          "contenidos20": 4
+        },
+        {
+          "prefijo": 3,
+          "numero": 25880,
+          "fecha": "2026-07-08",
+          "contenidos20": 2
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 3 Numeros: 25776,25801,25820,25844,25866,25880",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 33,
+      "cliente": 1130,
+      "punto": 36,
+      "domicilio": "SAN LORENZO 777",
+      "observacionesDomicilio": "CENTRO DE CAPACITACION",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 3,
+      "total": 25500,
+      "remitos": [
+        {
+          "prefijo": 1,
+          "numero": 31926,
+          "fecha": "2026-06-11",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 1,
+          "numero": 32019,
+          "fecha": "2026-07-02",
+          "contenidos20": 2
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 1 Numeros: 31926,32019",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 34,
+      "cliente": 1130,
+      "punto": 39,
+      "domicilio": "SAN MARTIN 1545",
+      "observacionesDomicilio": "MUSEO",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 21,
+      "total": 178500,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30909,
+          "fecha": "2026-06-02",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 30945,
+          "fecha": "2026-06-09",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 2,
+          "numero": 31002,
+          "fecha": "2026-06-16",
+          "contenidos20": 4
+        },
+        {
+          "prefijo": 2,
+          "numero": 31014,
+          "fecha": "2026-06-23",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31045,
+          "fecha": "2026-06-30",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 2,
+          "numero": 31087,
+          "fecha": "2026-07-07",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31123,
+          "fecha": "2026-07-28",
+          "contenidos20": 5
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30909,30945,31002,31014,31045,31087,31123",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 35,
+      "cliente": 1130,
+      "punto": 40,
+      "domicilio": "AYACUCHO 476",
+      "observacionesDomicilio": "PB-DIR PROTEC.UNIVERSITARIA",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 4,
+      "total": 34000,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30928,
+          "fecha": "2026-06-02",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 30987,
+          "fecha": "2026-06-16",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31029,
+          "fecha": "2026-06-23",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31140,
+          "fecha": "2026-07-28",
+          "contenidos20": 1
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30928,30987,31029,31140",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 36,
+      "cliente": 1130,
+      "punto": 42,
+      "domicilio": "AYACUCHO 491",
+      "observacionesDomicilio": "ANEXO DE DESPACHO",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 2,
+      "total": 17000,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30917,
+          "fecha": "2026-06-02",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31068,
+          "fecha": "2026-06-30",
+          "contenidos20": 1
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30917,31068",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 37,
+      "cliente": 1130,
+      "punto": 45,
+      "domicilio": "AYACUCHO 491",
+      "observacionesDomicilio": "DIR.CAMPUS VIRTUAL",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 12,
+      "total": 102000,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30921,
+          "fecha": "2026-06-02",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 30968,
+          "fecha": "2026-06-09",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31028,
+          "fecha": "2026-06-23",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31072,
+          "fecha": "2026-06-30",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 2,
+          "numero": 31148,
+          "fecha": "2026-07-28",
+          "contenidos20": 4
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30921,30968,31028,31072,31148",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 38,
+      "cliente": 1130,
+      "punto": 46,
+      "domicilio": "LAMADRID 815",
+      "observacionesDomicilio": "BIBLIOTECA CENTRAL",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 15,
+      "total": 127500,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30916,
+          "fecha": "2026-06-02",
+          "contenidos20": 4
+        },
+        {
+          "prefijo": 2,
+          "numero": 31000,
+          "fecha": "2026-06-16",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31035,
+          "fecha": "2026-06-23",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31067,
+          "fecha": "2026-06-30",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 2,
+          "numero": 31094,
+          "fecha": "2026-07-07",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31134,
+          "fecha": "2026-07-28",
+          "contenidos20": 2
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30916,31000,31035,31067,31094,31134",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 39,
+      "cliente": 1130,
+      "punto": 47,
+      "domicilio": "JUJUY 351",
+      "observacionesDomicilio": "JUNTA ELECTORAL",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 9,
+      "total": 76500,
+      "remitos": [
+        {
+          "prefijo": 1,
+          "numero": 31900,
+          "fecha": "2026-06-05",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 1,
+          "numero": 31930,
+          "fecha": "2026-06-11",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 1,
+          "numero": 31959,
+          "fecha": "2026-06-18",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 1,
+          "numero": 31988,
+          "fecha": "2026-06-25",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 1,
+          "numero": 32023,
+          "fecha": "2026-07-02",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 1,
+          "numero": 32100,
+          "fecha": "2026-07-30",
+          "contenidos20": 2
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 1 Numeros: 31900,31930,31959,31988,32023,32100",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 40,
+      "cliente": 1130,
+      "punto": 49,
+      "domicilio": "AV INDEPENDENCIA 1800",
+      "observacionesDomicilio": "CENTRAL TELEFONICA",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 3,
+      "total": 25500,
+      "remitos": [
+        {
+          "prefijo": 3,
+          "numero": 25840,
+          "fecha": "2026-06-25",
+          "contenidos20": 3
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 3 Numeros: 25840",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 41,
+      "cliente": 1130,
+      "punto": 51,
+      "domicilio": "HORCO MOLLE",
+      "observacionesDomicilio": "ESCUELA DE AGRICULTURA",
+      "orden": 1,
+      "totalDocumentos": 3,
+      "cantidad": 37,
+      "total": 314500,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30935,
+          "fecha": "2026-06-03",
+          "contenidos20": 18
+        },
+        {
+          "prefijo": 2,
+          "numero": 30943,
+          "fecha": "2026-06-08",
+          "contenidos20": 9
+        },
+        {
+          "prefijo": 2,
+          "numero": 30974,
+          "fecha": "2026-06-10",
+          "contenidos20": 10
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30935,30943,30974",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026 - PARTE 1 DE 3"
+    },
+    {
+      "sequence": 42,
+      "cliente": 1130,
+      "punto": 51,
+      "domicilio": "HORCO MOLLE",
+      "observacionesDomicilio": "ESCUELA DE AGRICULTURA",
+      "orden": 2,
+      "totalDocumentos": 3,
+      "cantidad": 37,
+      "total": 314500,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30974,
+          "fecha": "2026-06-10",
+          "contenidos20": 6
+        },
+        {
+          "prefijo": 2,
+          "numero": 31004,
+          "fecha": "2026-06-17",
+          "contenidos20": 17
+        },
+        {
+          "prefijo": 2,
+          "numero": 31039,
+          "fecha": "2026-06-24",
+          "contenidos20": 14
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30974,31004,31039",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026 - PARTE 2 DE 3"
+    },
+    {
+      "sequence": 43,
+      "cliente": 1130,
+      "punto": 51,
+      "domicilio": "HORCO MOLLE",
+      "observacionesDomicilio": "ESCUELA DE AGRICULTURA",
+      "orden": 3,
+      "totalDocumentos": 3,
+      "cantidad": 24,
+      "total": 204000,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 31039,
+          "fecha": "2026-06-24",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 2,
+          "numero": 31044,
+          "fecha": "2026-06-29",
+          "contenidos20": 9
+        },
+        {
+          "prefijo": 2,
+          "numero": 31085,
+          "fecha": "2026-07-06",
+          "contenidos20": 9
+        },
+        {
+          "prefijo": 2,
+          "numero": 31120,
+          "fecha": "2026-07-27",
+          "contenidos20": 3
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 31039,31044,31085,31120",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026 - PARTE 3 DE 3"
+    },
+    {
+      "sequence": 44,
+      "cliente": 1130,
+      "punto": 52,
+      "domicilio": "LAMADRID 887",
+      "observacionesDomicilio": "CONSEJO DE ESCUELA EXPERIMENTAL PB",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 9,
+      "total": 76500,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30926,
+          "fecha": "2026-06-02",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 30951,
+          "fecha": "2026-06-09",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 30980,
+          "fecha": "2026-06-16",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31019,
+          "fecha": "2026-06-23",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31052,
+          "fecha": "2026-06-30",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31124,
+          "fecha": "2026-07-28",
+          "contenidos20": 2
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30926,30951,30980,31019,31052,31124",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 45,
+      "cliente": 1130,
+      "punto": 53,
+      "domicilio": "LAMADRID 887",
+      "observacionesDomicilio": "3°AUDIT.INTERNA",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 12,
+      "total": 102000,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30922,
+          "fecha": "2026-06-02",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 30946,
+          "fecha": "2026-06-09",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 30979,
+          "fecha": "2026-06-16",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31015,
+          "fecha": "2026-06-23",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31058,
+          "fecha": "2026-06-30",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 2,
+          "numero": 31136,
+          "fecha": "2026-07-28",
+          "contenidos20": 3
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30922,30946,30979,31015,31058,31136",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 46,
+      "cliente": 1130,
+      "punto": 55,
+      "domicilio": "AYACUCHO 476",
+      "observacionesDomicilio": "2° - BIENESTAR UNIVERSITARIO",
+      "orden": 1,
+      "totalDocumentos": 2,
+      "cantidad": 37,
+      "total": 314500,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30932,
+          "fecha": "2026-06-02",
+          "contenidos20": 6
+        },
+        {
+          "prefijo": 2,
+          "numero": 30957,
+          "fecha": "2026-06-09",
+          "contenidos20": 6
+        },
+        {
+          "prefijo": 2,
+          "numero": 30990,
+          "fecha": "2026-06-16",
+          "contenidos20": 6
+        },
+        {
+          "prefijo": 2,
+          "numero": 31032,
+          "fecha": "2026-06-23",
+          "contenidos20": 6
+        },
+        {
+          "prefijo": 2,
+          "numero": 31064,
+          "fecha": "2026-06-30",
+          "contenidos20": 7
+        },
+        {
+          "prefijo": 2,
+          "numero": 31092,
+          "fecha": "2026-07-07",
+          "contenidos20": 5
+        },
+        {
+          "prefijo": 2,
+          "numero": 31143,
+          "fecha": "2026-07-28",
+          "contenidos20": 1
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30932,30957,30990,31032,31064,31092,31143",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026 - PARTE 1 DE 2"
+    },
+    {
+      "sequence": 47,
+      "cliente": 1130,
+      "punto": 55,
+      "domicilio": "AYACUCHO 476",
+      "observacionesDomicilio": "2° - BIENESTAR UNIVERSITARIO",
+      "orden": 2,
+      "totalDocumentos": 2,
+      "cantidad": 4,
+      "total": 34000,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 31143,
+          "fecha": "2026-07-28",
+          "contenidos20": 4
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 31143",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026 - PARTE 2 DE 2"
+    },
+    {
+      "sequence": 48,
+      "cliente": 1130,
+      "punto": 59,
+      "domicilio": "AYACUCHO 491",
+      "observacionesDomicilio": "DIR DE MEDIOS INSTITUCIONALES",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 12,
+      "total": 102000,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30918,
+          "fecha": "2026-06-02",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 30967,
+          "fecha": "2026-06-09",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 30998,
+          "fecha": "2026-06-16",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31037,
+          "fecha": "2026-06-23",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31070,
+          "fecha": "2026-06-30",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 2,
+          "numero": 31147,
+          "fecha": "2026-07-28",
+          "contenidos20": 2
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30918,30967,30998,31037,31070,31147",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 49,
+      "cliente": 1130,
+      "punto": 60,
+      "domicilio": "AYACUCHO 444",
+      "observacionesDomicilio": "TITULOS",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 12,
+      "total": 102000,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30912,
+          "fecha": "2026-06-02",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 30954,
+          "fecha": "2026-06-09",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 30984,
+          "fecha": "2026-06-16",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31023,
+          "fecha": "2026-06-23",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 2,
+          "numero": 31055,
+          "fecha": "2026-06-30",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31126,
+          "fecha": "2026-07-28",
+          "contenidos20": 3
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30912,30954,30984,31023,31055,31126",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 50,
+      "cliente": 1130,
+      "punto": 61,
+      "domicilio": "AV ACONQUIJA 729",
+      "observacionesDomicilio": "DIR. DE SERVICIOS AUDIOVISUALES",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 16,
+      "total": 136000,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30940,
+          "fecha": "2026-06-05",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 2,
+          "numero": 30976,
+          "fecha": "2026-06-12",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31007,
+          "fecha": "2026-06-19",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31042,
+          "fecha": "2026-06-26",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 2,
+          "numero": 31081,
+          "fecha": "2026-07-03",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31153,
+          "fecha": "2026-07-31",
+          "contenidos20": 4
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30940,30976,31007,31042,31081,31153",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 51,
+      "cliente": 1130,
+      "punto": 64,
+      "domicilio": "JUJUY 457",
+      "observacionesDomicilio": "ASPE",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 29,
+      "total": 246500,
+      "remitos": [
+        {
+          "prefijo": 1,
+          "numero": 31902,
+          "fecha": "2026-06-05",
+          "contenidos20": 4
+        },
+        {
+          "prefijo": 1,
+          "numero": 31939,
+          "fecha": "2026-06-12",
+          "contenidos20": 4
+        },
+        {
+          "prefijo": 1,
+          "numero": 31968,
+          "fecha": "2026-06-19",
+          "contenidos20": 4
+        },
+        {
+          "prefijo": 1,
+          "numero": 31995,
+          "fecha": "2026-06-26",
+          "contenidos20": 5
+        },
+        {
+          "prefijo": 1,
+          "numero": 32028,
+          "fecha": "2026-07-03",
+          "contenidos20": 4
+        },
+        {
+          "prefijo": 1,
+          "numero": 32107,
+          "fecha": "2026-07-31",
+          "contenidos20": 8
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 1 Numeros: 31902,31939,31968,31995,32028,32107",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 52,
+      "cliente": 1130,
+      "punto": 66,
+      "domicilio": "AYACUCHO 491",
+      "observacionesDomicilio": "SECRETARIA GENERAL 1°",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 5,
+      "total": 42500,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30920,
+          "fecha": "2026-06-02",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 30999,
+          "fecha": "2026-06-16",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31069,
+          "fecha": "2026-06-30",
+          "contenidos20": 2
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30920,30999,31069",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 53,
+      "cliente": 1130,
+      "punto": 69,
+      "domicilio": "AV INDEPENDENCIA 1800",
+      "observacionesDomicilio": "CENTRO MONITOREO",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 33,
+      "total": 280500,
+      "remitos": [
+        {
+          "prefijo": 3,
+          "numero": 25778,
+          "fecha": "2026-06-05",
+          "contenidos20": 4
+        },
+        {
+          "prefijo": 3,
+          "numero": 25799,
+          "fecha": "2026-06-11",
+          "contenidos20": 5
+        },
+        {
+          "prefijo": 3,
+          "numero": 25818,
+          "fecha": "2026-06-18",
+          "contenidos20": 4
+        },
+        {
+          "prefijo": 3,
+          "numero": 25841,
+          "fecha": "2026-06-25",
+          "contenidos20": 4
+        },
+        {
+          "prefijo": 3,
+          "numero": 25863,
+          "fecha": "2026-07-02",
+          "contenidos20": 6
+        },
+        {
+          "prefijo": 3,
+          "numero": 25893,
+          "fecha": "2026-07-13",
+          "contenidos20": 6
+        },
+        {
+          "prefijo": 3,
+          "numero": 25909,
+          "fecha": "2026-07-16",
+          "contenidos20": 4
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 3 Numeros: 25778,25799,25818,25841,25863,25893,25909",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 54,
+      "cliente": 1130,
+      "punto": 72,
+      "domicilio": "AYACUCHO 491",
+      "observacionesDomicilio": "SEC. GENERO DIVERSIDAD Y DER.HUMANOS",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 4,
+      "total": 34000,
+      "remitos": [
+        {
+          "prefijo": 1,
+          "numero": 31931,
+          "fecha": "2026-06-11",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 1,
+          "numero": 31989,
+          "fecha": "2026-06-25",
+          "contenidos20": 2
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 1 Numeros: 31931,31989",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 55,
+      "cliente": 1130,
+      "punto": 73,
+      "domicilio": "AYACUCHO 491",
+      "observacionesDomicilio": "RELACIONES INSTITUCIONALES",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 3,
+      "total": 25500,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30963,
+          "fecha": "2026-06-09",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31065,
+          "fecha": "2026-06-30",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31133,
+          "fecha": "2026-07-28",
+          "contenidos20": 1
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30963,31065,31133",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 56,
+      "cliente": 1130,
+      "punto": 74,
+      "domicilio": "JUJUY 457",
+      "observacionesDomicilio": "DIR.ADMINISTRATIVA-1° PISO",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 4,
+      "total": 34000,
+      "remitos": [
+        {
+          "prefijo": 1,
+          "numero": 31937,
+          "fecha": "2026-06-12",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 1,
+          "numero": 31994,
+          "fecha": "2026-06-26",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 1,
+          "numero": 32026,
+          "fecha": "2026-07-03",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 1,
+          "numero": 32105,
+          "fecha": "2026-07-31",
+          "contenidos20": 1
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 1 Numeros: 31937,31994,32026,32105",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 57,
+      "cliente": 1130,
+      "punto": 75,
+      "domicilio": "AV ROCA 1800",
+      "observacionesDomicilio": "GUARDIA",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 30,
+      "total": 255000,
+      "remitos": [
+        {
+          "prefijo": 3,
+          "numero": 25775,
+          "fecha": "2026-06-05",
+          "contenidos20": 5
+        },
+        {
+          "prefijo": 3,
+          "numero": 25802,
+          "fecha": "2026-06-11",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 3,
+          "numero": 25821,
+          "fecha": "2026-06-18",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 3,
+          "numero": 25845,
+          "fecha": "2026-06-26",
+          "contenidos20": 4
+        },
+        {
+          "prefijo": 3,
+          "numero": 25864,
+          "fecha": "2026-07-02",
+          "contenidos20": 3
+        },
+        {
+          "prefijo": 3,
+          "numero": 25892,
+          "fecha": "2026-07-13",
+          "contenidos20": 4
+        },
+        {
+          "prefijo": 3,
+          "numero": 25908,
+          "fecha": "2026-07-16",
+          "contenidos20": 6
+        },
+        {
+          "prefijo": 3,
+          "numero": 25925,
+          "fecha": "2026-07-30",
+          "contenidos20": 2
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 3 Numeros: 25775,25802,25821,25845,25864,25892,25908,25925",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 58,
+      "cliente": 1130,
+      "punto": 76,
+      "domicilio": "LAMADRID 887",
+      "observacionesDomicilio": "RELACIONES INTERNACIONALES",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 7,
+      "total": 59500,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30924,
+          "fecha": "2026-06-02",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 30947,
+          "fecha": "2026-06-09",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31016,
+          "fecha": "2026-06-23",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31060,
+          "fecha": "2026-06-30",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31137,
+          "fecha": "2026-07-28",
+          "contenidos20": 2
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30924,30947,31016,31060,31137",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    },
+    {
+      "sequence": 59,
+      "cliente": 1130,
+      "punto": 77,
+      "domicilio": "AYACUCHO 476",
+      "observacionesDomicilio": "DISUNT",
+      "orden": 1,
+      "totalDocumentos": 1,
+      "cantidad": 8,
+      "total": 68000,
+      "remitos": [
+        {
+          "prefijo": 2,
+          "numero": 30929,
+          "fecha": "2026-06-02",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 30950,
+          "fecha": "2026-06-09",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 30989,
+          "fecha": "2026-06-16",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31031,
+          "fecha": "2026-06-23",
+          "contenidos20": 1
+        },
+        {
+          "prefijo": 2,
+          "numero": 31062,
+          "fecha": "2026-06-30",
+          "contenidos20": 2
+        },
+        {
+          "prefijo": 2,
+          "numero": 31142,
+          "fecha": "2026-07-28",
+          "contenidos20": 1
+        }
+      ],
+      "remitosFacturados": "REMITOS: Prefijo: 2 Numeros: 30929,30950,30989,31031,31062,31142",
+      "periodoDetalle": "ALQUILER - JUNIO Y JULIO 2026"
+    }
+  ],
+  "latestAtPreparation": {
+    "ultimoComprobante": 49266,
+    "proximoComprobante": 49267
+  }
+}

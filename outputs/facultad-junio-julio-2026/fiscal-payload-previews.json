@@ -1,0 +1,3365 @@
+[
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 37,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 314500,
+      "arcaEstimatedNetTotal": 259917.355356,
+      "arcaEstimatedVatTotal": 54582.644625,
+      "arcaEstimatedGrossTotal": 314500,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 37,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 314500,
+      "arcaEstimatedNetTotal": 259917.355356,
+      "arcaEstimatedVatTotal": 54582.644625,
+      "arcaEstimatedGrossTotal": 314500,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 1,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 8500,
+      "arcaEstimatedNetTotal": 7024.793388,
+      "arcaEstimatedVatTotal": 1475.206611,
+      "arcaEstimatedGrossTotal": 8500,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 9,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 76500,
+      "arcaEstimatedNetTotal": 63223.140492,
+      "arcaEstimatedVatTotal": 13276.859503,
+      "arcaEstimatedGrossTotal": 76500,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 37,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 314500,
+      "arcaEstimatedNetTotal": 259917.355356,
+      "arcaEstimatedVatTotal": 54582.644625,
+      "arcaEstimatedGrossTotal": 314500,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 28,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 238000,
+      "arcaEstimatedNetTotal": 196694.214864,
+      "arcaEstimatedVatTotal": 41305.785121,
+      "arcaEstimatedGrossTotal": 238000,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 13,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 110500,
+      "arcaEstimatedNetTotal": 91322.314044,
+      "arcaEstimatedVatTotal": 19177.685949,
+      "arcaEstimatedGrossTotal": 110500,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 8,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 68000,
+      "arcaEstimatedNetTotal": 56198.347104,
+      "arcaEstimatedVatTotal": 11801.652892,
+      "arcaEstimatedGrossTotal": 68000,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 22,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 187000,
+      "arcaEstimatedNetTotal": 154545.454536,
+      "arcaEstimatedVatTotal": 32454.545453,
+      "arcaEstimatedGrossTotal": 187000,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 2,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 17000,
+      "arcaEstimatedNetTotal": 14049.586776,
+      "arcaEstimatedVatTotal": 2950.413223,
+      "arcaEstimatedGrossTotal": 17000,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 3,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 25500,
+      "arcaEstimatedNetTotal": 21074.380164,
+      "arcaEstimatedVatTotal": 4425.619834,
+      "arcaEstimatedGrossTotal": 25500,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 37,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 314500,
+      "arcaEstimatedNetTotal": 259917.355356,
+      "arcaEstimatedVatTotal": 54582.644625,
+      "arcaEstimatedGrossTotal": 314500,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 37,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 314500,
+      "arcaEstimatedNetTotal": 259917.355356,
+      "arcaEstimatedVatTotal": 54582.644625,
+      "arcaEstimatedGrossTotal": 314500,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 18,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 153000,
+      "arcaEstimatedNetTotal": 126446.280984,
+      "arcaEstimatedVatTotal": 26553.719007,
+      "arcaEstimatedGrossTotal": 153000,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 18,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 153000,
+      "arcaEstimatedNetTotal": 126446.280984,
+      "arcaEstimatedVatTotal": 26553.719007,
+      "arcaEstimatedGrossTotal": 153000,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 2,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 17000,
+      "arcaEstimatedNetTotal": 14049.586776,
+      "arcaEstimatedVatTotal": 2950.413223,
+      "arcaEstimatedGrossTotal": 17000,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 5,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 42500,
+      "arcaEstimatedNetTotal": 35123.96694,
+      "arcaEstimatedVatTotal": 7376.033057,
+      "arcaEstimatedGrossTotal": 42500,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 12,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 102000,
+      "arcaEstimatedNetTotal": 84297.520656,
+      "arcaEstimatedVatTotal": 17702.479338,
+      "arcaEstimatedGrossTotal": 102000,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 8,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 68000,
+      "arcaEstimatedNetTotal": 56198.347104,
+      "arcaEstimatedVatTotal": 11801.652892,
+      "arcaEstimatedGrossTotal": 68000,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 15,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 127500,
+      "arcaEstimatedNetTotal": 105371.90082,
+      "arcaEstimatedVatTotal": 22128.099172,
+      "arcaEstimatedGrossTotal": 127500,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 19,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 161500,
+      "arcaEstimatedNetTotal": 133471.074372,
+      "arcaEstimatedVatTotal": 28028.925618,
+      "arcaEstimatedGrossTotal": 161500,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 8,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 68000,
+      "arcaEstimatedNetTotal": 56198.347104,
+      "arcaEstimatedVatTotal": 11801.652892,
+      "arcaEstimatedGrossTotal": 68000,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 11,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 93500,
+      "arcaEstimatedNetTotal": 77272.727268,
+      "arcaEstimatedVatTotal": 16227.272726,
+      "arcaEstimatedGrossTotal": 93500,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 17,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 144500,
+      "arcaEstimatedNetTotal": 119421.487596,
+      "arcaEstimatedVatTotal": 25078.512395,
+      "arcaEstimatedGrossTotal": 144500,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 4,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 34000,
+      "arcaEstimatedNetTotal": 28099.173552,
+      "arcaEstimatedVatTotal": 5900.826446,
+      "arcaEstimatedGrossTotal": 34000,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 14,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 119000,
+      "arcaEstimatedNetTotal": 98347.107432,
+      "arcaEstimatedVatTotal": 20652.892561,
+      "arcaEstimatedGrossTotal": 119000,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 4,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 34000,
+      "arcaEstimatedNetTotal": 28099.173552,
+      "arcaEstimatedVatTotal": 5900.826446,
+      "arcaEstimatedGrossTotal": 34000,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 6,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 51000,
+      "arcaEstimatedNetTotal": 42148.760328,
+      "arcaEstimatedVatTotal": 8851.239669,
+      "arcaEstimatedGrossTotal": 51000,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 5,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 42500,
+      "arcaEstimatedNetTotal": 35123.96694,
+      "arcaEstimatedVatTotal": 7376.033057,
+      "arcaEstimatedGrossTotal": 42500,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 13,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 110500,
+      "arcaEstimatedNetTotal": 91322.314044,
+      "arcaEstimatedVatTotal": 19177.685949,
+      "arcaEstimatedGrossTotal": 110500,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 3,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 25500,
+      "arcaEstimatedNetTotal": 21074.380164,
+      "arcaEstimatedVatTotal": 4425.619834,
+      "arcaEstimatedGrossTotal": 25500,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 16,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 136000,
+      "arcaEstimatedNetTotal": 112396.694208,
+      "arcaEstimatedVatTotal": 23603.305784,
+      "arcaEstimatedGrossTotal": 136000,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 3,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 25500,
+      "arcaEstimatedNetTotal": 21074.380164,
+      "arcaEstimatedVatTotal": 4425.619834,
+      "arcaEstimatedGrossTotal": 25500,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 21,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 178500,
+      "arcaEstimatedNetTotal": 147520.661148,
+      "arcaEstimatedVatTotal": 30979.338841,
+      "arcaEstimatedGrossTotal": 178500,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 4,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 34000,
+      "arcaEstimatedNetTotal": 28099.173552,
+      "arcaEstimatedVatTotal": 5900.826446,
+      "arcaEstimatedGrossTotal": 34000,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 2,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 17000,
+      "arcaEstimatedNetTotal": 14049.586776,
+      "arcaEstimatedVatTotal": 2950.413223,
+      "arcaEstimatedGrossTotal": 17000,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 12,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 102000,
+      "arcaEstimatedNetTotal": 84297.520656,
+      "arcaEstimatedVatTotal": 17702.479338,
+      "arcaEstimatedGrossTotal": 102000,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 15,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 127500,
+      "arcaEstimatedNetTotal": 105371.90082,
+      "arcaEstimatedVatTotal": 22128.099172,
+      "arcaEstimatedGrossTotal": 127500,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 9,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 76500,
+      "arcaEstimatedNetTotal": 63223.140492,
+      "arcaEstimatedVatTotal": 13276.859503,
+      "arcaEstimatedGrossTotal": 76500,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 3,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 25500,
+      "arcaEstimatedNetTotal": 21074.380164,
+      "arcaEstimatedVatTotal": 4425.619834,
+      "arcaEstimatedGrossTotal": 25500,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 37,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 314500,
+      "arcaEstimatedNetTotal": 259917.355356,
+      "arcaEstimatedVatTotal": 54582.644625,
+      "arcaEstimatedGrossTotal": 314500,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 37,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 314500,
+      "arcaEstimatedNetTotal": 259917.355356,
+      "arcaEstimatedVatTotal": 54582.644625,
+      "arcaEstimatedGrossTotal": 314500,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 24,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 204000,
+      "arcaEstimatedNetTotal": 168595.041312,
+      "arcaEstimatedVatTotal": 35404.958676,
+      "arcaEstimatedGrossTotal": 204000,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 9,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 76500,
+      "arcaEstimatedNetTotal": 63223.140492,
+      "arcaEstimatedVatTotal": 13276.859503,
+      "arcaEstimatedGrossTotal": 76500,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 12,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 102000,
+      "arcaEstimatedNetTotal": 84297.520656,
+      "arcaEstimatedVatTotal": 17702.479338,
+      "arcaEstimatedGrossTotal": 102000,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 37,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 314500,
+      "arcaEstimatedNetTotal": 259917.355356,
+      "arcaEstimatedVatTotal": 54582.644625,
+      "arcaEstimatedGrossTotal": 314500,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 4,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 34000,
+      "arcaEstimatedNetTotal": 28099.173552,
+      "arcaEstimatedVatTotal": 5900.826446,
+      "arcaEstimatedGrossTotal": 34000,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 12,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 102000,
+      "arcaEstimatedNetTotal": 84297.520656,
+      "arcaEstimatedVatTotal": 17702.479338,
+      "arcaEstimatedGrossTotal": 102000,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 12,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 102000,
+      "arcaEstimatedNetTotal": 84297.520656,
+      "arcaEstimatedVatTotal": 17702.479338,
+      "arcaEstimatedGrossTotal": 102000,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 16,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 136000,
+      "arcaEstimatedNetTotal": 112396.694208,
+      "arcaEstimatedVatTotal": 23603.305784,
+      "arcaEstimatedGrossTotal": 136000,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 29,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 246500,
+      "arcaEstimatedNetTotal": 203719.008252,
+      "arcaEstimatedVatTotal": 42780.991733,
+      "arcaEstimatedGrossTotal": 246500,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 5,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 42500,
+      "arcaEstimatedNetTotal": 35123.96694,
+      "arcaEstimatedVatTotal": 7376.033057,
+      "arcaEstimatedGrossTotal": 42500,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 33,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 280500,
+      "arcaEstimatedNetTotal": 231818.181804,
+      "arcaEstimatedVatTotal": 48681.818179,
+      "arcaEstimatedGrossTotal": 280500,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 4,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 34000,
+      "arcaEstimatedNetTotal": 28099.173552,
+      "arcaEstimatedVatTotal": 5900.826446,
+      "arcaEstimatedGrossTotal": 34000,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 3,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 25500,
+      "arcaEstimatedNetTotal": 21074.380164,
+      "arcaEstimatedVatTotal": 4425.619834,
+      "arcaEstimatedGrossTotal": 25500,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 4,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 34000,
+      "arcaEstimatedNetTotal": 28099.173552,
+      "arcaEstimatedVatTotal": 5900.826446,
+      "arcaEstimatedGrossTotal": 34000,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 30,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 255000,
+      "arcaEstimatedNetTotal": 210743.80164,
+      "arcaEstimatedVatTotal": 44256.198344,
+      "arcaEstimatedGrossTotal": 255000,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 7,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 59500,
+      "arcaEstimatedNetTotal": 49173.553716,
+      "arcaEstimatedVatTotal": 10326.44628,
+      "arcaEstimatedGrossTotal": 59500,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  },
+  {
+    "provider": "ArcaApiProvider",
+    "endpoint": "https://arca.api.com.ar/api/wsfe/facturas",
+    "method": "POST",
+    "wouldPost": false,
+    "headersPreview": {
+      "Authorization": "Bearer $ARCA_API_KEY",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "<stage-2-stable-invoice-key>"
+    },
+    "payload": {
+      "environment": "produccion",
+      "representada": "20220334857",
+      "cbteTipo": 6,
+      "ptoVta": 7,
+      "docTipo": 80,
+      "docNro": "30546670240",
+      "concepto": 1,
+      "condicionIvaReceptorId": 4,
+      "cbteFch": "20261129",
+      "moneda": "PES",
+      "cotizacion": 1,
+      "items": [
+        {
+          "cantidad": 8,
+          "descripcion": "BIDON 20L",
+          "precioUnitario": 7024.793388,
+          "alicuotaIva": 21
+        }
+      ]
+    },
+    "mappingEvidence": {
+      "cbteTipo": "legacy FB -> 6",
+      "condicionIvaReceptorId": "CategoriaIva E (IVA Sujeto Exento) -> 4",
+      "docTipo": "Cliente.cuit valido -> CUIT (80)",
+      "email": "Sin email valido en LugarEntrega -> no se envia comprobante.",
+      "priceMode": "VentasItems.importe/precio tratados como bruto; precioUnitario ARCA calculado neto."
+    },
+    "dates": {
+      "originalDbDate": "2026-11-29T00:00:00",
+      "originalCbteFch": "20261129",
+      "homologationCbteFch": "20261129",
+      "homologationDateWasOverridden": true
+    },
+    "totals": {
+      "legacyGrossTotal": 68000,
+      "arcaEstimatedNetTotal": 56198.347104,
+      "arcaEstimatedVatTotal": 11801.652892,
+      "arcaEstimatedGrossTotal": 68000,
+      "grossTotalDelta": 0
+    },
+    "warnings": [],
+    "unmapped": [
+      "Confirmar si VentasItems.precio/importe siempre representan importes brutos con IVA incluido.",
+      "Confirmar si tipo_facturacion agrega reglas fiscales ademas de CategoriaIva.tipofactura."
+    ]
+  }
+]
